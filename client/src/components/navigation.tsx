@@ -2,6 +2,13 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/lib/auth-context";
 import { Button } from "@/components/ui/button";
+
+interface NavigationLink {
+  href: string;
+  label: string;
+  icon: React.ComponentType<any>;
+  isPrimary?: boolean;
+}
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,7 +30,8 @@ import {
   PlusCircle,
   Info,
   Mail,
-  ChevronDown
+  ChevronDown,
+  DollarSign
 } from "lucide-react";
 
 export default function Navigation() {
@@ -60,16 +68,17 @@ export default function Navigation() {
   };
 
   // Navigation links based on user role
-  const getNavigationLinks = () => {
+  const getNavigationLinks = (): NavigationLink[] => {
     const baseLinks = [
       { href: "/", label: "Home", icon: Home },
-      { href: "/jobs", label: "Jobs", icon: Briefcase }
+      { href: "/jobs", label: "Jobs", icon: Briefcase },
+      { href: "/about-us", label: "About", icon: Info },
+      { href: "/pricing", label: "Pricing", icon: DollarSign }
     ];
 
     if (!isAuthenticated) {
       return [
         ...baseLinks,
-        { href: "/about", label: "About", icon: Info },
         { href: "/contact", label: "Contact", icon: Mail }
       ];
     }
