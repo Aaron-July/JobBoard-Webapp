@@ -17,7 +17,8 @@ export interface IStorage {
     type?: string[];
     experienceLevel?: string[];
     salaryRange?: string;
-  }): Promise<Job[]>;
+    locationType?: "local" | "foreign";
+  }, userId?: string): Promise<Job[]>;
   getJob(id: string): Promise<Job | undefined>;
   getJobsByEmployer(employerId: string): Promise<Job[]>;
   getRecommendedJobs(jobId: string, limit?: number): Promise<Job[]>;
@@ -69,7 +70,8 @@ export class MemStorage implements IStorage {
       description: "We're looking for a talented frontend developer to join our growing team. You'll work on cutting-edge React applications and collaborate with our design team to create amazing user experiences.",
       requiredSkills: ["React", "TypeScript", "Node.js"],
       employerId: employer.id,
-      status: "active"
+      status: "active",
+      locationType: "local"
     });
 
     await this.createJob({
@@ -82,7 +84,8 @@ export class MemStorage implements IStorage {
       description: "Join our innovative startup as a full-stack developer. You'll have the opportunity to work across our entire tech stack and help build products that make a real impact.",
       requiredSkills: ["Python", "Django", "PostgreSQL"],
       employerId: employer.id,
-      status: "active"
+      status: "active",
+      locationType: "local"
     });
 
     await this.createJob({
@@ -95,7 +98,37 @@ export class MemStorage implements IStorage {
       description: "We're seeking an experienced mobile developer to create iOS and Android applications. This is a great opportunity to work on consumer-facing apps with millions of users.",
       requiredSkills: ["React Native", "Swift", "Kotlin"],
       employerId: employer.id,
-      status: "active"
+      status: "active",
+      locationType: "local"
+    });
+
+    // Create sample foreign jobs
+    await this.createJob({
+      title: "Senior Software Engineer - Europe",
+      company: "TechGlobal",
+      location: "London, UK",
+      type: "full-time",
+      experienceLevel: "senior",
+      salaryRange: "£80k - £110k",
+      description: "Join our London team as a Senior Software Engineer. Work with cutting-edge technology in one of Europe's leading tech hubs.",
+      requiredSkills: ["Java", "Spring Boot", "AWS"],
+      employerId: employer.id,
+      status: "active",
+      locationType: "foreign"
+    });
+
+    await this.createJob({
+      title: "DevOps Engineer - Asia Pacific",
+      company: "CloudTech Solutions",
+      location: "Singapore",
+      type: "full-time",
+      experienceLevel: "mid",
+      salaryRange: "S$90k - S$120k",
+      description: "Exciting opportunity to work in Singapore's vibrant tech ecosystem. Help build and maintain cloud infrastructure for our global clients.",
+      requiredSkills: ["Docker", "Kubernetes", "Terraform"],
+      employerId: employer.id,
+      status: "active",
+      locationType: "foreign"
     });
   }
 
@@ -164,8 +197,25 @@ export class MemStorage implements IStorage {
     type?: string[];
     experienceLevel?: string[];
     salaryRange?: string;
-  }): Promise<Job[]> {
+    locationType?: "local" | "foreign";
+  }, userId?: string): Promise<Job[]> {
     let jobs = Array.from(this.jobs.values()).filter(job => job.status === "active");
+
+    // Handle location type filtering with subscription check
+    if (filters?.locationType) {
+      if (filters.locationType === "foreign") {
+        // Check if user is subscribed to access foreign jobs
+        if (userId) {
+          const user = await this.getUser(userId);
+          if (!user || user.isSubscribed !== "true") {
+            throw new Error("SUBSCRIPTION_REQUIRED");
+          }
+        } else {
+          throw new Error("SUBSCRIPTION_REQUIRED");
+        }
+      }
+      jobs = jobs.filter(job => job.locationType === filters.locationType);
+    }
 
     if (filters) {
       if (filters.search) {

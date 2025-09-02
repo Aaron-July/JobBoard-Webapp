@@ -1,14 +1,23 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useLocation } from "wouter";
 import Navigation from "@/components/navigation";
 import JobSearch from "@/components/job-search";
 import JobFilters from "@/components/job-filters";
 import JobCard from "@/components/job-card";
 import ApplicationForm from "@/components/application-form";
+import { SubscriptionModal } from "@/components/subscription-modal";
+import { useAuth } from "@/lib/auth-context";
 import { useQuery } from "@tanstack/react-query";
 import type { Job } from "@shared/schema";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useToast } from "@/hooks/use-toast";
 
 export default function Home() {
+  const [location] = useLocation();
+  const { user, isAuthenticated } = useAuth();
+  const { toast } = useToast();
+  
   const [searchFilters, setSearchFilters] = useState<{
     search?: string;
     location?: string;
@@ -19,9 +28,22 @@ export default function Home() {
   
   const [selectedJob, setSelectedJob] = useState<Job | null>(null);
   const [showApplicationModal, setShowApplicationModal] = useState(false);
+  const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
+  const [activeJobType, setActiveJobType] = useState<"local" | "foreign">("local");
 
-  const { data: jobs, isLoading } = useQuery<Job[]>({
-    queryKey: ['/api/jobs', searchFilters],
+  // Check URL params for job type
+  useEffect(() => {
+    const urlParams = new URLSearchParams(location.split("?")[1] || "");
+    const jobType = urlParams.get("type");
+    if (jobType === "foreign") {
+      setActiveJobType("foreign");
+    } else {
+      setActiveJobType("local");
+    }
+  }, [location]);
+
+  const { data: jobs, isLoading, error, refetch } = useQuery<Job[]>({
+    queryKey: ['/api/jobs', searchFilters, activeJobType],
     queryFn: async () => {
       const params = new URLSearchParams();
       if (searchFilters.search) params.append('search', searchFilters.search);
@@ -29,8 +51,21 @@ export default function Home() {
       if (searchFilters.type?.length) params.append('type', searchFilters.type.join(','));
       if (searchFilters.experienceLevel?.length) params.append('experienceLevel', searchFilters.experienceLevel.join(','));
       if (searchFilters.salaryRange) params.append('salaryRange', searchFilters.salaryRange);
+      params.append('locationType', activeJobType);
       
-      const response = await fetch(`/api/jobs?${params}`);
+      const response = await fetch(`/api/jobs?${params}`, {
+        headers: {
+          'Authorization': `Bearer ${localStorage.getItem('token')}`,
+        },
+      });
+      
+      if (response.status === 403) {
+        const errorData = await response.json();
+        if (errorData.code === 'SUBSCRIPTION_REQUIRED') {
+          throw new Error('SUBSCRIPTION_REQUIRED');
+        }
+      }
+      
       if (!response.ok) throw new Error('Failed to fetch jobs');
       return response.json();
     }
@@ -40,6 +75,27 @@ export default function Home() {
     setSelectedJob(job);
     setShowApplicationModal(true);
   };
+
+  const handleJobTypeChange = (jobType: "local" | "foreign") => {
+    if (jobType === "foreign" && (!isAuthenticated || user?.isSubscribed !== "true")) {
+      setShowSubscriptionModal(true);
+      return;
+    }
+    setActiveJobType(jobType);
+  };
+
+  // Handle subscription requirement error
+  useEffect(() => {
+    if (error?.message === 'SUBSCRIPTION_REQUIRED') {
+      setShowSubscriptionModal(true);
+      setActiveJobType("local");
+      toast({
+        title: "Subscription Required",
+        description: "Please subscribe to access foreign jobs",
+        variant: "destructive",
+      });
+    }
+  }, [error, toast]);
 
   return (
     <div className="min-h-screen bg-background">
@@ -54,6 +110,43 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Job Type Tabs */}
+      <section className="bg-background border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex space-x-8">
+            <Button
+              variant="ghost"
+              onClick={() => handleJobTypeChange("local")}
+              className={`py-4 px-6 border-b-2 transition-colors ${
+                activeJobType === "local"
+                  ? "border-primary text-primary bg-primary/5"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
+              }`}
+              data-testid="button-local-jobs"
+            >
+              Local Jobs
+            </Button>
+            <Button
+              variant="ghost"
+              onClick={() => handleJobTypeChange("foreign")}
+              className={`py-4 px-6 border-b-2 transition-colors ${
+                activeJobType === "foreign"
+                  ? "border-primary text-primary bg-primary/5"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
+              }`}
+              data-testid="button-foreign-jobs"
+            >
+              Foreign Jobs
+              {!isAuthenticated || user?.isSubscribed !== "true" ? (
+                <span className="ml-2 text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full">
+                  Premium
+                </span>
+              ) : null}
+            </Button>
+          </div>
+        </div>
+      </section>
+
       {/* Filters and Results */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-col lg:flex-row gap-8">
@@ -64,12 +157,12 @@ export default function Home() {
             <div className="flex justify-between items-center mb-6">
               <div>
                 <h2 className="text-2xl font-bold text-foreground" data-testid="text-job-count">
-                  {jobs ? `${jobs.length} jobs found` : 'Loading jobs...'}
+                  {jobs ? `${jobs.length} ${activeJobType} jobs found` : `Loading ${activeJobType} jobs...`}
                 </h2>
                 <p className="text-muted-foreground">
                   {searchFilters.search || searchFilters.location 
-                    ? `Showing results for "${searchFilters.search || 'all jobs'}" ${searchFilters.location ? `in "${searchFilters.location}"` : ''}`
-                    : 'Showing all available positions'
+                    ? `Showing ${activeJobType} results for "${searchFilters.search || 'all jobs'}" ${searchFilters.location ? `in "${searchFilters.location}"` : ''}`
+                    : `Showing all available ${activeJobType} positions`
                   }
                 </p>
               </div>
@@ -166,6 +259,12 @@ export default function Home() {
           onClose={() => setShowApplicationModal(false)}
         />
       )}
+
+      {/* Subscription Modal */}
+      <SubscriptionModal 
+        open={showSubscriptionModal}
+        onOpenChange={setShowSubscriptionModal}
+      />
     </div>
   );
 }

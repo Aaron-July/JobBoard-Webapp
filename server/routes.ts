@@ -147,7 +147,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Job routes
-  app.get("/api/jobs", async (req, res) => {
+  app.get("/api/jobs", optionalAuth, async (req, res) => {
     try {
       const filters = {
         search: req.query.search as string,
@@ -155,11 +155,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
         type: req.query.type ? (req.query.type as string).split(',') : undefined,
         experienceLevel: req.query.experienceLevel ? (req.query.experienceLevel as string).split(',') : undefined,
         salaryRange: req.query.salaryRange as string,
+        locationType: req.query.locationType as "local" | "foreign" | undefined,
       };
 
-      const jobs = await storage.getJobs(filters);
+      const userId = req.user?.id;
+      const jobs = await storage.getJobs(filters, userId);
       res.json(jobs);
     } catch (error) {
+      if (error instanceof Error && error.message === "SUBSCRIPTION_REQUIRED") {
+        return res.status(403).json({ 
+          message: "Subscription required to access foreign jobs",
+          code: "SUBSCRIPTION_REQUIRED"
+        });
+      }
+      console.error("Jobs fetch error:", error);
       res.status(500).json({ message: "Failed to fetch jobs" });
     }
   });

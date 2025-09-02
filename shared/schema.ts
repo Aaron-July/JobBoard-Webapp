@@ -14,6 +14,7 @@ export const jobs = pgTable("jobs", {
   description: text("description").notNull(),
   requiredSkills: text("required_skills").array().default([]),
   status: text("status").notNull().default("active"), // active, draft, closed
+  locationType: text("location_type").notNull().default("local"), // local, foreign
   postedDate: timestamp("posted_date").defaultNow(),
   employerId: varchar("employer_id").notNull(),
 });
@@ -52,6 +53,11 @@ export const users = pgTable("users", {
   companyWebsite: text("company_website"),
   companyLocation: text("company_location"),
   companyAbout: text("company_about"),
+  
+  // Subscription fields
+  isSubscribed: text("is_subscribed").notNull().default("false"), // "true" or "false" as string
+  subscriptionType: text("subscription_type"), // "free", "pro", "enterprise"
+  subscriptionExpiresAt: timestamp("subscription_expires_at"),
 });
 
 export const insertJobSchema = createInsertSchema(jobs).omit({
