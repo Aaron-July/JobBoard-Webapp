@@ -1,5 +1,5 @@
 import type { Job } from "@shared/schema";
-import { Building, MapPin, Clock, DollarSign, Heart, Calendar } from "lucide-react";
+import { Building, MapPin, Clock, DollarSign, Heart, Calendar, Crown } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -49,9 +49,14 @@ export default function JobCard({ job, onApply }: JobCardProps) {
               <Building className="w-6 h-6 text-primary" />
             </div>
             <div className="flex-1">
-              <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors leading-tight" data-testid={`text-job-title-${job.id}`}>
-                {job.title}
-              </h3>
+              <div className="flex items-center gap-2">
+                <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors leading-tight" data-testid={`text-job-title-${job.id}`}>
+                  {job.title}
+                </h3>
+                {job.isPremium === "true" && (
+                  <Crown className="w-5 h-5 text-yellow-500 fill-yellow-400" data-testid={`icon-premium-${job.id}`} />
+                )}
+              </div>
               <p className="text-base font-medium text-muted-foreground mt-1" data-testid={`text-company-${job.id}`}>
                 {job.company}
               </p>

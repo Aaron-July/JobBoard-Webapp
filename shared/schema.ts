@@ -15,6 +15,7 @@ export const jobs = pgTable("jobs", {
   requiredSkills: text("required_skills").array().default([]),
   status: text("status").notNull().default("active"), // active, draft, closed
   locationType: text("location_type").notNull().default("local"), // local, foreign
+  isPremium: text("is_premium").notNull().default("false"), // "true" or "false" for premium jobs
   postedDate: timestamp("posted_date").defaultNow(),
   employerId: varchar("employer_id").notNull(),
 });
@@ -132,6 +133,7 @@ export interface AuthUser {
   email: string;
   role: "job_seeker" | "employer";
   companyName?: string;
+  isSubscribed?: string;
 }
 
 export interface AuthResponse {

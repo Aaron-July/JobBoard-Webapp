@@ -52,7 +52,7 @@ export class MemStorage implements IStorage {
   private async initializeSampleData() {
     // Create sample employer
     const employer = await this.createUser({
-      username: "techcorp",
+      name: "TechCorp HR",
       password: "password123",
       email: "hr@techcorp.com",
       role: "employer",
@@ -71,7 +71,8 @@ export class MemStorage implements IStorage {
       requiredSkills: ["React", "TypeScript", "Node.js"],
       employerId: employer.id,
       status: "active",
-      locationType: "local"
+      locationType: "local",
+      isPremium: "true"
     });
 
     await this.createJob({
@@ -85,7 +86,8 @@ export class MemStorage implements IStorage {
       requiredSkills: ["Python", "Django", "PostgreSQL"],
       employerId: employer.id,
       status: "active",
-      locationType: "local"
+      locationType: "local",
+      isPremium: "false"
     });
 
     await this.createJob({
@@ -99,7 +101,8 @@ export class MemStorage implements IStorage {
       requiredSkills: ["React Native", "Swift", "Kotlin"],
       employerId: employer.id,
       status: "active",
-      locationType: "local"
+      locationType: "local",
+      isPremium: "false"
     });
 
     // Create sample foreign jobs
@@ -114,7 +117,8 @@ export class MemStorage implements IStorage {
       requiredSkills: ["Java", "Spring Boot", "AWS"],
       employerId: employer.id,
       status: "active",
-      locationType: "foreign"
+      locationType: "foreign",
+      isPremium: "true"
     });
 
     await this.createJob({
@@ -128,7 +132,8 @@ export class MemStorage implements IStorage {
       requiredSkills: ["Docker", "Kubernetes", "Terraform"],
       employerId: employer.id,
       status: "active",
-      locationType: "foreign"
+      locationType: "foreign",
+      isPremium: "false"
     });
   }
 
@@ -149,11 +154,23 @@ export class MemStorage implements IStorage {
     const id = randomUUID();
     const user: User = { 
       id, 
-      username: userData.email, // Use email as username
+      username: userData.email,
       email: userData.email,
-      password: userData.password, // Note: In real app, this should be hashed
+      password: userData.password,
       role: userData.role || "job_seeker",
-      companyName: userData.companyName || null
+      companyName: userData.companyName || null,
+      headline: null,
+      location: null,
+      skills: null,
+      resumeUrl: null,
+      experienceYears: null,
+      companyLogoUrl: null,
+      companyWebsite: null,
+      companyLocation: null,
+      companyAbout: null,
+      isSubscribed: "false",
+      subscriptionType: null,
+      subscriptionExpiresAt: null
     };
     this.users.set(id, user);
     
@@ -162,7 +179,8 @@ export class MemStorage implements IStorage {
       name: userData.name,
       email: userData.email,
       role: userData.role,
-      companyName: userData.companyName
+      companyName: userData.companyName,
+      isSubscribed: "false"
     };
   }
 
@@ -311,9 +329,20 @@ export class MemStorage implements IStorage {
   async createJob(job: InsertJob): Promise<Job> {
     const id = randomUUID();
     const newJob: Job = { 
-      ...job, 
       id, 
-      postedDate: new Date(),
+      title: job.title,
+      company: job.company,
+      location: job.location,
+      type: job.type,
+      experienceLevel: job.experienceLevel,
+      salaryRange: job.salaryRange || null,
+      description: job.description,
+      requiredSkills: job.requiredSkills || null,
+      status: job.status || "active",
+      locationType: job.locationType || "local",
+      isPremium: job.isPremium || "false",
+      employerId: job.employerId,
+      postedDate: new Date()
     };
     this.jobs.set(id, newJob);
     return newJob;
@@ -359,8 +388,16 @@ export class MemStorage implements IStorage {
   async createApplication(application: InsertApplication): Promise<Application> {
     const id = randomUUID();
     const newApplication: Application = { 
-      ...application, 
-      id, 
+      id,
+      jobId: application.jobId,
+      applicantId: application.applicantId || null,
+      applicantName: application.applicantName,
+      applicantEmail: application.applicantEmail,
+      applicantPhone: application.applicantPhone || null,
+      resumeUrl: application.resumeUrl || null,
+      coverLetter: application.coverLetter || null,
+      portfolioUrl: application.portfolioUrl || null,
+      status: application.status || "pending",
       appliedDate: new Date(),
     };
     this.applications.set(id, newApplication);
