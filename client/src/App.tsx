@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/lib/auth-context";
 import NotFound from "@/pages/not-found";
+import LandingPage from "@/pages/landing-page";
 import Home from "@/pages/home";
 import EmployerDashboard from "@/pages/employer-dashboard";
 import JobSeekerDashboard from "@/pages/job-seeker-dashboard";
@@ -15,7 +16,8 @@ import Signup from "@/pages/signup";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home} />
+      <Route path="/" component={LandingPage} />
+      <Route path="/jobs" component={Home} />
       <Route path="/employer" component={EmployerDashboard} />
       <Route path="/dashboard" component={JobSeekerDashboard} />
       <Route path="/jobs/:id" component={JobDetail} />
