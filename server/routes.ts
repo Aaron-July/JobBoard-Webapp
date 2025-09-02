@@ -1,9 +1,17 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertJobSchema, insertApplicationSchema, signupSchema, loginSchema } from "@shared/schema";
+import { insertJobSchema, insertApplicationSchema, signupSchema, loginSchema, jobSeekerProfileSchema, employerProfileSchema } from "@shared/schema";
 import { generateToken, authenticateToken, requireRole, optionalAuth } from "./auth";
 import { z } from "zod";
+
+// Contact form schema
+const contactSchema = z.object({
+  name: z.string().min(2, "Name must be at least 2 characters"),
+  email: z.string().email("Invalid email address"),
+  subject: z.string().min(5, "Subject must be at least 5 characters"),
+  message: z.string().min(10, "Message must be at least 10 characters"),
+});
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Authentication routes
@@ -66,6 +74,75 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Token verification error:", error);
       res.status(500).json({ message: "Failed to verify token" });
+    }
+  });
+
+  // Contact form route
+  app.post("/api/contact", async (req, res) => {
+    try {
+      const validatedData = contactSchema.parse(req.body);
+      
+      // In a real app, this would send an email or save to database
+      console.log("Contact form submission:", validatedData);
+      
+      // Simulate processing delay
+      await new Promise(resolve => setTimeout(resolve, 500));
+      
+      res.status(200).json({ 
+        message: "Message sent successfully",
+        data: validatedData 
+      });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid input data", errors: error.errors });
+      }
+      console.error("Contact form error:", error);
+      res.status(500).json({ message: "Failed to send message" });
+    }
+  });
+
+  // Profile routes
+  app.get("/api/profile", authenticateToken, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user!.id);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      res.json(user);
+    } catch (error) {
+      console.error("Get profile error:", error);
+      res.status(500).json({ message: "Failed to fetch profile" });
+    }
+  });
+
+  app.put("/api/profile", authenticateToken, async (req, res) => {
+    try {
+      const userId = req.user!.id;
+      const userRole = req.user!.role;
+      
+      let validatedData;
+      
+      // Validate based on user role
+      if (userRole === "job_seeker") {
+        validatedData = jobSeekerProfileSchema.parse(req.body);
+      } else if (userRole === "employer") {
+        validatedData = employerProfileSchema.parse(req.body);
+      } else {
+        return res.status(400).json({ message: "Invalid user role" });
+      }
+      
+      const updatedUser = await storage.updateUser(userId, validatedData);
+      if (!updatedUser) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      
+      res.json(updatedUser);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid profile data", errors: error.errors });
+      }
+      console.error("Update profile error:", error);
+      res.status(500).json({ message: "Failed to update profile" });
     }
   });
 

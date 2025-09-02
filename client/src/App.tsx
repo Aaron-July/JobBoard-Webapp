@@ -12,6 +12,8 @@ import JobSeekerDashboard from "@/pages/job-seeker-dashboard";
 import JobDetail from "@/pages/job-detail";
 import AboutUs from "@/pages/about-us";
 import Pricing from "@/pages/pricing";
+import Contact from "@/pages/contact";
+import Profile from "@/pages/profile";
 import Login from "@/pages/login";
 import Signup from "@/pages/signup";
 
@@ -25,6 +27,8 @@ function Router() {
       <Route path="/jobs/:id" component={JobDetail} />
       <Route path="/about-us" component={AboutUs} />
       <Route path="/pricing" component={Pricing} />
+      <Route path="/contact" component={Contact} />
+      <Route path="/profile" component={Profile} />
       <Route path="/login" component={Login} />
       <Route path="/signup" component={Signup} />
       <Route component={NotFound} />

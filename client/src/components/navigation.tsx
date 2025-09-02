@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/lib/auth-context";
 import { Button } from "@/components/ui/button";
@@ -38,6 +38,23 @@ export default function Navigation() {
   const [location] = useLocation();
   const { user, isAuthenticated, logout, isLoading } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Close mobile menu on scroll
+  useEffect(() => {
+    const handleScroll = () => {
+      if (mobileMenuOpen) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    if (mobileMenuOpen) {
+      window.addEventListener('scroll', handleScroll, { passive: true });
+    }
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [mobileMenuOpen]);
 
   // Helper function to check if a link is active
   const isActivePage = (path: string) => {
@@ -84,6 +101,9 @@ export default function Navigation() {
     }
 
     const authenticatedLinks = [...baseLinks];
+
+    // Add contact link for authenticated users
+    authenticatedLinks.push({ href: "/contact", label: "Contact", icon: Mail });
 
     if (user?.role === "job_seeker") {
       authenticatedLinks.push(

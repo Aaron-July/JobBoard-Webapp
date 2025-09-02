@@ -39,6 +39,19 @@ export const users = pgTable("users", {
   role: text("role").notNull().default("jobseeker"), // jobseeker, employer
   email: text("email").notNull().unique(),
   companyName: text("company_name"), // for employers
+  
+  // Job seeker profile fields
+  headline: text("headline"),
+  location: text("location"),
+  skills: text("skills").array().default([]),
+  resumeUrl: text("resume_url"),
+  experienceYears: integer("experience_years"),
+  
+  // Employer profile fields
+  companyLogoUrl: text("company_logo_url"),
+  companyWebsite: text("company_website"),
+  companyLocation: text("company_location"),
+  companyAbout: text("company_about"),
 });
 
 export const insertJobSchema = createInsertSchema(jobs).omit({
@@ -64,6 +77,27 @@ export const signupSchema = z.object({
   companyName: z.string().optional()
 });
 
+// Profile update schemas
+export const jobSeekerProfileSchema = z.object({
+  username: z.string().min(2, "Name must be at least 2 characters"),
+  email: z.string().email("Invalid email address"),
+  headline: z.string().min(5, "Headline must be at least 5 characters").optional(),
+  location: z.string().min(2, "Location must be at least 2 characters").optional(),
+  skills: z.array(z.string()).default([]),
+  resumeUrl: z.string().url("Invalid resume URL").optional(),
+  experienceYears: z.number().min(0, "Experience years must be 0 or greater").max(50, "Experience years must be 50 or less").optional(),
+});
+
+export const employerProfileSchema = z.object({
+  username: z.string().min(2, "Name must be at least 2 characters"),
+  email: z.string().email("Invalid email address"),
+  companyName: z.string().min(2, "Company name must be at least 2 characters").optional(),
+  companyLogoUrl: z.string().url("Invalid logo URL").optional(),
+  companyWebsite: z.string().url("Invalid website URL").optional(),
+  companyLocation: z.string().min(2, "Location must be at least 2 characters").optional(),
+  companyAbout: z.string().min(10, "About section must be at least 10 characters").optional(),
+});
+
 export const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
   password: z.string().min(1, "Password is required")
@@ -81,6 +115,10 @@ export type User = typeof users.$inferSelect;
 // Authentication types
 export type SignupRequest = z.infer<typeof signupSchema>;
 export type LoginRequest = z.infer<typeof loginSchema>;
+
+// Profile update types
+export type JobSeekerProfileUpdate = z.infer<typeof jobSeekerProfileSchema>;
+export type EmployerProfileUpdate = z.infer<typeof employerProfileSchema>;
 
 export interface AuthUser {
   id: string;

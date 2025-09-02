@@ -7,6 +7,7 @@ export interface IStorage {
   getUserByUsername(username: string): Promise<User | undefined>;
   getUserByEmail(email: string): Promise<User | undefined>;
   createUser(userData: SignupRequest): Promise<AuthUser>;
+  updateUser(id: string, updates: Partial<User>): Promise<User | undefined>;
   validateUser(email: string, password: string): Promise<AuthUser | null>;
 
   // Job methods
@@ -145,6 +146,15 @@ export class MemStorage implements IStorage {
       role: user.role as "job_seeker" | "employer",
       companyName: user.companyName || undefined
     };
+  }
+
+  async updateUser(id: string, updates: Partial<User>): Promise<User | undefined> {
+    const user = this.users.get(id);
+    if (!user) return undefined;
+
+    const updatedUser = { ...user, ...updates };
+    this.users.set(id, updatedUser);
+    return updatedUser;
   }
 
   // Job methods
