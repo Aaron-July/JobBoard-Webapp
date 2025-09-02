@@ -99,6 +99,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.get("/api/jobs/recommendations/:id", async (req, res) => {
+    try {
+      const limit = req.query.limit ? parseInt(req.query.limit as string) : 5;
+      const recommendations = await storage.getRecommendedJobs(req.params.id, limit);
+      res.json(recommendations);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch job recommendations" });
+    }
+  });
+
   app.post("/api/jobs", authenticateToken, requireRole(['employer']), async (req, res) => {
     try {
       const validatedJob = insertJobSchema.parse(req.body);

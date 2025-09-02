@@ -19,6 +19,7 @@ export interface IStorage {
   }): Promise<Job[]>;
   getJob(id: string): Promise<Job | undefined>;
   getJobsByEmployer(employerId: string): Promise<Job[]>;
+  getRecommendedJobs(jobId: string, limit?: number): Promise<Job[]>;
   createJob(job: InsertJob): Promise<Job>;
   updateJob(id: string, updates: Partial<InsertJob>): Promise<Job | undefined>;
   deleteJob(id: string): Promise<boolean>;
@@ -194,6 +195,57 @@ export class MemStorage implements IStorage {
     return Array.from(this.jobs.values())
       .filter(job => job.employerId === employerId)
       .sort((a, b) => new Date(b.postedDate!).getTime() - new Date(a.postedDate!).getTime());
+  }
+
+  async getRecommendedJobs(jobId: string, limit: number = 5): Promise<Job[]> {
+    const currentJob = await this.getJob(jobId);
+    if (!currentJob) return [];
+
+    const allJobs = Array.from(this.jobs.values())
+      .filter(job => job.id !== jobId && job.status === "active");
+
+    // Score jobs based on similarity
+    const scoredJobs = allJobs.map(job => {
+      let score = 0;
+      
+      // Location match (highest priority)
+      if (job.location.toLowerCase() === currentJob.location.toLowerCase()) {
+        score += 10;
+      } else if (job.location.toLowerCase().includes(currentJob.location.toLowerCase()) || 
+                 currentJob.location.toLowerCase().includes(job.location.toLowerCase())) {
+        score += 5;
+      }
+      
+      // Job type match
+      if (job.type === currentJob.type) {
+        score += 8;
+      }
+      
+      // Experience level match
+      if (job.experienceLevel === currentJob.experienceLevel) {
+        score += 6;
+      }
+      
+      // Skills overlap
+      const currentSkills = (currentJob.requiredSkills || []).map(s => s.toLowerCase());
+      const jobSkills = (job.requiredSkills || []).map(s => s.toLowerCase());
+      const commonSkills = currentSkills.filter(skill => jobSkills.includes(skill));
+      score += commonSkills.length * 3;
+      
+      // Company match (same company jobs)
+      if (job.company.toLowerCase() === currentJob.company.toLowerCase()) {
+        score += 4;
+      }
+
+      return { job, score };
+    });
+
+    // Sort by score descending and return top results
+    return scoredJobs
+      .filter(item => item.score > 0) // Only return jobs with some similarity
+      .sort((a, b) => b.score - a.score)
+      .slice(0, limit)
+      .map(item => item.job);
   }
 
   async createJob(job: InsertJob): Promise<Job> {

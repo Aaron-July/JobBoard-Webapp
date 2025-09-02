@@ -8,6 +8,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import EmployerDashboard from "@/pages/employer-dashboard";
 import JobSeekerDashboard from "@/pages/job-seeker-dashboard";
+import JobDetail from "@/pages/job-detail";
 import Login from "@/pages/login";
 import Signup from "@/pages/signup";
 
@@ -17,6 +18,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/employer" component={EmployerDashboard} />
       <Route path="/dashboard" component={JobSeekerDashboard} />
+      <Route path="/jobs/:id" component={JobDetail} />
       <Route path="/login" component={Login} />
       <Route path="/signup" component={Signup} />
       <Route component={NotFound} />

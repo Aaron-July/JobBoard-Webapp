@@ -3,6 +3,7 @@ import { Building, MapPin, Clock, DollarSign, Heart, Calendar } from "lucide-rea
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { useLocation } from "wouter";
 
 interface JobCardProps {
   job: Job;
@@ -10,6 +11,7 @@ interface JobCardProps {
 }
 
 export default function JobCard({ job, onApply }: JobCardProps) {
+  const [, setLocation] = useLocation();
   const getExperienceBadgeColor = (level: string) => {
     switch (level.toLowerCase()) {
       case 'entry': return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300';
@@ -31,7 +33,15 @@ export default function JobCard({ job, onApply }: JobCardProps) {
   };
 
   return (
-    <Card className="group hover:shadow-lg transition-all duration-300 border-border/50 hover:border-primary/20 bg-gradient-to-br from-card to-card/50" data-testid={`card-job-${job.id}`}>
+    <Card 
+      className="group hover:shadow-lg transition-all duration-300 border-border/50 hover:border-primary/20 bg-gradient-to-br from-card to-card/50 cursor-pointer" 
+      onClick={(e) => {
+        // Don't navigate if clicking on buttons
+        if ((e.target as HTMLElement).closest('button')) return;
+        setLocation(`/jobs/${job.id}`);
+      }}
+      data-testid={`card-job-${job.id}`}
+    >
       <CardHeader className="pb-4">
         <div className="flex items-start justify-between">
           <div className="flex items-center space-x-4">
