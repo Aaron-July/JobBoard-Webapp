@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/lib/auth-context";
 import { X, Upload } from "lucide-react";
 import type { Job, InsertApplication } from "@shared/schema";
 
@@ -12,6 +13,7 @@ interface ApplicationFormProps {
 
 export default function ApplicationForm({ job, onClose }: ApplicationFormProps) {
   const { toast } = useToast();
+  const { user } = useAuth();
   const [formData, setFormData] = useState({
     applicantName: "",
     applicantEmail: "",
@@ -46,7 +48,8 @@ export default function ApplicationForm({ job, onClose }: ApplicationFormProps) 
     e.preventDefault();
     submitApplicationMutation.mutate({
       ...formData,
-      jobId: job.id
+      jobId: job.id,
+      applicantId: user?.id // Include authenticated user ID
     });
   };
 

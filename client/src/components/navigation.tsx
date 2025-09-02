@@ -26,19 +26,30 @@ export default function Navigation() {
                       ? "text-foreground border-primary" 
                       : "text-muted-foreground hover:text-primary border-transparent"
                   }`}
-                  data-testid="link-find-jobs"
+                  data-testid="link-home"
                 >
-                  Find Jobs
+                  Home
                 </Link>
-                {(isAuthenticated && user?.role === "employer") && (
+                <Link 
+                  href="/" 
+                  className={`px-3 py-2 rounded-md text-sm font-medium border-b-2 transition-colors ${
+                    location === "/" 
+                      ? "text-foreground border-primary" 
+                      : "text-muted-foreground hover:text-primary border-transparent"
+                  }`}
+                  data-testid="link-jobs"
+                >
+                  Jobs
+                </Link>
+                {isAuthenticated && (
                   <Link 
-                    href="/employer" 
+                    href={user?.role === "employer" ? "/employer" : "/dashboard"}
                     className={`px-3 py-2 rounded-md text-sm font-medium border-b-2 transition-colors ${
-                      location === "/employer" 
+                      (location === "/employer" && user?.role === "employer") || (location === "/dashboard" && user?.role === "job_seeker")
                         ? "text-foreground border-primary" 
                         : "text-muted-foreground hover:text-primary border-transparent"
                     }`}
-                    data-testid="link-employers"
+                    data-testid="link-dashboard"
                   >
                     Dashboard
                   </Link>

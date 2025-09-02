@@ -21,6 +21,7 @@ export const jobs = pgTable("jobs", {
 export const applications = pgTable("applications", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   jobId: varchar("job_id").notNull(),
+  applicantId: varchar("applicant_id"), // for authenticated users
   applicantName: text("applicant_name").notNull(),
   applicantEmail: text("applicant_email").notNull(),
   applicantPhone: text("applicant_phone"),

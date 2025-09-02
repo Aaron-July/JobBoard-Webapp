@@ -1,5 +1,8 @@
 import type { Job } from "@shared/schema";
-import { Building, MapPin, Clock, DollarSign, Heart } from "lucide-react";
+import { Building, MapPin, Clock, DollarSign, Heart, Calendar } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
 interface JobCardProps {
   job: Job;
@@ -7,81 +10,128 @@ interface JobCardProps {
 }
 
 export default function JobCard({ job, onApply }: JobCardProps) {
-  const getCompanyIcon = (company: string) => {
-    if (company.toLowerCase().includes('startup')) return "laptop-code";
-    if (company.toLowerCase().includes('app')) return "mobile-alt";
-    return "building";
+  const getExperienceBadgeColor = (level: string) => {
+    switch (level.toLowerCase()) {
+      case 'entry': return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300';
+      case 'mid': return 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300';
+      case 'senior': return 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300';
+      case 'executive': return 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-300';
+      default: return 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300';
+    }
   };
 
-  const getCompanyColor = (company: string) => {
-    if (company.toLowerCase().includes('startup')) return "bg-accent/10 text-accent";
-    if (company.toLowerCase().includes('app')) return "bg-orange-100 text-orange-600";
-    return "bg-primary/10 text-primary";
+  const getTypeBadgeColor = (type: string) => {
+    switch (type.toLowerCase()) {
+      case 'full-time': return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-300';
+      case 'part-time': return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300';
+      case 'contract': return 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-300';
+      case 'remote': return 'bg-teal-100 text-teal-800 dark:bg-teal-900 dark:text-teal-300';
+      default: return 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300';
+    }
   };
 
   return (
-    <div className="bg-card rounded-lg shadow-sm border border-border p-6 hover:shadow-md transition-shadow cursor-pointer" data-testid={`card-job-${job.id}`}>
-      <div className="flex items-start justify-between">
-        <div className="flex-1">
-          <div className="flex items-center space-x-3 mb-2">
-            <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${getCompanyColor(job.company)}`}>
-              <i className={`fas fa-${getCompanyIcon(job.company)}`}></i>
+    <Card className="group hover:shadow-lg transition-all duration-300 border-border/50 hover:border-primary/20 bg-gradient-to-br from-card to-card/50" data-testid={`card-job-${job.id}`}>
+      <CardHeader className="pb-4">
+        <div className="flex items-start justify-between">
+          <div className="flex items-center space-x-4">
+            <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/10 flex items-center justify-center group-hover:scale-105 transition-transform">
+              <Building className="w-6 h-6 text-primary" />
             </div>
-            <div>
-              <h3 className="text-lg font-semibold text-foreground hover:text-primary transition-colors" data-testid={`text-job-title-${job.id}`}>
+            <div className="flex-1">
+              <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors leading-tight" data-testid={`text-job-title-${job.id}`}>
                 {job.title}
               </h3>
-              <p className="text-muted-foreground" data-testid={`text-company-${job.id}`}>{job.company}</p>
+              <p className="text-base font-medium text-muted-foreground mt-1" data-testid={`text-company-${job.id}`}>
+                {job.company}
+              </p>
             </div>
           </div>
-          <div className="flex items-center space-x-4 text-sm text-muted-foreground mb-3">
-            <span className="flex items-center">
-              <MapPin className="w-4 h-4 mr-1" />
-              <span data-testid={`text-location-${job.id}`}>{job.location}</span>
-            </span>
-            <span className="flex items-center">
-              <Clock className="w-4 h-4 mr-1" />
-              <span data-testid={`text-type-${job.id}`}>{job.type}</span>
-            </span>
-            {job.salaryRange && (
-              <span className="flex items-center">
-                <DollarSign className="w-4 h-4 mr-1" />
-                <span data-testid={`text-salary-${job.id}`}>{job.salaryRange}</span>
-              </span>
-            )}
+          <Button 
+            variant="ghost" 
+            size="sm" 
+            className="opacity-0 group-hover:opacity-100 transition-opacity"
+            data-testid={`button-save-${job.id}`}
+          >
+            <Heart className="w-4 h-4" />
+          </Button>
+        </div>
+      </CardHeader>
+      
+      <CardContent className="space-y-4">
+        {/* Job Details */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+          <div className="flex items-center space-x-2 text-muted-foreground">
+            <MapPin className="w-4 h-4 flex-shrink-0" />
+            <span data-testid={`text-location-${job.id}`} className="truncate">{job.location}</span>
           </div>
-          <p className="text-foreground mb-4" data-testid={`text-description-${job.id}`}>
-            {job.description}
-          </p>
+          <div className="flex items-center space-x-2">
+            <Badge className={getTypeBadgeColor(job.type)} data-testid={`badge-type-${job.id}`}>
+              <Clock className="w-3 h-3 mr-1" />
+              {job.type.charAt(0).toUpperCase() + job.type.slice(1)}
+            </Badge>
+          </div>
+          <div className="flex items-center space-x-2">
+            <Badge className={getExperienceBadgeColor(job.experienceLevel)} data-testid={`badge-experience-${job.id}`}>
+              {job.experienceLevel.charAt(0).toUpperCase() + job.experienceLevel.slice(1)} Level
+            </Badge>
+          </div>
+        </div>
+
+        {/* Salary */}
+        {job.salaryRange && (
+          <div className="flex items-center space-x-2 text-lg font-semibold text-primary">
+            <DollarSign className="w-5 h-5" />
+            <span data-testid={`text-salary-${job.id}`}>{job.salaryRange}</span>
+          </div>
+        )}
+
+        {/* Description */}
+        <p className="text-muted-foreground leading-relaxed" data-testid={`text-description-${job.id}`}>
+          {job.description.length > 150 ? `${job.description.substring(0, 150)}...` : job.description}
+        </p>
+
+        {/* Skills */}
+        <div className="space-y-2">
+          <h4 className="text-sm font-medium text-foreground">Required Skills</h4>
           <div className="flex flex-wrap gap-2">
-            {job.requiredSkills.map((skill, index) => (
-              <span 
+            {job.requiredSkills.slice(0, 6).map((skill, index) => (
+              <Badge 
                 key={index}
-                className="bg-secondary text-secondary-foreground px-3 py-1 rounded-full text-xs font-medium"
+                variant="secondary"
+                className="text-xs font-medium px-2 py-1 bg-secondary/60 hover:bg-secondary transition-colors"
                 data-testid={`badge-skill-${job.id}-${index}`}
               >
                 {skill}
-              </span>
+              </Badge>
             ))}
+            {job.requiredSkills.length > 6 && (
+              <Badge variant="outline" className="text-xs">
+                +{job.requiredSkills.length - 6} more
+              </Badge>
+            )}
           </div>
         </div>
-        <div className="flex flex-col space-y-2 ml-6">
-          <button 
-            className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 rounded-md text-sm font-medium transition-colors"
+
+        {/* Posted Date */}
+        {job.postedDate && (
+          <div className="flex items-center space-x-2 text-xs text-muted-foreground">
+            <Calendar className="w-3 h-3" />
+            <span>Posted {new Date(job.postedDate).toLocaleDateString()}</span>
+          </div>
+        )}
+
+        {/* Action Button */}
+        <div className="pt-2">
+          <Button 
             onClick={onApply}
+            className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-medium py-2.5 rounded-lg transition-all hover:shadow-md"
             data-testid={`button-apply-${job.id}`}
           >
             Apply Now
-          </button>
-          <button 
-            className="border border-border hover:bg-secondary text-foreground px-4 py-2 rounded-md text-sm font-medium transition-colors"
-            data-testid={`button-save-${job.id}`}
-          >
-            <Heart className="w-4 h-4 mr-1 inline" />
-            Save
-          </button>
+          </Button>
         </div>
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   );
 }

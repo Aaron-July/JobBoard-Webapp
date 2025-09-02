@@ -1,6 +1,6 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
-import { storage } from "./mongo-storage";
+import { storage } from "./storage";
 import { insertJobSchema, insertApplicationSchema, signupSchema, loginSchema } from "@shared/schema";
 import { generateToken, authenticateToken, requireRole, optionalAuth } from "./auth";
 import { z } from "zod";
@@ -171,6 +171,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(applications);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch job applications" });
+    }
+  });
+
+  app.get("/api/user/:userId/applications", authenticateToken, async (req, res) => {
+    try {
+      // Only allow users to see their own applications
+      if (req.user!.id !== req.params.userId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      const applications = await storage.getApplicationsByUser(req.params.userId);
+      res.json(applications);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch user applications" });
     }
   });
 

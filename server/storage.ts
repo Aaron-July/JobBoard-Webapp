@@ -26,6 +26,7 @@ export interface IStorage {
   getApplications(): Promise<Application[]>;
   getApplicationsByJob(jobId: string): Promise<Application[]>;
   getApplicationsByApplicant(email: string): Promise<Application[]>;
+  getApplicationsByUser(userId: string): Promise<Application[]>;
   createApplication(application: InsertApplication): Promise<Application>;
   updateApplicationStatus(id: string, status: string): Promise<Application | undefined>;
 }
@@ -204,6 +205,12 @@ export class MemStorage implements IStorage {
   async getApplicationsByApplicant(email: string): Promise<Application[]> {
     return Array.from(this.applications.values())
       .filter(app => app.applicantEmail === email)
+      .sort((a, b) => new Date(b.appliedDate!).getTime() - new Date(a.appliedDate!).getTime());
+  }
+
+  async getApplicationsByUser(userId: string): Promise<Application[]> {
+    return Array.from(this.applications.values())
+      .filter(app => app.applicantId === userId)
       .sort((a, b) => new Date(b.appliedDate!).getTime() - new Date(a.appliedDate!).getTime());
   }
 

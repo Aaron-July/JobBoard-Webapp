@@ -37,6 +37,7 @@ export interface IStorage {
   getApplications(): Promise<ApplicationType[]>;
   getApplicationsByJob(jobId: string): Promise<ApplicationType[]>;
   getApplicationsByApplicant(email: string): Promise<ApplicationType[]>;
+  getApplicationsByUser(userId: string): Promise<ApplicationType[]>;
   createApplication(application: InsertApplication): Promise<ApplicationType>;
   updateApplicationStatus(id: string, status: string): Promise<ApplicationType | undefined>;
 }
@@ -534,6 +535,22 @@ export class MongoStorage implements IStorage {
       return applications.map(app => this.transformApplication(app));
     } catch (error) {
       console.error('Error getting applications by applicant:', error);
+      return [];
+    }
+  }
+
+  async getApplicationsByUser(userId: string): Promise<ApplicationType[]> {
+    if (this.useInMemory) {
+      return Array.from(this.applications.values())
+        .filter(app => app.applicantId === userId)
+        .sort((a, b) => new Date(b.appliedDate!).getTime() - new Date(a.appliedDate!).getTime());
+    }
+
+    try {
+      const applications = await Application.find({ applicantId: userId }).sort({ createdAt: -1 });
+      return applications.map(app => this.transformApplication(app));
+    } catch (error) {
+      console.error('Error getting applications by user:', error);
       return [];
     }
   }
