@@ -1,10 +1,74 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
-import { storage } from "./storage";
-import { insertJobSchema, insertApplicationSchema } from "@shared/schema";
+import { storage } from "./mongo-storage";
+import { insertJobSchema, insertApplicationSchema, signupSchema, loginSchema } from "@shared/schema";
+import { generateToken, authenticateToken, requireRole, optionalAuth } from "./auth";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Authentication routes
+  app.post("/api/auth/signup", async (req, res) => {
+    try {
+      const validatedData = signupSchema.parse(req.body);
+      
+      // Check if user already exists
+      const existingUser = await storage.getUserByEmail(validatedData.email);
+      if (existingUser) {
+        return res.status(409).json({ message: "User already exists with this email" });
+      }
+
+      const user = await storage.createUser(validatedData);
+      const token = generateToken(user);
+
+      res.status(201).json({ user, token });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid input data", errors: error.errors });
+      }
+      console.error("Signup error:", error);
+      res.status(500).json({ message: "Failed to create user" });
+    }
+  });
+
+  app.post("/api/auth/login", async (req, res) => {
+    try {
+      const validatedData = loginSchema.parse(req.body);
+      
+      const user = await storage.validateUser(validatedData.email, validatedData.password);
+      if (!user) {
+        return res.status(401).json({ message: "Invalid email or password" });
+      }
+
+      const token = generateToken(user);
+      res.json({ user, token });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid input data", errors: error.errors });
+      }
+      console.error("Login error:", error);
+      res.status(500).json({ message: "Failed to login" });
+    }
+  });
+
+  app.post("/api/auth/logout", authenticateToken, async (req, res) => {
+    // With JWT, logout is typically handled client-side by removing the token
+    // Server-side logout would require token blacklisting, which we'll skip for simplicity
+    res.json({ message: "Logged out successfully" });
+  });
+
+  app.get("/api/auth/verify", authenticateToken, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user!.id);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      res.json({ user });
+    } catch (error) {
+      console.error("Token verification error:", error);
+      res.status(500).json({ message: "Failed to verify token" });
+    }
+  });
+
   // Job routes
   app.get("/api/jobs", async (req, res) => {
     try {
@@ -35,10 +99,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/jobs", async (req, res) => {
+  app.post("/api/jobs", authenticateToken, requireRole(['employer']), async (req, res) => {
     try {
       const validatedJob = insertJobSchema.parse(req.body);
-      const job = await storage.createJob(validatedJob);
+      // Set employerId from authenticated user
+      const jobData = { ...validatedJob, employerId: req.user!.id };
+      const job = await storage.createJob(jobData);
       res.status(201).json(job);
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -48,7 +114,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.put("/api/jobs/:id", async (req, res) => {
+  app.put("/api/jobs/:id", authenticateToken, requireRole(['employer']), async (req, res) => {
     try {
       const updates = insertJobSchema.partial().parse(req.body);
       const job = await storage.updateJob(req.params.id, updates);
@@ -64,7 +130,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/jobs/:id", async (req, res) => {
+  app.delete("/api/jobs/:id", authenticateToken, requireRole(['employer']), async (req, res) => {
     try {
       const deleted = await storage.deleteJob(req.params.id);
       if (!deleted) {
@@ -76,8 +142,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/employer/:employerId/jobs", async (req, res) => {
+  app.get("/api/employer/:employerId/jobs", authenticateToken, requireRole(['employer']), async (req, res) => {
     try {
+      // Only allow employers to see their own jobs
+      if (req.user!.id !== req.params.employerId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
       const jobs = await storage.getJobsByEmployer(req.params.employerId);
       res.json(jobs);
     } catch (error) {
@@ -135,8 +205,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Dashboard stats route
-  app.get("/api/employer/:employerId/stats", async (req, res) => {
+  app.get("/api/employer/:employerId/stats", authenticateToken, requireRole(['employer']), async (req, res) => {
     try {
+      // Only allow employers to see their own stats
+      if (req.user!.id !== req.params.employerId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      
       const jobs = await storage.getJobsByEmployer(req.params.employerId);
       const activeJobs = jobs.filter(job => job.status === "active").length;
       

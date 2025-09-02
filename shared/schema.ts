@@ -54,6 +54,20 @@ export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
 });
 
+// Authentication schemas
+export const signupSchema = z.object({
+  name: z.string().min(2, "Name must be at least 2 characters"),
+  email: z.string().email("Invalid email address"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+  role: z.enum(["job_seeker", "employer"]).default("job_seeker"),
+  companyName: z.string().optional()
+});
+
+export const loginSchema = z.object({
+  email: z.string().email("Invalid email address"),
+  password: z.string().min(1, "Password is required")
+});
+
 export type InsertJob = z.infer<typeof insertJobSchema>;
 export type Job = typeof jobs.$inferSelect;
 
@@ -62,3 +76,20 @@ export type Application = typeof applications.$inferSelect;
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+
+// Authentication types
+export type SignupRequest = z.infer<typeof signupSchema>;
+export type LoginRequest = z.infer<typeof loginSchema>;
+
+export interface AuthUser {
+  id: string;
+  name: string;
+  email: string;
+  role: "job_seeker" | "employer";
+  companyName?: string;
+}
+
+export interface AuthResponse {
+  user: AuthUser;
+  token: string;
+}
