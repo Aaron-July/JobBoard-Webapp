@@ -2,12 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/lib/auth-context";
 import { Button } from "@/components/ui/button";
-
-interface NavigationLink {
-  href: string;
-  label: string;
-  isPrimary?: boolean;
-}
+import { Menu, X } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,6 +12,12 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+
+interface NavigationLink {
+  href: string;
+  label: string;
+  isPrimary?: boolean;
+}
 
 export default function Navigation() {
   const [location] = useLocation();
@@ -40,40 +41,39 @@ export default function Navigation() {
     };
   }, [mobileMenuOpen]);
 
-  // Helper function to check if a link is active
   const isActivePage = (path: string) => {
     if (path === "/" && location === "/") return true;
     if (path !== "/" && location.startsWith(path)) return true;
     return false;
   };
 
-  // Close mobile menu when clicking a link
+  const getUserInitials = (name: string) => {
+    return name?.split(' ')
+      .map(n => n[0])
+      .join('')
+      .toUpperCase()
+      .slice(0, 2) || 'U';
+  };
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      setMobileMenuOpen(false);
+      // Redirect handled by auth context
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
+  };
+
   const handleMobileLinkClick = () => {
     setMobileMenuOpen(false);
   };
 
-  // Handle logout
-  const handleLogout = () => {
-    logout();
-    setMobileMenuOpen(false);
-  };
-
-  // Get user initials for avatar
-  const getUserInitials = (name: string) => {
-    return name
-      .split(' ')
-      .map(word => word.charAt(0))
-      .join('')
-      .toUpperCase()
-      .slice(0, 2);
-  };
-
-  // Navigation links based on user role
   const getNavigationLinks = (): NavigationLink[] => {
-    const baseLinks = [
+    const baseLinks: NavigationLink[] = [
       { href: "/", label: "Home" },
       { href: "/jobs", label: "Jobs" },
-      { href: "/about-us", label: "About Us" },
+      { href: "/about", label: "About Us" },
       { href: "/pricing", label: "Pricing" }
     ];
 
@@ -216,7 +216,7 @@ export default function Navigation() {
                 <Link href="/signup">
                   <Button 
                     size="sm"
-                    className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-md hover:shadow-lg transition-all"
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground transition-colors shadow-md hover:shadow-lg"
                     data-testid="button-sign-up"
                   >
                     Sign Up
@@ -225,108 +225,119 @@ export default function Navigation() {
               </div>
             )}
 
-            {/* Mobile menu button */}
+            {/* Mobile hamburger menu button */}
             <div className="md:hidden">
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 text-sm font-medium"
+                className="p-2 hover:bg-secondary/80 transition-colors"
+                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                 data-testid="button-mobile-menu"
               >
-                {mobileMenuOpen ? "Close" : "Menu"}
+                {mobileMenuOpen ? (
+                  <X className="w-6 h-6 text-foreground" />
+                ) : (
+                  <Menu className="w-6 h-6 text-foreground" />
+                )}
               </Button>
             </div>
           </div>
         </div>
 
         {/* Mobile Navigation Menu */}
-        {mobileMenuOpen && (
-          <div className="md:hidden border-t border-border/40 bg-background/95 backdrop-blur">
-            <div className="px-2 pt-2 pb-3 space-y-1">
-              {navigationLinks.map((link) => (
-                <Link key={link.href} href={link.href} onClick={handleMobileLinkClick}>
-                  <Button
-                    variant={link.isPrimary ? "default" : isActivePage(link.href) ? "secondary" : "ghost"}
-                    size="sm"
-                    className={`
-                      w-full justify-start transition-all duration-200
-                      ${isActivePage(link.href) && !link.isPrimary
-                        ? "bg-secondary text-secondary-foreground" 
-                        : ""
-                      }
-                      ${link.isPrimary 
-                        ? "bg-primary hover:bg-primary/90 text-primary-foreground" 
-                        : "hover:bg-secondary/80"
-                      }
-                    `}
-                    data-testid={`mobile-link-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
-                  >
-                    {link.label}
-                  </Button>
-                </Link>
-              ))}
+        <div className={`md:hidden border-t border-border/40 bg-background/95 backdrop-blur transition-all duration-300 ease-in-out ${
+          mobileMenuOpen 
+            ? "max-h-screen opacity-100 visible" 
+            : "max-h-0 opacity-0 invisible overflow-hidden"
+        }`}>
+          <div className="px-2 pt-2 pb-3 space-y-1">
+            {navigationLinks.map((link, index) => (
+              <Link key={link.href} href={link.href} onClick={handleMobileLinkClick}>
+                <Button
+                  variant={link.isPrimary ? "default" : isActivePage(link.href) ? "secondary" : "ghost"}
+                  size="sm"
+                  className={`
+                    w-full justify-start transition-all duration-200 transform
+                    ${mobileMenuOpen ? "translate-x-0 opacity-100" : "-translate-x-4 opacity-0"}
+                    ${isActivePage(link.href) && !link.isPrimary
+                      ? "bg-secondary text-secondary-foreground" 
+                      : ""
+                    }
+                    ${link.isPrimary 
+                      ? "bg-primary hover:bg-primary/90 text-primary-foreground" 
+                      : "hover:bg-secondary/80"
+                    }
+                  `}
+                  style={{ transitionDelay: mobileMenuOpen ? `${index * 50}ms` : "0ms" }}
+                  data-testid={`mobile-link-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
+                >
+                  {link.label}
+                </Button>
+              </Link>
+            ))}
 
-              {/* Mobile User Section */}
-              <div className="pt-4 border-t border-border/40">
-                {isAuthenticated && user ? (
-                  <div className="space-y-2">
-                    <div className="flex items-center space-x-3 px-3 py-2">
-                      <Avatar className="w-10 h-10">
-                        <AvatarFallback className="bg-primary/10 text-primary font-medium">
-                          {getUserInitials(user.name)}
-                        </AvatarFallback>
-                      </Avatar>
-                      <div>
-                        <div className="text-sm font-medium text-foreground">{user.name}</div>
-                        <div className="text-xs text-muted-foreground">{user.email}</div>
-                        {user.role === "employer" && user.companyName && (
-                          <div className="text-xs text-muted-foreground">{user.companyName}</div>
-                        )}
-                      </div>
+            {/* Mobile User Section */}
+            <div className={`pt-4 border-t border-border/40 transition-all duration-300 transform ${
+              mobileMenuOpen ? "translate-x-0 opacity-100" : "-translate-x-4 opacity-0"
+            }`} style={{ transitionDelay: mobileMenuOpen ? `${navigationLinks.length * 50 + 100}ms` : "0ms" }}>
+              {isAuthenticated && user ? (
+                <div className="space-y-2">
+                  <div className="flex items-center space-x-3 px-3 py-2">
+                    <Avatar className="w-10 h-10">
+                      <AvatarFallback className="bg-primary/10 text-primary font-medium">
+                        {getUserInitials(user.name)}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div>
+                      <div className="text-sm font-medium text-foreground">{user.name}</div>
+                      <div className="text-xs text-muted-foreground">{user.email}</div>
+                      {user.role === "employer" && user.companyName && (
+                        <div className="text-xs text-muted-foreground">{user.companyName}</div>
+                      )}
                     </div>
-                    <Link href="/profile" onClick={handleMobileLinkClick}>
-                      <Button variant="ghost" size="sm" className="w-full justify-start">
-                        Profile
-                      </Button>
-                    </Link>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={handleLogout}
-                      className="w-full justify-start text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950"
-                      data-testid="mobile-button-logout"
-                    >
-                      Logout
+                  </div>
+                  <Link href="/profile" onClick={handleMobileLinkClick}>
+                    <Button variant="ghost" size="sm" className="w-full justify-start hover:bg-secondary/80 transition-colors">
+                      Profile
                     </Button>
-                  </div>
-                ) : (
-                  <div className="space-y-2">
-                    <Link href="/login" onClick={handleMobileLinkClick}>
-                      <Button 
-                        variant="ghost" 
-                        size="sm" 
-                        className="w-full justify-start"
-                        data-testid="mobile-button-sign-in"
-                      >
-                        Sign In
-                      </Button>
-                    </Link>
-                    <Link href="/signup" onClick={handleMobileLinkClick}>
-                      <Button 
-                        size="sm" 
-                        className="w-full justify-start bg-primary hover:bg-primary/90 text-primary-foreground"
-                        data-testid="mobile-button-sign-up"
-                      >
-                        Sign Up
-                      </Button>
-                    </Link>
-                  </div>
-                )}
-              </div>
+                  </Link>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={handleLogout}
+                    className="w-full justify-start text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950 transition-colors"
+                    data-testid="mobile-button-logout"
+                  >
+                    Logout
+                  </Button>
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  <Link href="/login" onClick={handleMobileLinkClick}>
+                    <Button 
+                      variant="ghost" 
+                      size="sm" 
+                      className="w-full justify-start hover:bg-secondary/80 transition-colors"
+                      data-testid="mobile-button-sign-in"
+                    >
+                      Sign In
+                    </Button>
+                  </Link>
+                  <Link href="/signup" onClick={handleMobileLinkClick}>
+                    <Button 
+                      size="sm" 
+                      className="w-full justify-start bg-primary hover:bg-primary/90 text-primary-foreground transition-colors shadow-md hover:shadow-lg"
+                      data-testid="mobile-button-sign-up"
+                    >
+                      Sign Up
+                    </Button>
+                  </Link>
+                </div>
+              )}
             </div>
           </div>
-        )}
+        </div>
       </div>
     </nav>
   );
