@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 interface NavigationLink {
   href: string;
   label: string;
-  icon: React.ComponentType<any>;
   isPrimary?: boolean;
 }
 import {
@@ -18,21 +17,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { 
-  User, 
-  LogOut, 
-  Menu, 
-  X, 
-  Home,
-  Briefcase,
-  LayoutDashboard,
-  UserCircle,
-  PlusCircle,
-  Info,
-  Mail,
-  ChevronDown,
-  DollarSign
-} from "lucide-react";
 
 export default function Navigation() {
   const [location] = useLocation();
@@ -87,32 +71,32 @@ export default function Navigation() {
   // Navigation links based on user role
   const getNavigationLinks = (): NavigationLink[] => {
     const baseLinks = [
-      { href: "/", label: "Home", icon: Home },
-      { href: "/jobs", label: "Jobs", icon: Briefcase },
-      { href: "/about-us", label: "About", icon: Info },
-      { href: "/pricing", label: "Pricing", icon: DollarSign }
+      { href: "/", label: "Home" },
+      { href: "/jobs", label: "Jobs" },
+      { href: "/about-us", label: "About Us" },
+      { href: "/pricing", label: "Pricing" }
     ];
 
     if (!isAuthenticated) {
       return [
         ...baseLinks,
-        { href: "/contact", label: "Contact", icon: Mail }
+        { href: "/contact", label: "Contact" }
       ];
     }
 
     const authenticatedLinks = [...baseLinks];
 
     // Add contact link for authenticated users
-    authenticatedLinks.push({ href: "/contact", label: "Contact", icon: Mail });
+    authenticatedLinks.push({ href: "/contact", label: "Contact" });
 
     if (user?.role === "job_seeker") {
       authenticatedLinks.push(
-        { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard }
+        { href: "/dashboard", label: "Dashboard" }
       );
     } else if (user?.role === "employer") {
       authenticatedLinks.push(
-        { href: "/employer", label: "Dashboard", icon: LayoutDashboard },
-        { href: "/post-job", label: "Post a Job", icon: PlusCircle, isPrimary: true }
+        { href: "/employer", label: "Dashboard" },
+        { href: "/post-job", label: "Post a Job", isPrimary: true }
       );
     }
 
@@ -129,13 +113,10 @@ export default function Navigation() {
           <div className="flex-shrink-0">
             <Link 
               href="/" 
-              className="flex items-center space-x-2 text-2xl font-bold text-primary hover:text-primary/80 transition-colors" 
+              className="text-2xl font-bold text-primary hover:text-primary/80 transition-colors" 
               data-testid="link-logo"
             >
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center">
-                <Briefcase className="w-5 h-5 text-primary-foreground" />
-              </div>
-              <span>JobConnect</span>
+              JobConnect
             </Link>
           </div>
 
@@ -147,7 +128,7 @@ export default function Navigation() {
                   variant={link.isPrimary ? "default" : isActivePage(link.href) ? "secondary" : "ghost"}
                   size="sm"
                   className={`
-                    flex items-center space-x-2 transition-all duration-200
+                    transition-all duration-200
                     ${isActivePage(link.href) && !link.isPrimary
                       ? "bg-secondary text-secondary-foreground" 
                       : ""
@@ -157,10 +138,9 @@ export default function Navigation() {
                       : "hover:bg-secondary/80"
                     }
                   `}
-                  data-testid={`link-${link.label.toLowerCase().replace(' ', '-')}`}
+                  data-testid={`link-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
                 >
-                  <link.icon className="w-4 h-4" />
-                  <span>{link.label}</span>
+                  {link.label}
                 </Button>
               </Link>
             ))}
@@ -194,7 +174,6 @@ export default function Navigation() {
                           <div className="text-xs text-muted-foreground">{user.companyName}</div>
                         )}
                       </div>
-                      <ChevronDown className="w-4 h-4 text-muted-foreground" />
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="w-56">
@@ -211,15 +190,13 @@ export default function Navigation() {
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem asChild>
-                      <Link href="/profile" className="flex items-center cursor-pointer">
-                        <UserCircle className="mr-2 h-4 w-4" />
-                        <span>Profile</span>
+                      <Link href="/profile" className="cursor-pointer">
+                        Profile
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={handleLogout} className="text-red-600 cursor-pointer">
-                      <LogOut className="mr-2 h-4 w-4" />
-                      <span>Logout</span>
+                      Logout
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -254,14 +231,10 @@ export default function Navigation() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2"
+                className="p-2 text-sm font-medium"
                 data-testid="button-mobile-menu"
               >
-                {mobileMenuOpen ? (
-                  <X className="w-6 h-6" />
-                ) : (
-                  <Menu className="w-6 h-6" />
-                )}
+                {mobileMenuOpen ? "Close" : "Menu"}
               </Button>
             </div>
           </div>
@@ -277,7 +250,7 @@ export default function Navigation() {
                     variant={link.isPrimary ? "default" : isActivePage(link.href) ? "secondary" : "ghost"}
                     size="sm"
                     className={`
-                      w-full justify-start space-x-3 transition-all duration-200
+                      w-full justify-start transition-all duration-200
                       ${isActivePage(link.href) && !link.isPrimary
                         ? "bg-secondary text-secondary-foreground" 
                         : ""
@@ -287,10 +260,9 @@ export default function Navigation() {
                         : "hover:bg-secondary/80"
                       }
                     `}
-                    data-testid={`mobile-link-${link.label.toLowerCase().replace(' ', '-')}`}
+                    data-testid={`mobile-link-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
                   >
-                    <link.icon className="w-5 h-5" />
-                    <span>{link.label}</span>
+                    {link.label}
                   </Button>
                 </Link>
               ))}
@@ -314,20 +286,18 @@ export default function Navigation() {
                       </div>
                     </div>
                     <Link href="/profile" onClick={handleMobileLinkClick}>
-                      <Button variant="ghost" size="sm" className="w-full justify-start space-x-3">
-                        <UserCircle className="w-5 h-5" />
-                        <span>Profile</span>
+                      <Button variant="ghost" size="sm" className="w-full justify-start">
+                        Profile
                       </Button>
                     </Link>
                     <Button
                       variant="ghost"
                       size="sm"
                       onClick={handleLogout}
-                      className="w-full justify-start space-x-3 text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950"
+                      className="w-full justify-start text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950"
                       data-testid="mobile-button-logout"
                     >
-                      <LogOut className="w-5 h-5" />
-                      <span>Logout</span>
+                      Logout
                     </Button>
                   </div>
                 ) : (
@@ -336,21 +306,19 @@ export default function Navigation() {
                       <Button 
                         variant="ghost" 
                         size="sm" 
-                        className="w-full justify-start space-x-3"
+                        className="w-full justify-start"
                         data-testid="mobile-button-sign-in"
                       >
-                        <User className="w-5 h-5" />
-                        <span>Sign In</span>
+                        Sign In
                       </Button>
                     </Link>
                     <Link href="/signup" onClick={handleMobileLinkClick}>
                       <Button 
                         size="sm" 
-                        className="w-full justify-start space-x-3 bg-primary hover:bg-primary/90 text-primary-foreground"
+                        className="w-full justify-start bg-primary hover:bg-primary/90 text-primary-foreground"
                         data-testid="mobile-button-sign-up"
                       >
-                        <PlusCircle className="w-5 h-5" />
-                        <span>Sign Up</span>
+                        Sign Up
                       </Button>
                     </Link>
                   </div>
