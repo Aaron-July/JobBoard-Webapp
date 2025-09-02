@@ -1,0 +1,231 @@
+import { type Job, type InsertJob, type Application, type InsertApplication, type User, type InsertUser } from "@shared/schema";
+import { randomUUID } from "crypto";
+
+export interface IStorage {
+  // User methods
+  getUser(id: string): Promise<User | undefined>;
+  getUserByUsername(username: string): Promise<User | undefined>;
+  getUserByEmail(email: string): Promise<User | undefined>;
+  createUser(user: InsertUser): Promise<User>;
+
+  // Job methods
+  getJobs(filters?: {
+    search?: string;
+    location?: string;
+    type?: string[];
+    experienceLevel?: string[];
+    salaryRange?: string;
+  }): Promise<Job[]>;
+  getJob(id: string): Promise<Job | undefined>;
+  getJobsByEmployer(employerId: string): Promise<Job[]>;
+  createJob(job: InsertJob): Promise<Job>;
+  updateJob(id: string, updates: Partial<InsertJob>): Promise<Job | undefined>;
+  deleteJob(id: string): Promise<boolean>;
+
+  // Application methods
+  getApplications(): Promise<Application[]>;
+  getApplicationsByJob(jobId: string): Promise<Application[]>;
+  getApplicationsByApplicant(email: string): Promise<Application[]>;
+  createApplication(application: InsertApplication): Promise<Application>;
+  updateApplicationStatus(id: string, status: string): Promise<Application | undefined>;
+}
+
+export class MemStorage implements IStorage {
+  private users: Map<string, User>;
+  private jobs: Map<string, Job>;
+  private applications: Map<string, Application>;
+
+  constructor() {
+    this.users = new Map();
+    this.jobs = new Map();
+    this.applications = new Map();
+    
+    // Initialize with some sample data
+    this.initializeSampleData();
+  }
+
+  private async initializeSampleData() {
+    // Create sample employer
+    const employer = await this.createUser({
+      username: "techcorp",
+      password: "password123",
+      email: "hr@techcorp.com",
+      role: "employer",
+      companyName: "TechCorp Inc."
+    });
+
+    // Create sample jobs
+    await this.createJob({
+      title: "Senior Frontend Developer",
+      company: "TechCorp Inc.",
+      location: "San Francisco, CA",
+      type: "full-time",
+      experienceLevel: "senior",
+      salaryRange: "$120k - $150k",
+      description: "We're looking for a talented frontend developer to join our growing team. You'll work on cutting-edge React applications and collaborate with our design team to create amazing user experiences.",
+      requiredSkills: ["React", "TypeScript", "Node.js"],
+      employerId: employer.id,
+      status: "active"
+    });
+
+    await this.createJob({
+      title: "Full Stack Developer",
+      company: "StartupXYZ",
+      location: "Remote",
+      type: "full-time",
+      experienceLevel: "mid",
+      salaryRange: "$90k - $130k",
+      description: "Join our innovative startup as a full-stack developer. You'll have the opportunity to work across our entire tech stack and help build products that make a real impact.",
+      requiredSkills: ["Python", "Django", "PostgreSQL"],
+      employerId: employer.id,
+      status: "active"
+    });
+
+    await this.createJob({
+      title: "Mobile App Developer",
+      company: "AppTech Solutions",
+      location: "New York, NY",
+      type: "contract",
+      experienceLevel: "mid",
+      salaryRange: "$80k - $110k",
+      description: "We're seeking an experienced mobile developer to create iOS and Android applications. This is a great opportunity to work on consumer-facing apps with millions of users.",
+      requiredSkills: ["React Native", "Swift", "Kotlin"],
+      employerId: employer.id,
+      status: "active"
+    });
+  }
+
+  // User methods
+  async getUser(id: string): Promise<User | undefined> {
+    return this.users.get(id);
+  }
+
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    return Array.from(this.users.values()).find(user => user.username === username);
+  }
+
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    return Array.from(this.users.values()).find(user => user.email === email);
+  }
+
+  async createUser(insertUser: InsertUser): Promise<User> {
+    const id = randomUUID();
+    const user: User = { ...insertUser, id };
+    this.users.set(id, user);
+    return user;
+  }
+
+  // Job methods
+  async getJobs(filters?: {
+    search?: string;
+    location?: string;
+    type?: string[];
+    experienceLevel?: string[];
+    salaryRange?: string;
+  }): Promise<Job[]> {
+    let jobs = Array.from(this.jobs.values()).filter(job => job.status === "active");
+
+    if (filters) {
+      if (filters.search) {
+        const searchLower = filters.search.toLowerCase();
+        jobs = jobs.filter(job => 
+          job.title.toLowerCase().includes(searchLower) ||
+          job.company.toLowerCase().includes(searchLower) ||
+          job.description.toLowerCase().includes(searchLower) ||
+          job.requiredSkills.some(skill => skill.toLowerCase().includes(searchLower))
+        );
+      }
+
+      if (filters.location) {
+        const locationLower = filters.location.toLowerCase();
+        jobs = jobs.filter(job => 
+          job.location.toLowerCase().includes(locationLower)
+        );
+      }
+
+      if (filters.type && filters.type.length > 0) {
+        jobs = jobs.filter(job => filters.type!.includes(job.type));
+      }
+
+      if (filters.experienceLevel && filters.experienceLevel.length > 0) {
+        jobs = jobs.filter(job => filters.experienceLevel!.includes(job.experienceLevel));
+      }
+    }
+
+    return jobs.sort((a, b) => new Date(b.postedDate!).getTime() - new Date(a.postedDate!).getTime());
+  }
+
+  async getJob(id: string): Promise<Job | undefined> {
+    return this.jobs.get(id);
+  }
+
+  async getJobsByEmployer(employerId: string): Promise<Job[]> {
+    return Array.from(this.jobs.values())
+      .filter(job => job.employerId === employerId)
+      .sort((a, b) => new Date(b.postedDate!).getTime() - new Date(a.postedDate!).getTime());
+  }
+
+  async createJob(job: InsertJob): Promise<Job> {
+    const id = randomUUID();
+    const newJob: Job = { 
+      ...job, 
+      id, 
+      postedDate: new Date(),
+    };
+    this.jobs.set(id, newJob);
+    return newJob;
+  }
+
+  async updateJob(id: string, updates: Partial<InsertJob>): Promise<Job | undefined> {
+    const job = this.jobs.get(id);
+    if (!job) return undefined;
+
+    const updatedJob = { ...job, ...updates };
+    this.jobs.set(id, updatedJob);
+    return updatedJob;
+  }
+
+  async deleteJob(id: string): Promise<boolean> {
+    return this.jobs.delete(id);
+  }
+
+  // Application methods
+  async getApplications(): Promise<Application[]> {
+    return Array.from(this.applications.values())
+      .sort((a, b) => new Date(b.appliedDate!).getTime() - new Date(a.appliedDate!).getTime());
+  }
+
+  async getApplicationsByJob(jobId: string): Promise<Application[]> {
+    return Array.from(this.applications.values())
+      .filter(app => app.jobId === jobId)
+      .sort((a, b) => new Date(b.appliedDate!).getTime() - new Date(a.appliedDate!).getTime());
+  }
+
+  async getApplicationsByApplicant(email: string): Promise<Application[]> {
+    return Array.from(this.applications.values())
+      .filter(app => app.applicantEmail === email)
+      .sort((a, b) => new Date(b.appliedDate!).getTime() - new Date(a.appliedDate!).getTime());
+  }
+
+  async createApplication(application: InsertApplication): Promise<Application> {
+    const id = randomUUID();
+    const newApplication: Application = { 
+      ...application, 
+      id, 
+      appliedDate: new Date(),
+    };
+    this.applications.set(id, newApplication);
+    return newApplication;
+  }
+
+  async updateApplicationStatus(id: string, status: string): Promise<Application | undefined> {
+    const application = this.applications.get(id);
+    if (!application) return undefined;
+
+    const updatedApplication = { ...application, status };
+    this.applications.set(id, updatedApplication);
+    return updatedApplication;
+  }
+}
+
+export const storage = new MemStorage();
