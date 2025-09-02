@@ -95,7 +95,7 @@ export default function JobCard({ job, onApply }: JobCardProps) {
         <div className="space-y-2">
           <h4 className="text-sm font-medium text-foreground">Required Skills</h4>
           <div className="flex flex-wrap gap-2">
-            {job.requiredSkills.slice(0, 6).map((skill, index) => (
+            {(job.requiredSkills || []).slice(0, 6).map((skill, index) => (
               <Badge 
                 key={index}
                 variant="secondary"
@@ -105,9 +105,9 @@ export default function JobCard({ job, onApply }: JobCardProps) {
                 {skill}
               </Badge>
             ))}
-            {job.requiredSkills.length > 6 && (
+            {(job.requiredSkills || []).length > 6 && (
               <Badge variant="outline" className="text-xs">
-                +{job.requiredSkills.length - 6} more
+                +{(job.requiredSkills || []).length - 6} more
               </Badge>
             )}
           </div>

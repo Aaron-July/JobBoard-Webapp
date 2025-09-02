@@ -1,4 +1,4 @@
-import { type Job, type InsertJob, type Application, type InsertApplication, type User, type InsertUser } from "@shared/schema";
+import { type Job, type InsertJob, type Application, type InsertApplication, type User, type InsertUser, type AuthUser, type SignupRequest } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -6,7 +6,8 @@ export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   getUserByEmail(email: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  createUser(userData: SignupRequest): Promise<AuthUser>;
+  validateUser(email: string, password: string): Promise<AuthUser | null>;
 
   // Job methods
   getJobs(filters?: {
@@ -109,11 +110,40 @@ export class MemStorage implements IStorage {
     return Array.from(this.users.values()).find(user => user.email === email);
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
+  async createUser(userData: SignupRequest): Promise<AuthUser> {
     const id = randomUUID();
-    const user: User = { ...insertUser, id };
+    const user: User = { 
+      id, 
+      username: userData.email, // Use email as username
+      email: userData.email,
+      password: userData.password, // Note: In real app, this should be hashed
+      role: userData.role || "job_seeker",
+      companyName: userData.companyName || null
+    };
     this.users.set(id, user);
-    return user;
+    
+    return {
+      id,
+      name: userData.name,
+      email: userData.email,
+      role: userData.role,
+      companyName: userData.companyName
+    };
+  }
+
+  async validateUser(email: string, password: string): Promise<AuthUser | null> {
+    const user = await this.getUserByEmail(email);
+    if (!user || user.password !== password) {
+      return null;
+    }
+    
+    return {
+      id: user.id,
+      name: user.username, // Using username as display name
+      email: user.email,
+      role: user.role as "job_seeker" | "employer",
+      companyName: user.companyName || undefined
+    };
   }
 
   // Job methods
