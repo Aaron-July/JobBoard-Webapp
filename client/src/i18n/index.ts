@@ -34,6 +34,35 @@ const en = {
       companies: "Companies",
       jobSeekers: "Job Seekers",
       successfulPlacements: "Successful Placements"
+    },
+    features: {
+      title: "Why Choose JobConnect?",
+      subtitle: "Discover the features that make our platform the preferred choice for job seekers and employers alike.",
+      search: {
+        title: "Smart Job Search",
+        description: "Advanced filters and AI-powered search help you find the perfect job opportunities that match your skills and preferences."
+      },
+      ai: {
+        title: "AI-Powered Recommendations",
+        description: "Get personalized job recommendations based on your profile, experience, and career goals using our intelligent matching system."
+      },
+      tracking: {
+        title: "Application Tracking",
+        description: "Keep track of all your job applications in one place. Monitor status updates and never miss an opportunity."
+      },
+      security: {
+        title: "Secure & Trusted",
+        description: "Your data is protected with enterprise-grade security. All employers are verified to ensure legitimate opportunities."
+      }
+    },
+    testimonials: {
+      title: "What Our Users Say",
+      subtitle: "Hear from job seekers and employers who have found success through our platform."
+    },
+    cta: {
+      title: "Ready to Get Started?",
+      subtitle: "Join thousands of professionals who have already found success on our platform.",
+      button: "Get Started Today"
     }
   },
   auth: {
@@ -285,6 +314,35 @@ const ja = {
       companies: "企業数",
       jobSeekers: "求職者数",
       successfulPlacements: "成功事例数"
+    },
+    features: {
+      title: "なぜJobConnectを選ぶのか？",
+      subtitle: "求職者と雇用主の両方から愛される、私たちのプラットフォームの特徴をご紹介します。",
+      search: {
+        title: "スマート求人検索",
+        description: "高度なフィルターとAI搭載検索で、あなたのスキルと好みに完璧にマッチする求人を見つけましょう。"
+      },
+      ai: {
+        title: "AI求人推薦",
+        description: "あなたのプロフィール、経験、キャリア目標に基づいて、インテリジェントなマッチングシステムによる個別の求人推薦を受け取りましょう。"
+      },
+      tracking: {
+        title: "応募追跡",
+        description: "すべての求人応募を一箇所で管理し、ステータスの更新を監視して機会を逃しません。"
+      },
+      security: {
+        title: "安全で信頼できる",
+        description: "あなたのデータは企業レベルのセキュリティで保護されています。すべての雇用主は検証済みで、正当な機会を保証します。"
+      }
+    },
+    testimonials: {
+      title: "利用者の声",
+      subtitle: "私たちのプラットフォームで成功を見つけた求職者と雇用主の声をお聞きください。"
+    },
+    cta: {
+      title: "始める準備はできましたか？",
+      subtitle: "すでに私たちのプラットフォームで成功を見つけた何千人もの専門家に参加しましょう。",
+      button: "今すぐ始める"
     }
   },
   auth: {

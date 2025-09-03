@@ -138,10 +138,10 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-              Why Choose JobConnect?
+              {t('home.features.title')}
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Discover the features that make our platform the preferred choice for job seekers and employers alike.
+              {t('home.features.subtitle')}
             </p>
           </div>
           
@@ -152,11 +152,11 @@ export default function LandingPage() {
                 <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Search className="w-8 h-8 text-primary" />
                 </div>
-                <CardTitle className="text-xl font-semibold">Smart Job Search</CardTitle>
+                <CardTitle className="text-xl font-semibold">{t('home.features.search.title')}</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground text-center leading-relaxed">
-                  Advanced filters and AI-powered search help you find the perfect job opportunities that match your skills and preferences.
+                  {t('home.features.search.description')}
                 </p>
               </CardContent>
             </Card>
@@ -167,11 +167,11 @@ export default function LandingPage() {
                 <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-accent/10 to-accent/5 border border-accent/10 flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Zap className="w-8 h-8 text-accent" />
                 </div>
-                <CardTitle className="text-xl font-semibold">AI-Powered Recommendations</CardTitle>
+                <CardTitle className="text-xl font-semibold">{t('home.features.ai.title')}</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground text-center leading-relaxed">
-                  Get personalized job recommendations based on your profile, experience, and career goals using our intelligent matching system.
+                  {t('home.features.ai.description')}
                 </p>
               </CardContent>
             </Card>
@@ -182,11 +182,11 @@ export default function LandingPage() {
                 <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-green-500/10 to-green-500/5 border border-green-500/10 flex items-center justify-center group-hover:scale-110 transition-transform">
                   <CheckCircle className="w-8 h-8 text-green-500" />
                 </div>
-                <CardTitle className="text-xl font-semibold">Application Tracking</CardTitle>
+                <CardTitle className="text-xl font-semibold">{t('home.features.tracking.title')}</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground text-center leading-relaxed">
-                  Keep track of all your job applications in one place. Monitor status updates and never miss an opportunity.
+                  {t('home.features.tracking.description')}
                 </p>
               </CardContent>
             </Card>
@@ -197,11 +197,11 @@ export default function LandingPage() {
                 <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-purple-500/10 to-purple-500/5 border border-purple-500/10 flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Shield className="w-8 h-8 text-purple-500" />
                 </div>
-                <CardTitle className="text-xl font-semibold">Secure & Trusted</CardTitle>
+                <CardTitle className="text-xl font-semibold">{t('home.features.security.title')}</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground text-center leading-relaxed">
-                  Your data is protected with enterprise-grade security. All employers are verified to ensure legitimate opportunities.
+                  {t('home.features.security.description')}
                 </p>
               </CardContent>
             </Card>
@@ -214,10 +214,10 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-              What Our Users Say
+              {t('home.testimonials.title')}
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Hear from job seekers and employers who have found success through our platform.
+              {t('home.testimonials.subtitle')}
             </p>
           </div>
           
@@ -304,10 +304,10 @@ export default function LandingPage() {
       <section className="py-20 bg-gradient-to-r from-primary/10 to-accent/10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">
-            Ready to Get Started?
+            {t('home.cta.title')}
           </h2>
           <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-            Join thousands of professionals who have already found success on our platform.
+            {t('home.cta.subtitle')}
           </p>
           <Button 
             size="lg"
@@ -315,7 +315,7 @@ export default function LandingPage() {
             className="bg-primary hover:bg-primary/90 text-primary-foreground px-10 py-4 text-lg font-medium transition-all hover:shadow-lg hover:scale-105"
             data-testid="button-get-started-cta"
           >
-            Get Started Today
+            {t('home.cta.button')}
             <ChevronRight className="w-5 h-5 ml-2" />
           </Button>
         </div>
