@@ -451,7 +451,26 @@
     "story": "Our Story",
     "storyText": "JobConnect was born from a simple frustration: the job search process was broken. Our founders, Sarah and Michael, experienced firsthand how difficult it was to find the right opportunities and connect with the right people. In 2023, they decided to build something better. Starting in a small coffee shop in San Francisco, they created the first version of JobConnect with a clear goal: make job searching and hiring more human, more intelligent, and more effective. What started as a weekend project quickly grew into a mission. We assembled a team of passionate individuals who shared our vision of transforming the employment landscape through technology and genuine care for user experience. Today, we're proud to serve thousands of job seekers and hundreds of companies, facilitating meaningful career connections every day. Our journey is just beginning, and we're excited to continue building the future of work.",
     "values": "Our Values",
-    "valuesText": "We believe in transparency, innovation, and creating meaningful connections that advance careers and build stronger organizations.",
+    "valuesText": "The principles that guide everything we do at JobConnect.",
+    "valuesSection": {
+      "humanCentered": {
+        "title": "Human-Centered",
+        "description": "We put people first in everything we design and build, ensuring technology serves humanity, not the other way around."
+      },
+      "resultsDriven": {
+        "title": "Results-Driven",
+        "description": "We measure our success by the success of our users - every job match and career advancement drives us forward."
+      },
+      "authentic": {
+        "title": "Authentic",
+        "description": "We believe in transparency, honesty, and building genuine relationships between job seekers and employers."
+      }
+    },
+    "cta": {
+      "title": "Ready to Start Your Journey?",
+      "subtitle": "Join thousands of professionals who have already discovered their next opportunity through JobConnect.",
+      "browseJobs": "Browse Jobs"
+    },
     "teamTitle": "Meet Our Team",
     "teamSubtitle": "The passionate individuals working every day to revolutionize how people find careers and companies discover talent.",
     "team": {

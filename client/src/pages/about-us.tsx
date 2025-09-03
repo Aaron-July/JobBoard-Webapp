@@ -222,9 +222,9 @@ export default function AboutUs() {
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">Our Values</h2>
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">{t('aboutUs.values')}</h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              The principles that guide everything we do at JobConnect.
+              {t('aboutUs.valuesText')}
             </p>
           </div>
           
@@ -233,9 +233,9 @@ export default function AboutUs() {
               <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/10 flex items-center justify-center">
                 <Users className="w-8 h-8 text-primary" />
               </div>
-              <h3 className="text-xl font-semibold text-foreground mb-3">Human-Centered</h3>
+              <h3 className="text-xl font-semibold text-foreground mb-3">{t('aboutUs.valuesSection.humanCentered.title')}</h3>
               <p className="text-muted-foreground leading-relaxed">
-                We put people first in everything we design and build, ensuring technology serves humanity, not the other way around.
+                {t('aboutUs.valuesSection.humanCentered.description')}
               </p>
             </div>
             
@@ -243,9 +243,9 @@ export default function AboutUs() {
               <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-accent/10 to-accent/5 border border-accent/10 flex items-center justify-center">
                 <Target className="w-8 h-8 text-accent" />
               </div>
-              <h3 className="text-xl font-semibold text-foreground mb-3">Results-Driven</h3>
+              <h3 className="text-xl font-semibold text-foreground mb-3">{t('aboutUs.valuesSection.resultsDriven.title')}</h3>
               <p className="text-muted-foreground leading-relaxed">
-                We measure our success by the success of our users - every job match and career advancement drives us forward.
+                {t('aboutUs.valuesSection.resultsDriven.description')}
               </p>
             </div>
             
@@ -253,9 +253,9 @@ export default function AboutUs() {
               <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-green-500/10 to-green-500/5 border border-green-500/10 flex items-center justify-center">
                 <Heart className="w-8 h-8 text-green-500" />
               </div>
-              <h3 className="text-xl font-semibold text-foreground mb-3">Authentic</h3>
+              <h3 className="text-xl font-semibold text-foreground mb-3">{t('aboutUs.valuesSection.authentic.title')}</h3>
               <p className="text-muted-foreground leading-relaxed">
-                We believe in transparency, honesty, and building genuine relationships between job seekers and employers.
+                {t('aboutUs.valuesSection.authentic.description')}
               </p>
             </div>
           </div>
@@ -266,10 +266,10 @@ export default function AboutUs() {
       <section className="py-20 bg-gradient-to-r from-primary/10 to-accent/10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">
-            Ready to Start Your Journey?
+            {t('aboutUs.cta.title')}
           </h2>
           <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-            Join thousands of professionals who have already discovered their next opportunity through JobConnect.
+            {t('aboutUs.cta.subtitle')}
           </p>
           <Button 
             size="lg"
@@ -277,7 +277,7 @@ export default function AboutUs() {
             className="bg-primary hover:bg-primary/90 text-primary-foreground px-10 py-4 text-lg font-medium transition-all hover:shadow-lg hover:scale-105"
             data-testid="button-browse-jobs-cta"
           >
-            Browse Jobs
+            {t('aboutUs.cta.browseJobs')}
             <ChevronRight className="w-5 h-5 ml-2" />
           </Button>
         </div>
