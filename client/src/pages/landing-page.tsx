@@ -31,6 +31,8 @@ export default function LandingPage() {
   const { isAuthenticated, user } = useAuth();
   const { t } = useTranslation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [locationQuery, setLocationQuery] = useState("");
 
   // Smooth scrolling function
   const scrollToSection = (sectionId: string) => {
@@ -68,65 +70,133 @@ export default function LandingPage() {
     }
   };
 
+  const handleSearch = () => {
+    const params = new URLSearchParams();
+    if (searchQuery.trim()) {
+      params.set('search', searchQuery.trim());
+    }
+    if (locationQuery.trim()) {
+      params.set('location', locationQuery.trim());
+    }
+    setLocation(`/jobs${params.toString() ? '?' + params.toString() : ''}`);
+  };
+
+  const handleSearchKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter') {
+      handleSearch();
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
       
       {/* Hero Section */}
-      <section id="hero" className="relative pt-20 pb-16 overflow-hidden">
+      <section id="hero" className="relative pt-24 pb-20 overflow-hidden">
         {/* Background Gradient */}
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-accent/5 to-primary/5"></div>
         <div className="absolute inset-0 bg-dot-pattern opacity-30"></div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl sm:text-6xl font-bold text-foreground mb-6 leading-tight">
-              {t('home.heroTitle')}{' '}
+            <h1 className="text-5xl sm:text-7xl font-bold text-foreground mb-6 leading-tight">
+              {t('home.heroTitle').split(' ').slice(0, -2).join(' ')}{' '}
               <span className="text-primary bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
-                
+                {t('home.heroTitle').split(' ').slice(-2).join(' ')}
               </span>
             </h1>
             
-            <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl text-muted-foreground mb-12 max-w-3xl mx-auto leading-relaxed">
               {t('home.heroSubtitle')}
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+            {/* Search Section */}
+            <div className="max-w-4xl mx-auto mb-12">
+              <div className="bg-background/80 backdrop-blur-sm rounded-2xl border border-border/50 shadow-2xl p-6">
+                <div className="flex flex-col lg:flex-row gap-4">
+                  <div className="flex-1">
+                    <div className="relative">
+                      <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
+                      <input
+                        type="text"
+                        placeholder="Job title, keywords, or company..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        onKeyDown={handleSearchKeyDown}
+                        className="w-full pl-12 pr-4 py-4 text-lg border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-background"
+                        data-testid="input-job-search"
+                      />
+                    </div>
+                  </div>
+                  <div className="lg:w-64">
+                    <div className="relative">
+                      <input
+                        type="text"
+                        placeholder="Location"
+                        value={locationQuery}
+                        onChange={(e) => setLocationQuery(e.target.value)}
+                        onKeyDown={handleSearchKeyDown}
+                        className="w-full pl-4 pr-4 py-4 text-lg border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-background"
+                        data-testid="input-location-search"
+                      />
+                    </div>
+                  </div>
+                  <Button 
+                    size="lg"
+                    onClick={handleSearch}
+                    className="lg:w-auto w-full bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 text-lg font-medium transition-all hover:shadow-lg hover:scale-105 rounded-xl"
+                    data-testid="button-search-jobs"
+                  >
+                    <Search className="w-5 h-5 mr-2" />
+                    Search Jobs
+                  </Button>
+                </div>
+              </div>
+            </div>
+            
+            {/* Quick Action Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
               <Button 
                 size="lg" 
                 onClick={handleBrowseJobs}
-                className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3 text-lg font-medium transition-all hover:shadow-lg hover:scale-105"
+                className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3 text-lg font-medium transition-all hover:shadow-lg hover:scale-105 rounded-xl"
                 data-testid="button-browse-jobs"
               >
                 <Search className="w-5 h-5 mr-2" />
-                {t('nav.jobs')}
+                Browse All Jobs
               </Button>
               
               <Button 
                 size="lg" 
                 variant="outline"
                 onClick={handlePostJob}
-                className="w-full sm:w-auto border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-3 text-lg font-medium transition-all hover:shadow-lg hover:scale-105"
+                className="w-full sm:w-auto border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-3 text-lg font-medium transition-all hover:shadow-lg hover:scale-105 rounded-xl"
                 data-testid="button-post-job"
               >
                 <Briefcase className="w-5 h-5 mr-2" />
-                {t('nav.postJob')}
+                Post a Job
               </Button>
             </div>
             
-            {/* Stats */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-3xl mx-auto">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-primary mb-2">1000+</div>
-                <div className="text-muted-foreground">{t('home.stats.activeJobs')}</div>
+            {/* Enhanced Stats */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-4xl mx-auto">
+              <div className="text-center group">
+                <div className="bg-background/50 backdrop-blur-sm rounded-2xl border border-border/50 p-6 transition-all hover:shadow-lg hover:scale-105">
+                  <div className="text-4xl font-bold text-primary mb-2 group-hover:scale-110 transition-transform">1000+</div>
+                  <div className="text-muted-foreground font-medium">{t('home.stats.activeJobs')}</div>
+                </div>
               </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-primary mb-2">500+</div>
-                <div className="text-muted-foreground">{t('home.stats.companies')}</div>
+              <div className="text-center group">
+                <div className="bg-background/50 backdrop-blur-sm rounded-2xl border border-border/50 p-6 transition-all hover:shadow-lg hover:scale-105">
+                  <div className="text-4xl font-bold text-primary mb-2 group-hover:scale-110 transition-transform">500+</div>
+                  <div className="text-muted-foreground font-medium">{t('home.stats.companies')}</div>
+                </div>
               </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-primary mb-2">95%</div>
-                <div className="text-muted-foreground">Success Rate</div>
+              <div className="text-center group">
+                <div className="bg-background/50 backdrop-blur-sm rounded-2xl border border-border/50 p-6 transition-all hover:shadow-lg hover:scale-105">
+                  <div className="text-4xl font-bold text-primary mb-2 group-hover:scale-110 transition-transform">95%</div>
+                  <div className="text-muted-foreground font-medium">Success Rate</div>
+                </div>
               </div>
             </div>
           </div>
