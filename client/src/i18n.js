@@ -137,6 +137,25 @@ const resources = {
         mostPopular: "Most Popular",
         perMonth: "/per month",
         accelerateJobSearch: "Accelerate your job search with premium features"
+      },
+      footer: {
+        companyDescription: "The leading platform for connecting talent with opportunities. Find your next career move or discover your next hire.",
+        forJobSeekers: "For Job Seekers",
+        browseJobs: "Browse Jobs",
+        dashboard: "Dashboard",
+        profile: "Profile",
+        careerAdvice: "Career Advice",
+        forEmployers: "For Employers",
+        postJobs: "Post Jobs",
+        findCandidates: "Find Candidates",
+        pricing: "Pricing",
+        employerResources: "Employer Resources",
+        company: "Company",
+        aboutUs: "About Us",
+        contact: "Contact",
+        privacyPolicy: "Privacy Policy",
+        termsOfService: "Terms of Service",
+        copyright: "© 2024 JobConnect. All rights reserved."
       }
     }
   },
@@ -273,6 +292,25 @@ const resources = {
         mostPopular: "Most Popular",
         perMonth: "/per month",
         accelerateJobSearch: "Accelerate your work search with premium features"
+      },
+      footer: {
+        companyDescription: "The leading platform for connecting talent with opportunities. Find your next career move or discover your next hire.",
+        forJobSeekers: "For People Wey Dey Find Work",
+        browseJobs: "Browse Work",
+        dashboard: "My Space",
+        profile: "My Profile",
+        careerAdvice: "Career Advice",
+        forEmployers: "For Employers",
+        postJobs: "Post Work",
+        findCandidates: "Find Candidates",
+        pricing: "How Much",
+        employerResources: "Employer Resources",
+        company: "Company",
+        aboutUs: "About Us",
+        contact: "Talk to Us",
+        privacyPolicy: "Privacy Policy",
+        termsOfService: "Terms of Service",
+        copyright: "© 2024 JobConnect. All rights reserved."
       }
     }
   },
@@ -409,6 +447,25 @@ const resources = {
         mostPopular: "最も人気",
         perMonth: "/月",
         accelerateJobSearch: "プレミアム機能で求職活動を加速"
+      },
+      footer: {
+        companyDescription: "才能と機会をつなぐ主要なプラットフォーム。次のキャリアムーブを見つけるか、次の採用を発見してください。",
+        forJobSeekers: "求職者向け",
+        browseJobs: "求人を閲覧",
+        dashboard: "ダッシュボード",
+        profile: "プロフィール",
+        careerAdvice: "キャリアアドバイス",
+        forEmployers: "雇用主向け",
+        postJobs: "求人投稿",
+        findCandidates: "候補者を探す",
+        pricing: "料金",
+        employerResources: "雇用主リソース",
+        company: "会社",
+        aboutUs: "会社概要",
+        contact: "お問い合わせ",
+        privacyPolicy: "プライバシーポリシー",
+        termsOfService: "利用規約",
+        copyright: "© 2024 JobConnect. 全著作権所有。"
       }
     }
   },
@@ -545,6 +602,25 @@ const resources = {
         mostPopular: "Le Plus Populaire",
         perMonth: "/par mois",
         accelerateJobSearch: "Accélérez votre recherche d'emploi avec des fonctionnalités premium"
+      },
+      footer: {
+        companyDescription: "La plateforme leader pour connecter les talents aux opportunités. Trouvez votre prochain mouvement de carrière ou découvrez votre prochain recrutement.",
+        forJobSeekers: "Pour les Chercheurs d'Emploi",
+        browseJobs: "Parcourir les Emplois",
+        dashboard: "Tableau de Bord",
+        profile: "Profil",
+        careerAdvice: "Conseils de Carrière",
+        forEmployers: "Pour les Employeurs",
+        postJobs: "Publier des Emplois",
+        findCandidates: "Trouver des Candidats",
+        pricing: "Tarifs",
+        employerResources: "Ressources Employeur",
+        company: "Entreprise",
+        aboutUs: "À Propos",
+        contact: "Contact",
+        privacyPolicy: "Politique de Confidentialité",
+        termsOfService: "Conditions d'Utilisation",
+        copyright: "© 2024 JobConnect. Tous droits réservés."
       }
     }
   },
@@ -681,6 +757,25 @@ const resources = {
         mostPopular: "Más Popular",
         perMonth: "/por mes",
         accelerateJobSearch: "Acelera tu búsqueda de empleo con características premium"
+      },
+      footer: {
+        companyDescription: "La plataforma líder para conectar talento con oportunidades. Encuentra tu próximo movimiento profesional o descubre tu próxima contratación.",
+        forJobSeekers: "Para Buscadores de Empleo",
+        browseJobs: "Explorar Empleos",
+        dashboard: "Panel",
+        profile: "Perfil",
+        careerAdvice: "Consejos Profesionales",
+        forEmployers: "Para Empleadores",
+        postJobs: "Publicar Empleos",
+        findCandidates: "Encontrar Candidatos",
+        pricing: "Precios",
+        employerResources: "Recursos para Empleadores",
+        company: "Empresa",
+        aboutUs: "Acerca de",
+        contact: "Contacto",
+        privacyPolicy: "Política de Privacidad",
+        termsOfService: "Términos de Servicio",
+        copyright: "© 2024 JobConnect. Todos los derechos reservados."
       }
     }
   },
@@ -817,6 +912,25 @@ const resources = {
         mostPopular: "الأكثر شعبية",
         perMonth: "/في الشهر",
         accelerateJobSearch: "عجل من بحثك عن عمل بميزات مميزة"
+      },
+      footer: {
+        companyDescription: "المنصة الرائدة لربط المواهب بالفرص. اعثر على خطوتك المهنية التالية أو اكتشف توظيفك القادم.",
+        forJobSeekers: "للباحثين عن عمل",
+        browseJobs: "تصفح الوظائف",
+        dashboard: "لوحة التحكم",
+        profile: "الملف الشخصي",
+        careerAdvice: "نصائح مهنية",
+        forEmployers: "لأصحاب العمل",
+        postJobs: "انشر وظائف",
+        findCandidates: "ابحث عن مرشحين",
+        pricing: "الأسعار",
+        employerResources: "موارد أصحاب العمل",
+        company: "الشركة",
+        aboutUs: "من نحن",
+        contact: "اتصل بنا",
+        privacyPolicy: "سياسة الخصوصية",
+        termsOfService: "شروط الخدمة",
+        copyright: "© 2024 JobConnect. جميع الحقوق محفوظة."
       }
     }
   },
@@ -953,6 +1067,25 @@ const resources = {
         mostPopular: "最受欢迎",
         perMonth: "/每月",
         accelerateJobSearch: "使用高级功能加速您的求职"
+      },
+      footer: {
+        companyDescription: "连接人才与机会的领先平台。找到您的下一个职业发展或发现您的下一次招聘。",
+        forJobSeekers: "求职者",
+        browseJobs: "浏览职位",
+        dashboard: "仪表板",
+        profile: "个人资料",
+        careerAdvice: "职业建议",
+        forEmployers: "雇主",
+        postJobs: "发布职位",
+        findCandidates: "寻找候选人",
+        pricing: "价格",
+        employerResources: "雇主资源",
+        company: "公司",
+        aboutUs: "关于我们",
+        contact: "联系我们",
+        privacyPolicy: "隐私政策",
+        termsOfService: "服务条款",
+        copyright: "© 2024 JobConnect. 版权所有。"
       }
     }
   }

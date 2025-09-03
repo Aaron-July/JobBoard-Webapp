@@ -327,9 +327,9 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {/* Company Info */}
             <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-foreground">JobConnect</h3>
+              <h3 className="text-lg font-semibold text-foreground">{t('nav.jobConnect')}</h3>
               <p className="text-muted-foreground">
-                The leading platform for connecting talent with opportunities. Find your next career move or discover your next hire.
+                {t('footer.companyDescription')}
               </p>
               <div className="flex space-x-4">
                 <Button variant="ghost" size="sm" className="p-2 hover:bg-primary/10" data-testid="link-facebook">
@@ -349,40 +349,40 @@ export default function LandingPage() {
 
             {/* For Job Seekers */}
             <div className="space-y-4">
-              <h4 className="font-semibold text-foreground">For Job Seekers</h4>
+              <h4 className="font-semibold text-foreground">{t('footer.forJobSeekers')}</h4>
               <div className="space-y-2">
-                <div><button onClick={() => setLocation('/jobs')} className="text-muted-foreground hover:text-primary transition-colors">Browse Jobs</button></div>
-                <div><button onClick={() => setLocation('/dashboard')} className="text-muted-foreground hover:text-primary transition-colors">Dashboard</button></div>
-                <div><button onClick={() => setLocation('/profile')} className="text-muted-foreground hover:text-primary transition-colors">Profile</button></div>
-                <div><button className="text-muted-foreground hover:text-primary transition-colors">Career Advice</button></div>
+                <div><button onClick={() => setLocation('/jobs')} className="text-muted-foreground hover:text-primary transition-colors">{t('footer.browseJobs')}</button></div>
+                <div><button onClick={() => setLocation('/dashboard')} className="text-muted-foreground hover:text-primary transition-colors">{t('footer.dashboard')}</button></div>
+                <div><button onClick={() => setLocation('/profile')} className="text-muted-foreground hover:text-primary transition-colors">{t('footer.profile')}</button></div>
+                <div><button className="text-muted-foreground hover:text-primary transition-colors">{t('footer.careerAdvice')}</button></div>
               </div>
             </div>
 
             {/* For Employers */}
             <div className="space-y-4">
-              <h4 className="font-semibold text-foreground">For Employers</h4>
+              <h4 className="font-semibold text-foreground">{t('footer.forEmployers')}</h4>
               <div className="space-y-2">
-                <div><button onClick={() => setLocation('/employer')} className="text-muted-foreground hover:text-primary transition-colors">Post Jobs</button></div>
-                <div><button className="text-muted-foreground hover:text-primary transition-colors">Find Candidates</button></div>
-                <div><button className="text-muted-foreground hover:text-primary transition-colors">Pricing</button></div>
-                <div><button className="text-muted-foreground hover:text-primary transition-colors">Employer Resources</button></div>
+                <div><button onClick={() => setLocation('/employer')} className="text-muted-foreground hover:text-primary transition-colors">{t('footer.postJobs')}</button></div>
+                <div><button className="text-muted-foreground hover:text-primary transition-colors">{t('footer.findCandidates')}</button></div>
+                <div><button onClick={() => setLocation('/pricing')} className="text-muted-foreground hover:text-primary transition-colors">{t('footer.pricing')}</button></div>
+                <div><button className="text-muted-foreground hover:text-primary transition-colors">{t('footer.employerResources')}</button></div>
               </div>
             </div>
 
             {/* Legal */}
             <div className="space-y-4">
-              <h4 className="font-semibold text-foreground">Company</h4>
+              <h4 className="font-semibold text-foreground">{t('footer.company')}</h4>
               <div className="space-y-2">
-                <div><button className="text-muted-foreground hover:text-primary transition-colors">About Us</button></div>
-                <div><button className="text-muted-foreground hover:text-primary transition-colors">Contact</button></div>
-                <div><button className="text-muted-foreground hover:text-primary transition-colors">Privacy Policy</button></div>
-                <div><button className="text-muted-foreground hover:text-primary transition-colors">Terms of Service</button></div>
+                <div><button onClick={() => setLocation('/about-us')} className="text-muted-foreground hover:text-primary transition-colors">{t('footer.aboutUs')}</button></div>
+                <div><button onClick={() => setLocation('/contact')} className="text-muted-foreground hover:text-primary transition-colors">{t('footer.contact')}</button></div>
+                <div><button className="text-muted-foreground hover:text-primary transition-colors">{t('footer.privacyPolicy')}</button></div>
+                <div><button className="text-muted-foreground hover:text-primary transition-colors">{t('footer.termsOfService')}</button></div>
               </div>
             </div>
           </div>
 
           <div className="border-t border-border mt-8 pt-8 text-center text-muted-foreground">
-            <p>&copy; 2024 JobConnect. All rights reserved.</p>
+            <p>{t('footer.copyright')}</p>
           </div>
         </div>
       </footer>
