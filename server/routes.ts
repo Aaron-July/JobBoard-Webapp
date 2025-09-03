@@ -1,8 +1,9 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertJobSchema, insertApplicationSchema, signupSchema, loginSchema, jobSeekerProfileSchema, employerProfileSchema } from "@shared/schema";
+import { insertJobSchema, insertApplicationSchema, signupSchema, loginSchema, jobSeekerProfileSchema, employerProfileSchema, devLoginSchema } from "@shared/schema";
 import { generateToken, authenticateToken, requireRole, optionalAuth } from "./auth";
+import { devLogin, devLogout, requireDevAuth, type DevRequest } from "./dev-auth";
 import { jobScraper } from "./job-scraper";
 import { generateResume, type ResumeData } from "./openai-service";
 import { z } from "zod";
@@ -76,6 +77,208 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Token verification error:", error);
       res.status(500).json({ message: "Failed to verify token" });
+    }
+  });
+
+  // Developer authentication routes
+  app.post("/api/dev/login", async (req, res) => {
+    try {
+      const validatedData = devLoginSchema.parse(req.body);
+      
+      const sessionToken = await devLogin(validatedData.password);
+      if (!sessionToken) {
+        return res.status(401).json({ message: "Invalid developer password" });
+      }
+
+      // Set session cookie
+      res.cookie('dev_session', sessionToken, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        maxAge: 24 * 60 * 60 * 1000, // 24 hours
+        sameSite: 'strict'
+      });
+
+      res.json({ message: "Developer login successful" });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid input data", errors: error.errors });
+      }
+      console.error("Dev login error:", error);
+      res.status(500).json({ message: "Failed to authenticate developer" });
+    }
+  });
+
+  app.post("/api/dev/logout", requireDevAuth, async (req: DevRequest, res) => {
+    try {
+      if (req.devSessionId) {
+        await devLogout(req.devSessionId);
+      }
+      res.clearCookie('dev_session');
+      res.json({ message: "Developer logout successful" });
+    } catch (error) {
+      console.error("Dev logout error:", error);
+      res.status(500).json({ message: "Failed to logout developer" });
+    }
+  });
+
+  app.get("/api/dev/verify", requireDevAuth, async (req: DevRequest, res) => {
+    res.json({ authenticated: true });
+  });
+
+  // CMS API routes - all require developer authentication
+  
+  // Blog posts management
+  app.get("/api/dev/blog-posts", requireDevAuth, async (req: DevRequest, res) => {
+    try {
+      const blogPosts = await storage.getAllBlogPosts();
+      res.json(blogPosts);
+    } catch (error) {
+      console.error("Get blog posts error:", error);
+      res.status(500).json({ message: "Failed to fetch blog posts" });
+    }
+  });
+
+  app.get("/api/dev/blog-posts/:id", requireDevAuth, async (req: DevRequest, res) => {
+    try {
+      const blogPost = await storage.getBlogPost(req.params.id);
+      if (!blogPost) {
+        return res.status(404).json({ message: "Blog post not found" });
+      }
+      res.json(blogPost);
+    } catch (error) {
+      console.error("Get blog post error:", error);
+      res.status(500).json({ message: "Failed to fetch blog post" });
+    }
+  });
+
+  app.post("/api/dev/blog-posts", requireDevAuth, async (req: DevRequest, res) => {
+    try {
+      const blogPostData = {
+        title: req.body.title,
+        slug: req.body.slug,
+        content: req.body.content,
+        excerpt: req.body.excerpt,
+        status: req.body.status || "draft",
+        tags: req.body.tags || [],
+        featuredImage: req.body.featuredImage,
+        seoTitle: req.body.seoTitle,
+        seoDescription: req.body.seoDescription,
+        publishedAt: req.body.status === "published" ? new Date() : null,
+      };
+      
+      const blogPost = await storage.createBlogPost(blogPostData);
+      res.json(blogPost);
+    } catch (error) {
+      console.error("Create blog post error:", error);
+      res.status(500).json({ message: "Failed to create blog post" });
+    }
+  });
+
+  app.put("/api/dev/blog-posts/:id", requireDevAuth, async (req: DevRequest, res) => {
+    try {
+      const blogPost = await storage.updateBlogPost(req.params.id, req.body);
+      res.json(blogPost);
+    } catch (error) {
+      console.error("Update blog post error:", error);
+      res.status(500).json({ message: "Failed to update blog post" });
+    }
+  });
+
+  app.delete("/api/dev/blog-posts/:id", requireDevAuth, async (req: DevRequest, res) => {
+    try {
+      await storage.deleteBlogPost(req.params.id);
+      res.json({ message: "Blog post deleted successfully" });
+    } catch (error) {
+      console.error("Delete blog post error:", error);
+      res.status(500).json({ message: "Failed to delete blog post" });
+    }
+  });
+
+  // CMS content management
+  app.get("/api/dev/cms-content", requireDevAuth, async (req: DevRequest, res) => {
+    try {
+      const cmsContent = await storage.getAllCmsContent();
+      res.json(cmsContent);
+    } catch (error) {
+      console.error("Get CMS content error:", error);
+      res.status(500).json({ message: "Failed to fetch CMS content" });
+    }
+  });
+
+  app.post("/api/dev/cms-content", requireDevAuth, async (req: DevRequest, res) => {
+    try {
+      const cmsContentData = {
+        key: req.body.key,
+        value: req.body.value,
+        type: req.body.type || "text",
+        description: req.body.description,
+      };
+      
+      const cmsContent = await storage.createCmsContent(cmsContentData);
+      res.json(cmsContent);
+    } catch (error) {
+      console.error("Create CMS content error:", error);
+      res.status(500).json({ message: "Failed to create CMS content" });
+    }
+  });
+
+  app.put("/api/dev/cms-content/:id", requireDevAuth, async (req: DevRequest, res) => {
+    try {
+      const cmsContent = await storage.updateCmsContent(req.params.id, req.body);
+      res.json(cmsContent);
+    } catch (error) {
+      console.error("Update CMS content error:", error);
+      res.status(500).json({ message: "Failed to update CMS content" });
+    }
+  });
+
+  app.delete("/api/dev/cms-content/:id", requireDevAuth, async (req: DevRequest, res) => {
+    try {
+      await storage.deleteCmsContent(req.params.id);
+      res.json({ message: "CMS content deleted successfully" });
+    } catch (error) {
+      console.error("Delete CMS content error:", error);
+      res.status(500).json({ message: "Failed to delete CMS content" });
+    }
+  });
+
+  // Media management
+  app.get("/api/dev/media", requireDevAuth, async (req: DevRequest, res) => {
+    try {
+      const mediaFiles = await storage.getAllMediaFiles();
+      res.json(mediaFiles);
+    } catch (error) {
+      console.error("Get media files error:", error);
+      res.status(500).json({ message: "Failed to fetch media files" });
+    }
+  });
+
+  app.post("/api/dev/media", requireDevAuth, async (req: DevRequest, res) => {
+    try {
+      const mediaData = {
+        filename: req.body.filename,
+        originalName: req.body.originalName,
+        mimeType: req.body.mimeType,
+        size: req.body.size,
+        url: req.body.url,
+        alt: req.body.alt,
+      };
+      
+      const mediaFile = await storage.createMediaFile(mediaData);
+      res.json(mediaFile);
+    } catch (error) {
+      console.error("Create media file error:", error);
+      res.status(500).json({ message: "Failed to create media file record" });
+    }
+  });
+
+  app.delete("/api/dev/media/:id", requireDevAuth, async (req: DevRequest, res) => {
+    try {
+      await storage.deleteMediaFile(req.params.id);
+      res.json({ message: "Media file deleted successfully" });
+    } catch (error) {
+      console.error("Delete media file error:", error);
+      res.status(500).json({ message: "Failed to delete media file" });
     }
   });
 

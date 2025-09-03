@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, integer, timestamp, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer, timestamp, jsonb, boolean } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -62,6 +62,49 @@ export const users = pgTable("users", {
   subscriptionExpiresAt: timestamp("subscription_expires_at"),
 });
 
+// CMS Tables
+export const blogPosts = pgTable("blog_posts", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  title: text("title").notNull(),
+  slug: text("slug").notNull().unique(),
+  content: text("content").notNull(),
+  excerpt: text("excerpt"),
+  featuredImage: text("featured_image"),
+  status: text("status").notNull().default("draft"), // draft, published, archived
+  tags: text("tags").array().default([]),
+  publishedAt: timestamp("published_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const cmsContent = pgTable("cms_content", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  key: text("key").notNull().unique(), // e.g., "hero_title", "about_description"
+  value: text("value").notNull(),
+  type: text("type").notNull().default("text"), // text, html, json, image
+  description: text("description"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const mediaFiles = pgTable("media_files", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  filename: text("filename").notNull(),
+  originalName: text("original_name").notNull(),
+  mimeType: text("mime_type").notNull(),
+  size: integer("size").notNull(),
+  url: text("url").notNull(),
+  alt: text("alt"),
+  uploadedAt: timestamp("uploaded_at").defaultNow(),
+});
+
+export const devSessions = pgTable("dev_sessions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  sessionToken: text("session_token").notNull().unique(),
+  expiresAt: timestamp("expires_at").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 export const insertJobSchema = createInsertSchema(jobs).omit({
   id: true,
   postedDate: true,
@@ -74,6 +117,29 @@ export const insertApplicationSchema = createInsertSchema(applications).omit({
 
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
+});
+
+// CMS Schemas
+export const insertBlogPostSchema = createInsertSchema(blogPosts).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertCmsContentSchema = createInsertSchema(cmsContent).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertMediaFileSchema = createInsertSchema(mediaFiles).omit({
+  id: true,
+  uploadedAt: true,
+});
+
+export const insertDevSessionSchema = createInsertSchema(devSessions).omit({
+  id: true,
+  createdAt: true,
 });
 
 // Authentication schemas
@@ -111,6 +177,28 @@ export const loginSchema = z.object({
   password: z.string().min(1, "Password is required")
 });
 
+// CMS Validation Schemas
+export const devLoginSchema = z.object({
+  password: z.string().min(1, "Password is required")
+});
+
+export const blogPostSchema = z.object({
+  title: z.string().min(1, "Title is required"),
+  slug: z.string().min(1, "Slug is required").regex(/^[a-z0-9-]+$/, "Slug must contain only lowercase letters, numbers, and hyphens"),
+  content: z.string().min(1, "Content is required"),
+  excerpt: z.string().optional(),
+  featuredImage: z.string().optional(),
+  status: z.enum(["draft", "published", "archived"]).default("draft"),
+  tags: z.array(z.string()).default([]),
+});
+
+export const cmsContentSchema = z.object({
+  key: z.string().min(1, "Key is required"),
+  value: z.string().min(1, "Value is required"),
+  type: z.enum(["text", "html", "json", "image"]).default("text"),
+  description: z.string().optional(),
+});
+
 export type InsertJob = z.infer<typeof insertJobSchema>;
 export type Job = typeof jobs.$inferSelect;
 
@@ -119,6 +207,19 @@ export type Application = typeof applications.$inferSelect;
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+
+// CMS Types
+export type InsertBlogPost = z.infer<typeof insertBlogPostSchema>;
+export type BlogPost = typeof blogPosts.$inferSelect;
+
+export type InsertCmsContent = z.infer<typeof insertCmsContentSchema>;
+export type CmsContent = typeof cmsContent.$inferSelect;
+
+export type InsertMediaFile = z.infer<typeof insertMediaFileSchema>;
+export type MediaFile = typeof mediaFiles.$inferSelect;
+
+export type InsertDevSession = z.infer<typeof insertDevSessionSchema>;
+export type DevSession = typeof devSessions.$inferSelect;
 
 // Authentication types
 export type SignupRequest = z.infer<typeof signupSchema>;

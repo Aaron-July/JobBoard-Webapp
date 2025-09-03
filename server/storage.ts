@@ -33,17 +33,43 @@ export interface IStorage {
   getApplicationsByUser(userId: string): Promise<Application[]>;
   createApplication(application: InsertApplication): Promise<Application>;
   updateApplicationStatus(id: string, status: string): Promise<Application | undefined>;
+
+  // CMS - Blog Posts
+  createBlogPost(data: any): Promise<any>;
+  getAllBlogPosts(): Promise<any[]>;
+  getBlogPost(id: string): Promise<any | undefined>;
+  updateBlogPost(id: string, data: any): Promise<any>;
+  deleteBlogPost(id: string): Promise<void>;
+
+  // CMS - Content Management
+  createCmsContent(data: any): Promise<any>;
+  getAllCmsContent(): Promise<any[]>;
+  getCmsContent(id: string): Promise<any | undefined>;
+  updateCmsContent(id: string, data: any): Promise<any>;
+  deleteCmsContent(id: string): Promise<void>;
+
+  // CMS - Media Files
+  createMediaFile(data: any): Promise<any>;
+  getAllMediaFiles(): Promise<any[]>;
+  getMediaFile(id: string): Promise<any | undefined>;
+  deleteMediaFile(id: string): Promise<void>;
 }
 
 export class MemStorage implements IStorage {
   private users: Map<string, User>;
   private jobs: Map<string, Job>;
   private applications: Map<string, Application>;
+  private blogPosts: Map<string, any>;
+  private cmsContent: Map<string, any>;
+  private mediaFiles: Map<string, any>;
 
   constructor() {
     this.users = new Map();
     this.jobs = new Map();
     this.applications = new Map();
+    this.blogPosts = new Map();
+    this.cmsContent = new Map();
+    this.mediaFiles = new Map();
     
     // Initialize with some sample data
     this.initializeSampleData();
@@ -412,6 +438,109 @@ export class MemStorage implements IStorage {
     const updatedApplication = { ...application, status };
     this.applications.set(id, updatedApplication);
     return updatedApplication;
+  }
+
+  // CMS - Blog Posts methods
+  async createBlogPost(data: any): Promise<any> {
+    const id = randomUUID();
+    const blogPost = {
+      id,
+      ...data,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    this.blogPosts.set(id, blogPost);
+    return blogPost;
+  }
+
+  async getAllBlogPosts(): Promise<any[]> {
+    return Array.from(this.blogPosts.values())
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  }
+
+  async getBlogPost(id: string): Promise<any | undefined> {
+    return this.blogPosts.get(id);
+  }
+
+  async updateBlogPost(id: string, data: any): Promise<any> {
+    const blogPost = this.blogPosts.get(id);
+    if (!blogPost) throw new Error("Blog post not found");
+
+    const updatedBlogPost = {
+      ...blogPost,
+      ...data,
+      updatedAt: new Date(),
+    };
+    this.blogPosts.set(id, updatedBlogPost);
+    return updatedBlogPost;
+  }
+
+  async deleteBlogPost(id: string): Promise<void> {
+    this.blogPosts.delete(id);
+  }
+
+  // CMS - Content Management methods
+  async createCmsContent(data: any): Promise<any> {
+    const id = randomUUID();
+    const cmsContent = {
+      id,
+      ...data,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    this.cmsContent.set(id, cmsContent);
+    return cmsContent;
+  }
+
+  async getAllCmsContent(): Promise<any[]> {
+    return Array.from(this.cmsContent.values())
+      .sort((a, b) => a.key.localeCompare(b.key));
+  }
+
+  async getCmsContent(id: string): Promise<any | undefined> {
+    return this.cmsContent.get(id);
+  }
+
+  async updateCmsContent(id: string, data: any): Promise<any> {
+    const cmsContent = this.cmsContent.get(id);
+    if (!cmsContent) throw new Error("CMS content not found");
+
+    const updatedCmsContent = {
+      ...cmsContent,
+      ...data,
+      updatedAt: new Date(),
+    };
+    this.cmsContent.set(id, updatedCmsContent);
+    return updatedCmsContent;
+  }
+
+  async deleteCmsContent(id: string): Promise<void> {
+    this.cmsContent.delete(id);
+  }
+
+  // CMS - Media Files methods
+  async createMediaFile(data: any): Promise<any> {
+    const id = randomUUID();
+    const mediaFile = {
+      id,
+      ...data,
+      uploadedAt: new Date(),
+    };
+    this.mediaFiles.set(id, mediaFile);
+    return mediaFile;
+  }
+
+  async getAllMediaFiles(): Promise<any[]> {
+    return Array.from(this.mediaFiles.values())
+      .sort((a, b) => new Date(b.uploadedAt).getTime() - new Date(a.uploadedAt).getTime());
+  }
+
+  async getMediaFile(id: string): Promise<any | undefined> {
+    return this.mediaFiles.get(id);
+  }
+
+  async deleteMediaFile(id: string): Promise<void> {
+    this.mediaFiles.delete(id);
   }
 }
 

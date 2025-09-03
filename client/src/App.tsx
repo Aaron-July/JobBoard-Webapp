@@ -17,6 +17,9 @@ import ResumeBuilder from "@/pages/resume-builder";
 import Profile from "@/pages/profile";
 import Login from "@/pages/login";
 import Signup from "@/pages/signup";
+import DevLogin from "@/pages/dev-login";
+import DevDashboard from "@/pages/dev-dashboard";
+import BlogEditor from "@/pages/blog-editor";
 
 function Router() {
   return (
@@ -33,6 +36,10 @@ function Router() {
       <Route path="/profile" component={Profile} />
       <Route path="/login" component={Login} />
       <Route path="/signup" component={Signup} />
+      <Route path="/dev-access" component={DevLogin} />
+      <Route path="/dev-access/dashboard" component={DevDashboard} />
+      <Route path="/dev-access/blog/new" component={BlogEditor} />
+      <Route path="/dev-access/blog/:id/edit" component={BlogEditor} />
       <Route component={NotFound} />
     </Switch>
   );
