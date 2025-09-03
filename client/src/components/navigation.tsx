@@ -255,14 +255,14 @@ export default function Navigation() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 hover:bg-secondary hover:text-foreground transition-all duration-200"
+                className="p-3 hover:bg-secondary hover:text-foreground transition-all duration-200"
                 aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                 data-testid="button-mobile-menu"
               >
                 {mobileMenuOpen ? (
-                  <X className="w-6 h-6 text-foreground" />
+                  <X className="w-8 h-8 text-foreground" />
                 ) : (
-                  <Menu className="w-6 h-6 text-foreground" />
+                  <Menu className="w-8 h-8 text-foreground" />
                 )}
               </Button>
             </div>

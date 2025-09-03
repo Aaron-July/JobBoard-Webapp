@@ -38,7 +38,7 @@ export default function LanguageSwitcher() {
         <Button 
           variant="ghost" 
           size="sm"
-          className="gap-2 hover:bg-secondary/80 transition-colors"
+          className="gap-2 hover:bg-secondary hover:text-foreground transition-all duration-200"
           data-testid="button-language-switcher"
         >
           <Globe className="w-4 h-4" />
@@ -51,7 +51,7 @@ export default function LanguageSwitcher() {
           <DropdownMenuItem
             key={language.code}
             onClick={() => handleLanguageChange(language.code)}
-            className={`flex items-center justify-between cursor-pointer ${
+            className={`flex items-center justify-between cursor-pointer hover:bg-secondary hover:text-foreground transition-all duration-200 ${
               i18n.language === language.code 
                 ? "bg-secondary text-secondary-foreground" 
                 : ""
