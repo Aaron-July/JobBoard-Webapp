@@ -110,7 +110,7 @@ export default function Navigation() {
   const navigationLinks = getNavigationLinks();
 
   return (
-    <nav className="bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border/40 sticky top-0 z-50 shadow-sm">
+    <nav className="bg-background/98 backdrop-blur-xl supports-[backdrop-filter]:bg-background/90 border-b border-primary/20 sticky top-0 z-50 shadow-lg shadow-primary/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
@@ -138,8 +138,8 @@ export default function Navigation() {
                       : ""
                     }
                     ${link.isPrimary 
-                      ? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-md hover:shadow-lg" 
-                      : "hover:bg-secondary/80"
+                      ? "bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-primary-foreground shadow-md hover:shadow-xl hover:shadow-primary/20" 
+                      : "hover:bg-secondary hover:text-foreground"
                     }
                   `}
                   data-testid={`link-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
@@ -167,7 +167,7 @@ export default function Navigation() {
                   <DropdownMenuTrigger asChild>
                     <Button 
                       variant="ghost" 
-                      className="flex items-center space-x-2 hover:bg-secondary/80 transition-colors"
+                      className="flex items-center space-x-2 hover:bg-secondary/60 hover:backdrop-blur-lg transition-all duration-200"
                       data-testid="button-user-menu"
                     >
                       <Avatar className="w-8 h-8">
@@ -214,7 +214,7 @@ export default function Navigation() {
                   <Button 
                     variant="ghost"
                     size="sm"
-                    className="hover:bg-secondary/80 transition-colors"
+                    className="hover:bg-secondary hover:text-foreground transition-all duration-200"
                     data-testid="button-sign-in"
                   >
                     {t('nav.signIn')}
@@ -223,7 +223,7 @@ export default function Navigation() {
                 <Link href="/signup">
                   <Button 
                     size="sm"
-                    className="bg-primary hover:bg-primary/90 text-primary-foreground transition-colors shadow-md hover:shadow-lg"
+                    className="bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-primary-foreground transition-all duration-200 shadow-md hover:shadow-xl hover:shadow-primary/20"
                     data-testid="button-sign-up"
                   >
                     {t('nav.signUp')}
@@ -239,7 +239,7 @@ export default function Navigation() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 hover:bg-secondary/80 transition-colors"
+                className="p-2 hover:bg-secondary hover:text-foreground transition-all duration-200"
                 aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                 data-testid="button-mobile-menu"
               >
@@ -254,7 +254,7 @@ export default function Navigation() {
         </div>
 
         {/* Mobile Navigation Menu */}
-        <div className={`md:hidden border-t border-border/40 bg-background/95 backdrop-blur transition-all duration-300 ease-in-out ${
+        <div className={`md:hidden border-t border-primary/20 bg-background/98 backdrop-blur-xl transition-all duration-300 ease-in-out ${
           mobileMenuOpen 
             ? "max-h-screen opacity-100 visible" 
             : "max-h-0 opacity-0 invisible overflow-hidden"
@@ -273,8 +273,8 @@ export default function Navigation() {
                       : ""
                     }
                     ${link.isPrimary 
-                      ? "bg-primary hover:bg-primary/90 text-primary-foreground" 
-                      : "hover:bg-secondary/80"
+                      ? "bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-primary-foreground" 
+                      : "hover:bg-secondary hover:text-foreground"
                     }
                   `}
                   style={{ transitionDelay: mobileMenuOpen ? `${index * 50}ms` : "0ms" }}
@@ -286,7 +286,7 @@ export default function Navigation() {
             ))}
 
             {/* Mobile Language Switcher */}
-            <div className={`pt-4 border-t border-border/40 transition-all duration-300 transform ${
+            <div className={`pt-4 border-t border-primary/20 transition-all duration-300 transform ${
               mobileMenuOpen ? "translate-x-0 opacity-100" : "-translate-x-4 opacity-0"
             }`} style={{ transitionDelay: mobileMenuOpen ? `${navigationLinks.length * 50}ms` : "0ms" }}>
               <div className="px-2">
@@ -295,7 +295,7 @@ export default function Navigation() {
             </div>
 
             {/* Mobile User Section */}
-            <div className={`pt-4 border-t border-border/40 transition-all duration-300 transform ${
+            <div className={`pt-4 border-t border-primary/20 transition-all duration-300 transform ${
               mobileMenuOpen ? "translate-x-0 opacity-100" : "-translate-x-4 opacity-0"
             }`} style={{ transitionDelay: mobileMenuOpen ? `${navigationLinks.length * 50 + 150}ms` : "0ms" }}>
               {isAuthenticated && user ? (
@@ -315,7 +315,7 @@ export default function Navigation() {
                     </div>
                   </div>
                   <Link href="/profile" onClick={handleMobileLinkClick}>
-                    <Button variant="ghost" size="sm" className="w-full justify-start hover:bg-secondary/80 transition-colors">
+                    <Button variant="ghost" size="sm" className="w-full justify-start hover:bg-secondary hover:text-foreground transition-all duration-200">
                       {t('nav.profile')}
                     </Button>
                   </Link>
@@ -335,7 +335,7 @@ export default function Navigation() {
                     <Button 
                       variant="ghost" 
                       size="sm" 
-                      className="w-full justify-start hover:bg-secondary/80 transition-colors"
+                      className="w-full justify-start hover:bg-secondary hover:text-foreground transition-all duration-200"
                       data-testid="mobile-button-sign-in"
                     >
                       {t('nav.signIn')}
@@ -344,7 +344,7 @@ export default function Navigation() {
                   <Link href="/signup" onClick={handleMobileLinkClick}>
                     <Button 
                       size="sm" 
-                      className="w-full justify-start bg-primary hover:bg-primary/90 text-primary-foreground transition-colors shadow-md hover:shadow-lg"
+                      className="w-full justify-start bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-primary-foreground transition-all duration-200 shadow-md hover:shadow-xl hover:shadow-primary/20"
                       data-testid="mobile-button-sign-up"
                     >
                       {t('nav.signUp')}
