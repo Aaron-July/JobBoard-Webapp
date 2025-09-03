@@ -12,7 +12,8 @@
     "signIn": "ログイン",
     "signUp": "会員登録",
     "logout": "ログアウト",
-    "jobConnect": "JobConnect"
+    "jobConnect": "JobConnect",
+    "developer": "開発者"
   },
   "home": {
     "heroTitle": "今日、理想の仕事を見つけよう",

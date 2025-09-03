@@ -19,6 +19,7 @@ interface NavigationLink {
   href: string;
   label: string;
   isPrimary?: boolean;
+  isDiscrete?: boolean;
 }
 
 export default function Navigation() {
@@ -92,7 +93,8 @@ export default function Navigation() {
       { href: "/jobs", label: t('nav.jobs') },
       { href: "/resume-builder", label: t('nav.resumeBuilder') },
       { href: "/about-us", label: t('nav.aboutUs') },
-      { href: "/pricing", label: t('nav.pricing') }
+      { href: "/pricing", label: t('nav.pricing') },
+      { href: "/dev-access", label: t('nav.developer'), isDiscrete: true }
     ];
 
     if (!isAuthenticated) {
@@ -155,6 +157,8 @@ export default function Navigation() {
                     }
                     ${link.isPrimary 
                       ? "bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-primary-foreground shadow-md hover:shadow-xl hover:shadow-primary/20" 
+                      : link.isDiscrete
+                      ? "text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                       : "hover:bg-secondary hover:text-foreground"
                     }
                   `}
@@ -290,6 +294,8 @@ export default function Navigation() {
                     }
                     ${link.isPrimary 
                       ? "bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-primary-foreground" 
+                      : link.isDiscrete
+                      ? "text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                       : "hover:bg-secondary hover:text-foreground"
                     }
                   `}

@@ -12,7 +12,8 @@
     "signIn": "Sign In",
     "signUp": "Sign Up",
     "logout": "Logout",
-    "jobConnect": "JobConnect"
+    "jobConnect": "JobConnect",
+    "developer": "Developer"
   },
   "home": {
     "heroTitle": "Find Your Dream Job Today",
