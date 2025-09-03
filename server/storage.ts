@@ -242,7 +242,7 @@ export class MemStorage implements IStorage {
           job.title.toLowerCase().includes(searchLower) ||
           job.company.toLowerCase().includes(searchLower) ||
           job.description.toLowerCase().includes(searchLower) ||
-          job.requiredSkills.some(skill => skill.toLowerCase().includes(searchLower))
+          (job.requiredSkills || []).some(skill => skill.toLowerCase().includes(searchLower))
         );
       }
 
@@ -341,6 +341,7 @@ export class MemStorage implements IStorage {
       status: job.status || "active",
       locationType: job.locationType || "local",
       isPremium: job.isPremium || "false",
+      applyLink: job.applyLink || null,
       employerId: job.employerId,
       postedDate: new Date()
     };
