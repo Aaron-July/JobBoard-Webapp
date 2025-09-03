@@ -93,9 +93,15 @@ export default function LandingPage() {
       
       {/* Hero Section */}
       <section id="hero" className="relative pt-24 pb-20 overflow-hidden">
-        {/* Background Gradient */}
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-accent/5 to-primary/5"></div>
-        <div className="absolute inset-0 bg-dot-pattern opacity-30"></div>
+        {/* Enhanced Background Gradients */}
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-accent/15 to-primary/10"></div>
+        <div className="absolute inset-0 bg-gradient-to-tr from-accent/10 via-transparent to-primary/15"></div>
+        <div className="absolute inset-0 bg-dot-pattern opacity-20"></div>
+        
+        {/* Floating Elements */}
+        <div className="absolute top-20 left-10 w-32 h-32 bg-gradient-to-br from-primary/30 to-accent/30 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-20 right-10 w-40 h-40 bg-gradient-to-br from-accent/40 to-primary/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        <div className="absolute top-1/2 left-1/4 w-24 h-24 bg-gradient-to-br from-primary/20 to-accent/30 rounded-full blur-2xl animate-pulse delay-500"></div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
@@ -112,18 +118,18 @@ export default function LandingPage() {
             
             {/* Search Section */}
             <div className="max-w-4xl mx-auto mb-12">
-              <div className="bg-background/80 backdrop-blur-sm rounded-2xl border border-border/50 shadow-2xl p-6">
+              <div className="bg-background/90 backdrop-blur-lg rounded-3xl border border-primary/20 shadow-2xl shadow-primary/10 p-6 ring-1 ring-primary/10">
                 <div className="flex flex-col lg:flex-row gap-4">
                   <div className="flex-1">
                     <div className="relative">
-                      <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
+                      <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-primary w-5 h-5" />
                       <input
                         type="text"
                         placeholder="Job title, keywords, or company..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         onKeyDown={handleSearchKeyDown}
-                        className="w-full pl-12 pr-4 py-4 text-lg border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-background"
+                        className="w-full pl-12 pr-4 py-4 text-lg border-2 border-primary/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary bg-background/80 backdrop-blur-sm transition-all hover:border-primary/40"
                         data-testid="input-job-search"
                       />
                     </div>
@@ -136,7 +142,7 @@ export default function LandingPage() {
                         value={locationQuery}
                         onChange={(e) => setLocationQuery(e.target.value)}
                         onKeyDown={handleSearchKeyDown}
-                        className="w-full pl-4 pr-4 py-4 text-lg border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-background"
+                        className="w-full pl-4 pr-4 py-4 text-lg border-2 border-primary/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary bg-background/80 backdrop-blur-sm transition-all hover:border-primary/40"
                         data-testid="input-location-search"
                       />
                     </div>
@@ -144,7 +150,7 @@ export default function LandingPage() {
                   <Button 
                     size="lg"
                     onClick={handleSearch}
-                    className="lg:w-auto w-full bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 text-lg font-medium transition-all hover:shadow-lg hover:scale-105 rounded-xl"
+                    className="lg:w-auto w-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-primary-foreground px-8 py-4 text-lg font-medium transition-all hover:shadow-xl hover:shadow-primary/25 hover:scale-105 rounded-xl border-0"
                     data-testid="button-search-jobs"
                   >
                     <Search className="w-5 h-5 mr-2" />
@@ -159,7 +165,7 @@ export default function LandingPage() {
               <Button 
                 size="lg" 
                 onClick={handleBrowseJobs}
-                className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3 text-lg font-medium transition-all hover:shadow-lg hover:scale-105 rounded-xl"
+                className="w-full sm:w-auto bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 text-primary-foreground px-8 py-3 text-lg font-medium transition-all hover:shadow-xl hover:shadow-primary/30 hover:scale-105 rounded-xl border-0"
                 data-testid="button-browse-jobs"
               >
                 <Search className="w-5 h-5 mr-2" />
@@ -170,7 +176,7 @@ export default function LandingPage() {
                 size="lg" 
                 variant="outline"
                 onClick={handlePostJob}
-                className="w-full sm:w-auto border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-3 text-lg font-medium transition-all hover:shadow-lg hover:scale-105 rounded-xl"
+                className="w-full sm:w-auto border-2 border-accent text-accent hover:bg-gradient-to-r hover:from-accent hover:to-accent/80 hover:text-accent-foreground px-8 py-3 text-lg font-medium transition-all hover:shadow-xl hover:shadow-accent/30 hover:scale-105 rounded-xl hover:border-transparent"
                 data-testid="button-post-job"
               >
                 <Briefcase className="w-5 h-5 mr-2" />
@@ -181,20 +187,20 @@ export default function LandingPage() {
             {/* Enhanced Stats */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-4xl mx-auto">
               <div className="text-center group">
-                <div className="bg-background/50 backdrop-blur-sm rounded-2xl border border-border/50 p-6 transition-all hover:shadow-lg hover:scale-105">
-                  <div className="text-4xl font-bold text-primary mb-2 group-hover:scale-110 transition-transform">1000+</div>
+                <div className="bg-background/60 backdrop-blur-lg rounded-2xl border border-primary/30 p-6 transition-all hover:shadow-xl hover:shadow-primary/20 hover:scale-105 hover:border-primary/50 ring-1 ring-primary/10">
+                  <div className="text-4xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform">1000+</div>
                   <div className="text-muted-foreground font-medium">{t('home.stats.activeJobs')}</div>
                 </div>
               </div>
               <div className="text-center group">
-                <div className="bg-background/50 backdrop-blur-sm rounded-2xl border border-border/50 p-6 transition-all hover:shadow-lg hover:scale-105">
-                  <div className="text-4xl font-bold text-primary mb-2 group-hover:scale-110 transition-transform">500+</div>
+                <div className="bg-background/60 backdrop-blur-lg rounded-2xl border border-accent/30 p-6 transition-all hover:shadow-xl hover:shadow-accent/20 hover:scale-105 hover:border-accent/50 ring-1 ring-accent/10">
+                  <div className="text-4xl font-bold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform">500+</div>
                   <div className="text-muted-foreground font-medium">{t('home.stats.companies')}</div>
                 </div>
               </div>
               <div className="text-center group">
-                <div className="bg-background/50 backdrop-blur-sm rounded-2xl border border-border/50 p-6 transition-all hover:shadow-lg hover:scale-105">
-                  <div className="text-4xl font-bold text-primary mb-2 group-hover:scale-110 transition-transform">95%</div>
+                <div className="bg-background/60 backdrop-blur-lg rounded-2xl border border-primary/30 p-6 transition-all hover:shadow-xl hover:shadow-primary/20 hover:scale-105 hover:border-primary/50 ring-1 ring-primary/10">
+                  <div className="text-4xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform">95%</div>
                   <div className="text-muted-foreground font-medium">Success Rate</div>
                 </div>
               </div>
