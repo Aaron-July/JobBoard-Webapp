@@ -3,6 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useLocation } from "wouter";
+import { useTranslation } from "react-i18next";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
@@ -15,6 +16,7 @@ import { Loader2, Eye, EyeOff } from "lucide-react";
 export default function Login() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
+  const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState(false);
 
   const form = useForm<LoginRequest>({
@@ -36,8 +38,8 @@ export default function Login() {
       localStorage.setItem("user", JSON.stringify(data.user));
       
       toast({
-        title: "Welcome back!",
-        description: "You have been successfully logged in.",
+        title: t('auth.login.success'),
+        description: t('auth.login.success'),
       });
 
       // Redirect based on user role
@@ -49,8 +51,8 @@ export default function Login() {
     },
     onError: (error: any) => {
       toast({
-        title: "Login Failed",
-        description: error.message || "Invalid email or password",
+        title: t('common.error'),
+        description: error.message || t('auth.login.error'),
         variant: "destructive",
       });
     }
@@ -69,9 +71,9 @@ export default function Login() {
               <span className="text-2xl font-bold text-primary-foreground">JC</span>
             </div>
             <CardTitle className="text-3xl font-bold bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text text-transparent">
-              Welcome Back
+              {t('auth.login.title')}
             </CardTitle>
-            <p className="text-muted-foreground text-base">Sign in to continue your job search</p>
+            <p className="text-muted-foreground text-base">{t('auth.login.subtitle')}</p>
           </CardHeader>
           <CardContent className="space-y-6">
             <Form {...form}>
@@ -81,11 +83,11 @@ export default function Login() {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Email</FormLabel>
+                      <FormLabel>{t('auth.login.email')}</FormLabel>
                       <FormControl>
                         <Input 
                           type="email" 
-                          placeholder="Enter your email"
+                          placeholder={t('auth.login.email')}
                           {...field}
                           data-testid="input-login-email"
                         />
@@ -100,12 +102,12 @@ export default function Login() {
                   name="password"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Password</FormLabel>
+                      <FormLabel>{t('auth.login.password')}</FormLabel>
                       <FormControl>
                         <div className="relative">
                           <Input 
                             type={showPassword ? "text" : "password"}
-                            placeholder="Enter your password"
+                            placeholder={t('auth.login.password')}
                             {...field}
                             data-testid="input-login-password"
                           />
@@ -133,25 +135,25 @@ export default function Login() {
                   {loginMutation.isPending ? (
                     <>
                       <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      Signing In...
+                      {t('common.loading')}
                     </>
                   ) : (
-                    "Sign In"
+                    t('auth.login.signInButton')
                   )}
                 </Button>
               </form>
             </Form>
 
             <div className="mt-6 text-center text-sm">
-              <span className="text-muted-foreground">Don't have an account? </span>
+              <span className="text-muted-foreground">{t('auth.login.noAccount')} </span>
               <Link href="/signup" className="text-primary hover:underline" data-testid="link-signup">
-                Sign up
+                {t('auth.login.signUpLink')}
               </Link>
             </div>
 
             <div className="mt-4 text-center">
               <Link href="/" className="text-sm text-muted-foreground hover:text-primary" data-testid="link-home">
-                ← Back to Home
+                ← {t('common.back')} {t('nav.home')}
               </Link>
             </div>
           </CardContent>

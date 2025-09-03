@@ -3,6 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useLocation } from "wouter";
+import { useTranslation } from "react-i18next";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
@@ -16,6 +17,7 @@ import { Loader2, Eye, EyeOff } from "lucide-react";
 export default function Signup() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
+  const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState(false);
 
   const form = useForm<SignupRequest>({
@@ -42,8 +44,8 @@ export default function Signup() {
       localStorage.setItem("user", JSON.stringify(data.user));
       
       toast({
-        title: "Welcome to JobConnect!",
-        description: "Your account has been created successfully.",
+        title: t('auth.signup.success'),
+        description: t('auth.signup.success'),
       });
 
       // Redirect based on user role
@@ -55,8 +57,8 @@ export default function Signup() {
     },
     onError: (error: any) => {
       toast({
-        title: "Signup Failed",
-        description: error.message || "Failed to create account",
+        title: t('common.error'),
+        description: error.message || t('auth.signup.error'),
         variant: "destructive",
       });
     }
@@ -80,9 +82,9 @@ export default function Signup() {
               <span className="text-2xl font-bold text-primary-foreground">JC</span>
             </div>
             <CardTitle className="text-3xl font-bold bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text text-transparent">
-              Join JobConnect
+              {t('auth.signup.title')}
             </CardTitle>
-            <p className="text-muted-foreground text-base">Create your account to start your journey</p>
+            <p className="text-muted-foreground text-base">{t('auth.signup.subtitle')}</p>
           </CardHeader>
           <CardContent className="space-y-6">
             <Form {...form}>
@@ -92,10 +94,10 @@ export default function Signup() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Full Name</FormLabel>
+                      <FormLabel>{t('auth.signup.name')}</FormLabel>
                       <FormControl>
                         <Input 
-                          placeholder="Enter your full name"
+                          placeholder={t('auth.signup.name')}
                           {...field}
                           data-testid="input-signup-name"
                         />
@@ -110,11 +112,11 @@ export default function Signup() {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Email</FormLabel>
+                      <FormLabel>{t('auth.signup.email')}</FormLabel>
                       <FormControl>
                         <Input 
                           type="email" 
-                          placeholder="Enter your email"
+                          placeholder={t('auth.signup.email')}
                           {...field}
                           data-testid="input-signup-email"
                         />
@@ -129,12 +131,12 @@ export default function Signup() {
                   name="password"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Password</FormLabel>
+                      <FormLabel>{t('auth.signup.password')}</FormLabel>
                       <FormControl>
                         <div className="relative">
                           <Input 
                             type={showPassword ? "text" : "password"}
-                            placeholder="Create a password"
+                            placeholder={t('auth.signup.password')}
                             {...field}
                             data-testid="input-signup-password"
                           />
@@ -158,16 +160,16 @@ export default function Signup() {
                   name="role"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>I am a</FormLabel>
+                      <FormLabel>{t('auth.signup.role')}</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger data-testid="select-signup-role">
-                            <SelectValue placeholder="Select your role" />
+                            <SelectValue placeholder={t('auth.signup.role')} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="job_seeker">Job Seeker</SelectItem>
-                          <SelectItem value="employer">Employer</SelectItem>
+                          <SelectItem value="job_seeker">{t('auth.signup.jobSeeker')}</SelectItem>
+                          <SelectItem value="employer">{t('auth.signup.employer')}</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -181,10 +183,10 @@ export default function Signup() {
                     name="companyName"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Company Name</FormLabel>
+                        <FormLabel>{t('auth.signup.company')}</FormLabel>
                         <FormControl>
                           <Input 
-                            placeholder="Enter your company name"
+                            placeholder={t('auth.signup.company')}
                             {...field}
                             data-testid="input-signup-company"
                           />
@@ -204,19 +206,19 @@ export default function Signup() {
                   {signupMutation.isPending ? (
                     <>
                       <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      Creating Account...
+                      {t('common.loading')}
                     </>
                   ) : (
-                    "Create Account"
+                    t('auth.signup.signUpButton')
                   )}
                 </Button>
               </form>
             </Form>
 
             <div className="mt-6 text-center text-sm">
-              <span className="text-muted-foreground">Already have an account? </span>
+              <span className="text-muted-foreground">{t('auth.signup.hasAccount')} </span>
               <Link href="/login" className="text-primary hover:underline" data-testid="link-login">
-                Sign in
+                {t('auth.signup.signInLink')}
               </Link>
             </div>
 

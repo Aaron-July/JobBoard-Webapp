@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -40,6 +41,7 @@ export default function ResumeBuilder() {
   const [skillTags, setSkillTags] = useState<string[]>([]);
   const [currentSkill, setCurrentSkill] = useState("");
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   const form = useForm<ResumeFormData>({
     resolver: zodResolver(resumeSchema),
@@ -70,7 +72,7 @@ export default function ResumeBuilder() {
 
       if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.message || "Failed to generate resume");
+        throw new Error(error.message || t('resumeBuilder.messages.errorDesc'));
       }
 
       return response.json();

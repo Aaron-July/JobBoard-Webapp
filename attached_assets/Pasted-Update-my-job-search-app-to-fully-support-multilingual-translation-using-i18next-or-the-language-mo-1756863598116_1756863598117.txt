@@ -1,0 +1,50 @@
+Update my job search app to fully support multilingual translation using i18next (or the language module already integrated).
+
+Requirements:
+
+1. Translation Coverage:
+   - Ensure all static text across all pages (Home, Jobs, Resume Builder, About Us, Pricing, Contact, Dashboard, Profile, Post a Job, Login/Signup, Subscription Modal, Error messages) is wrapped in the translation function `t("...")`.
+   - Replace any hardcoded English strings with translation keys.
+
+2. Translation Files:
+   - Create /locales/en/translation.json for English.
+   - Create /locales/fr/translation.json for French (example).
+   - Create /locales/ja/translation.json for Japanese (example).
+   - Add keys for every string in the app (e.g., nav labels, form labels, buttons, messages).
+   - Example:
+     {
+       "home": "Home",
+       "jobs": "Jobs",
+       "resumeBuilder": "Resume Builder",
+       "aboutUs": "About Us",
+       "pricing": "Pricing",
+       "contact": "Contact",
+       "dashboard": "Dashboard",
+       "profile": "Profile",
+       "postJob": "Post a Job",
+       "login": "Login",
+       "signup": "Sign Up",
+       "logout": "Logout",
+       "localJobs": "Local Jobs",
+       "foreignJobs": "Foreign Jobs",
+       "subscriptionRequired": "Subscription required to view these jobs."
+     }
+
+3. Language Switcher:
+   - Add a language selector (dropdown with flags or text) in the navbar.
+   - Selecting a language changes the app language instantly.
+   - Save user’s language preference in localStorage so it persists.
+
+4. Responsive Design:
+   - Ensure the language dropdown works in mobile hamburger menu.
+   - No text should be left untranslated.
+
+5. Testing:
+   - Verify that switching between English, French, and Japanese updates ALL visible text across the website.
+   - Ensure fallback language is English if translation key is missing.
+
+Generate:
+- Updated React components with `t()` used instead of hardcoded strings.
+- Example translation JSON files.
+- Navbar with language selector.
+- Code for persisting selected language across reloads.
