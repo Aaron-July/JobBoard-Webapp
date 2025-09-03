@@ -3,6 +3,7 @@ import { useLocation } from "wouter";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -21,20 +22,21 @@ import {
   Zap
 } from "lucide-react";
 
-// Contact form validation schema
-const contactSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
-  email: z.string().email("Invalid email address"),
-  subject: z.string().min(5, "Subject must be at least 5 characters"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
-});
-
-type ContactFormData = z.infer<typeof contactSchema>;
-
 export default function Contact() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
+  const { t } = useTranslation();
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Contact form validation schema
+  const contactSchema = z.object({
+    name: z.string().min(2, t('contact.validation.nameMin')),
+    email: z.string().email(t('contact.validation.invalidEmail')),
+    subject: z.string().min(5, t('contact.validation.subjectMin')),
+    message: z.string().min(10, t('contact.validation.messageMin')),
+  });
+
+  type ContactFormData = z.infer<typeof contactSchema>;
 
   // SEO optimization
   useEffect(() => {
@@ -92,8 +94,8 @@ export default function Contact() {
 
       if (response.ok) {
         toast({
-          title: "Message sent successfully!",
-          description: "Thank you for contacting us. We'll get back to you within 24 hours.",
+          title: t('contact.success'),
+          description: t('contact.successDesc'),
         });
         form.reset();
       } else {
@@ -102,8 +104,8 @@ export default function Contact() {
     } catch (error) {
       console.error('Contact form error:', error);
       toast({
-        title: "Error sending message",
-        description: "Please try again later or contact us directly at support@jobconnect.com",
+        title: t('contact.error'),
+        description: t('contact.errorDesc'),
         variant: "destructive",
       });
     } finally {
@@ -114,27 +116,27 @@ export default function Contact() {
   const contactInfo = [
     {
       icon: Mail,
-      title: "Email Us",
-      details: "support@jobconnect.com",
-      description: "Send us an email and we'll respond within 24 hours",
+      title: t('contact.emailUs'),
+      details: t('contact.emailAddress'),
+      description: t('contact.emailDescription'),
     },
     {
       icon: Phone,
-      title: "Call Us",
-      details: "+1 (555) 123-4567",
-      description: "Monday - Friday, 9 AM - 6 PM EST",
+      title: t('contact.callUs'),
+      details: t('contact.phoneNumber'),
+      description: t('contact.phoneDescription'),
     },
     {
       icon: MapPin,
-      title: "Visit Us",
-      details: "123 Business District, Suite 100\nSan Francisco, CA 94105",
-      description: "Our headquarters - appointments welcome",
+      title: t('contact.visitUs'),
+      details: t('contact.address'),
+      description: t('contact.addressDescription'),
     },
     {
       icon: Clock,
-      title: "Business Hours",
-      details: "Mon - Fri: 9 AM - 6 PM EST\nSat - Sun: 10 AM - 4 PM EST",
-      description: "We're here to help during business hours",
+      title: t('contact.businessHours'),
+      details: t('contact.hours'),
+      description: t('contact.hoursDescription'),
     },
   ];
 
@@ -149,29 +151,27 @@ export default function Contact() {
         
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl sm:text-6xl font-bold text-foreground mb-6 leading-tight">
-            Get In{' '}
             <span className="text-primary bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
-              Touch
+              {t('contact.heroTitle')}
             </span>
           </h1>
           
           <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
-            Have questions about JobConnect? Need help with your account? Want to explore partnership opportunities? 
-            Our team is here to help you succeed.
+            {t('contact.heroSubtitle')}
           </p>
           
           <div className="flex items-center justify-center space-x-8 text-sm text-muted-foreground">
             <div className="flex items-center space-x-2">
               <Zap className="w-5 h-5 text-primary" />
-              <span>Quick Response</span>
+              <span>{t('contact.quickResponse')}</span>
             </div>
             <div className="flex items-center space-x-2">
               <MessageSquare className="w-5 h-5 text-primary" />
-              <span>24/7 Support</span>
+              <span>{t('contact.support247')}</span>
             </div>
             <div className="flex items-center space-x-2">
               <Building2 className="w-5 h-5 text-primary" />
-              <span>Expert Team</span>
+              <span>{t('contact.expertTeam')}</span>
             </div>
           </div>
         </div>
@@ -185,9 +185,9 @@ export default function Contact() {
             {/* Contact Form */}
             <div className="space-y-8">
               <div>
-                <h2 className="text-3xl font-bold text-foreground mb-4">Send us a message</h2>
+                <h2 className="text-3xl font-bold text-foreground mb-4">{t('contact.sendMessage')}</h2>
                 <p className="text-muted-foreground text-lg">
-                  Fill out the form below and we'll get back to you as soon as possible.
+                  {t('contact.formSubtitle')}
                 </p>
               </div>
               
@@ -195,7 +195,7 @@ export default function Contact() {
                 <CardHeader>
                   <CardTitle className="flex items-center space-x-2">
                     <Send className="w-5 h-5 text-primary" />
-                    <span>Contact Form</span>
+                    <span>{t('contact.contactForm')}</span>
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -207,10 +207,10 @@ export default function Contact() {
                           name="name"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Full Name</FormLabel>
+                              <FormLabel>{t('contact.fullName')}</FormLabel>
                               <FormControl>
                                 <Input 
-                                  placeholder="Enter your full name" 
+                                  placeholder={t('contact.fullNamePlaceholder')} 
                                   {...field}
                                   data-testid="input-contact-name"
                                 />
@@ -225,11 +225,11 @@ export default function Contact() {
                           name="email"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Email Address</FormLabel>
+                              <FormLabel>{t('contact.emailAddress')}</FormLabel>
                               <FormControl>
                                 <Input 
                                   type="email"
-                                  placeholder="Enter your email" 
+                                  placeholder={t('contact.emailPlaceholder')} 
                                   {...field}
                                   data-testid="input-contact-email"
                                 />
@@ -245,10 +245,10 @@ export default function Contact() {
                         name="subject"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Subject</FormLabel>
+                            <FormLabel>{t('contact.subject')}</FormLabel>
                             <FormControl>
                               <Input 
-                                placeholder="What's this about?" 
+                                placeholder={t('contact.subjectPlaceholder')} 
                                 {...field}
                                 data-testid="input-contact-subject"
                               />
@@ -263,10 +263,10 @@ export default function Contact() {
                         name="message"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Message</FormLabel>
+                            <FormLabel>{t('contact.message')}</FormLabel>
                             <FormControl>
                               <Textarea 
-                                placeholder="Tell us more about your inquiry..."
+                                placeholder={t('contact.messagePlaceholder')}
                                 className="min-h-[120px]"
                                 {...field}
                                 data-testid="textarea-contact-message"
@@ -287,12 +287,12 @@ export default function Contact() {
                         {isSubmitting ? (
                           <>
                             <div className="w-4 h-4 mr-2 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full animate-spin" />
-                            Sending...
+                            {t('contact.sending')}
                           </>
                         ) : (
                           <>
                             <Send className="w-4 h-4 mr-2" />
-                            Send Message
+                            {t('contact.sendButton')}
                           </>
                         )}
                       </Button>
@@ -305,9 +305,9 @@ export default function Contact() {
             {/* Contact Information */}
             <div className="space-y-8">
               <div>
-                <h2 className="text-3xl font-bold text-foreground mb-4">Other ways to reach us</h2>
+                <h2 className="text-3xl font-bold text-foreground mb-4">{t('contact.otherWays')}</h2>
                 <p className="text-muted-foreground text-lg">
-                  Prefer to contact us directly? Here are all the ways you can get in touch.
+                  {t('contact.otherWaysSubtitle')}
                 </p>
               </div>
               
@@ -335,7 +335,7 @@ export default function Contact() {
                 <CardHeader>
                   <CardTitle className="flex items-center space-x-2">
                     <MapPin className="w-5 h-5 text-primary" />
-                    <span>Find Us Here</span>
+                    <span>{t('contact.findUsHere')}</span>
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
@@ -343,10 +343,10 @@ export default function Contact() {
                     <div className="text-center">
                       <MapPin className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
                       <p className="text-muted-foreground">
-                        Interactive map would be embedded here
+                        {t('contact.mapPlaceholder')}
                       </p>
                       <p className="text-sm text-muted-foreground mt-2">
-                        (Google Maps integration)
+                        {t('contact.mapNote')}
                       </p>
                     </div>
                   </div>
@@ -361,42 +361,38 @@ export default function Contact() {
       <section className="py-20 bg-muted/30">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-foreground mb-4">Common Questions</h2>
+            <h2 className="text-3xl font-bold text-foreground mb-4">{t('contact.commonQuestions')}</h2>
             <p className="text-xl text-muted-foreground">
-              Quick answers to questions you might have before reaching out.
+              {t('contact.questionsSubtitle')}
             </p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
-              <h3 className="text-lg font-semibold text-foreground mb-3">How quickly will you respond?</h3>
+              <h3 className="text-lg font-semibold text-foreground mb-3">{t('contact.faq.response.question')}</h3>
               <p className="text-muted-foreground">
-                We aim to respond to all inquiries within 24 hours during business days. 
-                Urgent matters are typically addressed within 2-4 hours.
+                {t('contact.faq.response.answer')}
               </p>
             </div>
             
             <div>
-              <h3 className="text-lg font-semibold text-foreground mb-3">What support do you offer?</h3>
+              <h3 className="text-lg font-semibold text-foreground mb-3">{t('contact.faq.support.question')}</h3>
               <p className="text-muted-foreground">
-                We provide comprehensive support for both job seekers and employers, including 
-                account help, technical issues, and platform guidance.
+                {t('contact.faq.support.answer')}
               </p>
             </div>
             
             <div>
-              <h3 className="text-lg font-semibold text-foreground mb-3">Can I schedule a demo?</h3>
+              <h3 className="text-lg font-semibold text-foreground mb-3">{t('contact.faq.demo.question')}</h3>
               <p className="text-muted-foreground">
-                Absolutely! Employers can schedule a personalized demo to explore our platform's 
-                features. Contact us to set up a convenient time.
+                {t('contact.faq.demo.answer')}
               </p>
             </div>
             
             <div>
-              <h3 className="text-lg font-semibold text-foreground mb-3">Do you offer partnerships?</h3>
+              <h3 className="text-lg font-semibold text-foreground mb-3">{t('contact.faq.partnerships.question')}</h3>
               <p className="text-muted-foreground">
-                Yes, we're always interested in strategic partnerships. Reach out to discuss 
-                collaboration opportunities that benefit both parties.
+                {t('contact.faq.partnerships.answer')}
               </p>
             </div>
           </div>

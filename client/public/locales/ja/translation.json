@@ -212,15 +212,71 @@
   },
   "contact": {
     "title": "お問い合わせ",
-    "subtitle": "ご質問やサポートが必要でしょうか？お気軽にお問い合わせください！",
-    "name": "お名前",
-    "email": "メールアドレス",
+    "heroTitle": "お問い合わせ",
+    "heroSubtitle": "JobConnectに関するご質問はございませんか？アカウントのサポートが必要ですか？パートナーシップの機会を探していますか？私たちのチームがあなたの成功をサポートいたします。",
+    "quickResponse": "迅速な対応",
+    "support247": "24時間サポート",
+    "expertTeam": "専門チーム",
+    "sendMessage": "メッセージを送信",
+    "formSubtitle": "下記のフォームにご記入いただければ、可能な限り迅速にご返信いたします。",
+    "contactForm": "お問い合わせフォーム",
+    "fullName": "お名前",
+    "fullNamePlaceholder": "お名前を入力してください",
+    "emailAddress": "メールアドレス",
+    "emailPlaceholder": "メールアドレスを入力してください",
     "subject": "件名",
+    "subjectPlaceholder": "どのようなご用件でしょうか？",
     "message": "メッセージ",
+    "messagePlaceholder": "お問い合わせの詳細をお聞かせください...",
     "sendButton": "送信",
-    "success": "メッセージが送信されました！",
-    "successDesc": "可能な限り迅速に返信いたします。",
-    "error": "メッセージの送信に失敗しました。もう一度お試しください。"
+    "sending": "送信中...",
+    "otherWays": "その他のお問い合わせ方法",
+    "otherWaysSubtitle": "直接お問い合わせをご希望ですか？以下の方法でお問い合わせいただけます。",
+    "emailUs": "メールでお問い合わせ",
+    "emailAddress": "support@jobconnect.com",
+    "emailDescription": "メールをお送りいただければ、24時間以内にご返信いたします",
+    "callUs": "お電話でお問い合わせ",
+    "phoneNumber": "+1 (555) 123-4567",
+    "phoneDescription": "月曜日〜金曜日、午前9時〜午後6時（EST）",
+    "visitUs": "直接お越しください",
+    "address": "123 Business District, Suite 100\nSan Francisco, CA 94105",
+    "addressDescription": "本社 - 事前予約をお勧めします",
+    "businessHours": "営業時間",
+    "hours": "月〜金: 午前9時〜午後6時（EST）\n土〜日: 午前10時〜午後4時（EST）",
+    "hoursDescription": "営業時間中はいつでもサポートいたします",
+    "findUsHere": "所在地",
+    "mapPlaceholder": "インタラクティブマップが表示されます",
+    "mapNote": "（Google Mapsとの連携）",
+    "commonQuestions": "よくある質問",
+    "questionsSubtitle": "お問い合わせいただく前に、よくある質問をご確認ください。",
+    "faq": {
+      "response": {
+        "question": "どのくらいで返信いただけますか？",
+        "answer": "営業日内であれば24時間以内にすべてのお問い合わせにご返信いたします。緊急の場合は通常2〜4時間以内に対応いたします。"
+      },
+      "support": {
+        "question": "どのようなサポートを提供していますか？",
+        "answer": "求職者と雇用主の両方に対して、アカウントのサポート、技術的な問題、プラットフォームのガイダンスなど、包括的なサポートを提供しています。"
+      },
+      "demo": {
+        "question": "デモのスケジュールはできますか？",
+        "answer": "もちろんです！雇用主の方には、プラットフォームの機能を探索していただくための個別デモをスケジュールできます。お気軽にお問い合わせください。"
+      },
+      "partnerships": {
+        "question": "パートナーシップは提供していますか？",
+        "answer": "はい、戦略的パートナーシップに常に関心を持っています。双方にメリットのあるコラボレーション機会について話し合いましょう。"
+      }
+    },
+    "success": "メッセージが正常に送信されました！",
+    "successDesc": "お問い合わせありがとうございます。24時間以内にご返信いたします。",
+    "error": "メッセージの送信中にエラーが発生しました",
+    "errorDesc": "後でもう一度お試しいただくか、support@jobconnect.comまで直接お問い合わせください",
+    "validation": {
+      "nameMin": "お名前は2文字以上で入力してください",
+      "invalidEmail": "有効なメールアドレスを入力してください",
+      "subjectMin": "件名は5文字以上で入力してください",
+      "messageMin": "メッセージは10文字以上で入力してください"
+    }
   },
   "pricing": {
     "title": "プランを選択",

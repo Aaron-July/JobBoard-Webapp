@@ -212,15 +212,71 @@
   },
   "contact": {
     "title": "Contact Us",
-    "subtitle": "Have questions or need support? We'd love to hear from you!",
-    "name": "Name",
-    "email": "Email",
+    "heroTitle": "Get In Touch",
+    "heroSubtitle": "Have questions about JobConnect? Need help with your account? Want to explore partnership opportunities? Our team is here to help you succeed.",
+    "quickResponse": "Quick Response",
+    "support247": "24/7 Support",
+    "expertTeam": "Expert Team",
+    "sendMessage": "Send us a message",
+    "formSubtitle": "Fill out the form below and we'll get back to you as soon as possible.",
+    "contactForm": "Contact Form",
+    "fullName": "Full Name",
+    "fullNamePlaceholder": "Enter your full name",
+    "emailAddress": "Email Address",
+    "emailPlaceholder": "Enter your email",
     "subject": "Subject",
+    "subjectPlaceholder": "What's this about?",
     "message": "Message",
+    "messagePlaceholder": "Tell us more about your inquiry...",
     "sendButton": "Send Message",
-    "success": "Message sent!",
-    "successDesc": "We'll get back to you as soon as possible.",
-    "error": "Failed to send message. Please try again."
+    "sending": "Sending...",
+    "otherWays": "Other ways to reach us",
+    "otherWaysSubtitle": "Prefer to contact us directly? Here are all the ways you can get in touch.",
+    "emailUs": "Email Us",
+    "emailAddress": "support@jobconnect.com",
+    "emailDescription": "Send us an email and we'll respond within 24 hours",
+    "callUs": "Call Us",
+    "phoneNumber": "+1 (555) 123-4567",
+    "phoneDescription": "Monday - Friday, 9 AM - 6 PM EST",
+    "visitUs": "Visit Us",
+    "address": "123 Business District, Suite 100\nSan Francisco, CA 94105",
+    "addressDescription": "Our headquarters - appointments welcome",
+    "businessHours": "Business Hours",
+    "hours": "Mon - Fri: 9 AM - 6 PM EST\nSat - Sun: 10 AM - 4 PM EST",
+    "hoursDescription": "We're here to help during business hours",
+    "findUsHere": "Find Us Here",
+    "mapPlaceholder": "Interactive map would be embedded here",
+    "mapNote": "(Google Maps integration)",
+    "commonQuestions": "Common Questions",
+    "questionsSubtitle": "Quick answers to questions you might have before reaching out.",
+    "faq": {
+      "response": {
+        "question": "How quickly will you respond?",
+        "answer": "We aim to respond to all inquiries within 24 hours during business days. Urgent matters are typically addressed within 2-4 hours."
+      },
+      "support": {
+        "question": "What support do you offer?",
+        "answer": "We provide comprehensive support for both job seekers and employers, including account help, technical issues, and platform guidance."
+      },
+      "demo": {
+        "question": "Can I schedule a demo?",
+        "answer": "Absolutely! Employers can schedule a personalized demo to explore our platform's features. Contact us to set up a convenient time."
+      },
+      "partnerships": {
+        "question": "Do you offer partnerships?",
+        "answer": "Yes, we're always interested in strategic partnerships. Reach out to discuss collaboration opportunities that benefit both parties."
+      }
+    },
+    "success": "Message sent successfully!",
+    "successDesc": "Thank you for contacting us. We'll get back to you within 24 hours.",
+    "error": "Error sending message",
+    "errorDesc": "Please try again later or contact us directly at support@jobconnect.com",
+    "validation": {
+      "nameMin": "Name must be at least 2 characters",
+      "invalidEmail": "Invalid email address",
+      "subjectMin": "Subject must be at least 5 characters",
+      "messageMin": "Message must be at least 10 characters"
+    }
   },
   "pricing": {
     "title": "Choose Your Plan",
