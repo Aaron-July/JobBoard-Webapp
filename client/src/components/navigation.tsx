@@ -26,23 +26,37 @@ export default function Navigation() {
   const { user, isAuthenticated, logout, isLoading } = useAuth();
   const { t } = useTranslation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
 
-  // Close mobile menu on scroll
+  // Handle scroll for navigation visibility and mobile menu
   useEffect(() => {
     const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      
+      // Close mobile menu on scroll
       if (mobileMenuOpen) {
         setMobileMenuOpen(false);
       }
+      
+      // Show/hide navigation based on scroll direction
+      if (currentScrollY < lastScrollY || currentScrollY < 50) {
+        // Scrolling up or near top - show navigation
+        setIsVisible(true);
+      } else if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        // Scrolling down and past initial threshold - hide navigation
+        setIsVisible(false);
+      }
+      
+      setLastScrollY(currentScrollY);
     };
 
-    if (mobileMenuOpen) {
-      window.addEventListener('scroll', handleScroll, { passive: true });
-    }
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
-  }, [mobileMenuOpen]);
+  }, [mobileMenuOpen, lastScrollY]);
 
   const isActivePage = (path: string) => {
     if (path === "/" && location === "/") return true;
@@ -110,7 +124,9 @@ export default function Navigation() {
   const navigationLinks = getNavigationLinks();
 
   return (
-    <nav className="bg-background/98 backdrop-blur-xl supports-[backdrop-filter]:bg-background/90 border-b border-primary/20 sticky top-0 z-50 shadow-lg shadow-primary/5">
+    <nav className={`bg-white/95 backdrop-blur-xl supports-[backdrop-filter]:bg-white/90 border-b border-primary/20 sticky top-0 z-50 shadow-lg shadow-primary/5 transition-transform duration-300 ease-in-out ${
+      isVisible ? 'translate-y-0' : '-translate-y-full'
+    }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
@@ -254,7 +270,7 @@ export default function Navigation() {
         </div>
 
         {/* Mobile Navigation Menu */}
-        <div className={`md:hidden border-t border-primary/20 bg-background/98 backdrop-blur-xl transition-all duration-300 ease-in-out ${
+        <div className={`md:hidden border-t border-primary/20 bg-white/98 backdrop-blur-xl transition-all duration-300 ease-in-out ${
           mobileMenuOpen 
             ? "max-h-screen opacity-100 visible" 
             : "max-h-0 opacity-0 invisible overflow-hidden"
