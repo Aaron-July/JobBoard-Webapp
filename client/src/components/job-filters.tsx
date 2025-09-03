@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 interface JobFiltersProps {
   onFiltersChange: (filters: {
@@ -9,6 +10,7 @@ interface JobFiltersProps {
 }
 
 export default function JobFilters({ onFiltersChange }: JobFiltersProps) {
+  const { t } = useTranslation();
   const [selectedTypes, setSelectedTypes] = useState<string[]>([]);
   const [selectedLevels, setSelectedLevels] = useState<string[]>([]);
   const [salaryRange, setSalaryRange] = useState("");
@@ -56,17 +58,17 @@ export default function JobFilters({ onFiltersChange }: JobFiltersProps) {
   return (
     <aside className="lg:w-64 flex-shrink-0">
       <div className="bg-card rounded-lg shadow-sm border border-border p-6 sticky top-24">
-        <h3 className="text-lg font-semibold text-foreground mb-4">Filters</h3>
+        <h3 className="text-lg font-semibold text-foreground mb-4">{t('jobs.filters')}</h3>
         
         {/* Job Type Filter */}
         <div className="mb-6">
-          <h4 className="font-medium text-foreground mb-3">Job Type</h4>
+          <h4 className="font-medium text-foreground mb-3">{t('jobs.jobType')}</h4>
           <div className="space-y-2">
             {[
-              { value: "full-time", label: "Full-time" },
-              { value: "part-time", label: "Part-time" },
-              { value: "contract", label: "Contract" },
-              { value: "remote", label: "Remote" }
+              { value: "full-time", label: t('jobs.filters.fullTime') },
+              { value: "part-time", label: t('jobs.filters.partTime') },
+              { value: "contract", label: t('jobs.filters.contract') },
+              { value: "remote", label: t('jobs.filters.remote') }
             ].map(({ value, label }) => (
               <label key={value} className="flex items-center">
                 <input 
@@ -84,12 +86,12 @@ export default function JobFilters({ onFiltersChange }: JobFiltersProps) {
 
         {/* Experience Level */}
         <div className="mb-6">
-          <h4 className="font-medium text-foreground mb-3">Experience Level</h4>
+          <h4 className="font-medium text-foreground mb-3">{t('jobs.experienceLevel')}</h4>
           <div className="space-y-2">
             {[
-              { value: "entry", label: "Entry Level" },
-              { value: "mid", label: "Mid Level" },
-              { value: "senior", label: "Senior Level" }
+              { value: "entry", label: t('jobs.filters.entry') },
+              { value: "mid", label: t('jobs.filters.mid') },
+              { value: "senior", label: t('jobs.filters.senior') }
             ].map(({ value, label }) => (
               <label key={value} className="flex items-center">
                 <input 
@@ -107,14 +109,14 @@ export default function JobFilters({ onFiltersChange }: JobFiltersProps) {
 
         {/* Salary Range */}
         <div className="mb-6">
-          <h4 className="font-medium text-foreground mb-3">Salary Range</h4>
+          <h4 className="font-medium text-foreground mb-3">{t('jobs.salaryRange')}</h4>
           <select 
             className="w-full border border-border rounded-md px-3 py-2 bg-background focus:ring-2 focus:ring-ring focus:border-transparent"
             value={salaryRange}
             onChange={(e) => handleSalaryChange(e.target.value)}
             data-testid="select-salary-range"
           >
-            <option value="">Any</option>
+            <option value="">{t('jobs.any')}</option>
             <option value="40k-60k">$40k - $60k</option>
             <option value="60k-80k">$60k - $80k</option>
             <option value="80k-100k">$80k - $100k</option>
@@ -127,7 +129,7 @@ export default function JobFilters({ onFiltersChange }: JobFiltersProps) {
           onClick={clearFilters}
           data-testid="button-clear-filters"
         >
-          Clear Filters
+          {t('jobs.clearFilters')}
         </button>
       </div>
     </aside>

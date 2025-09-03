@@ -159,12 +159,12 @@ export default function Jobs() {
             <div className="flex justify-between items-center mb-6">
               <div>
                 <h2 className="text-2xl font-bold text-foreground" data-testid="text-job-count">
-                  {jobs ? `${jobs.length} ${activeJobType} jobs found` : `Loading ${activeJobType} jobs...`}
+                  {jobs ? `${jobs.length} ${activeJobType} ${t('jobs.jobsFound')}` : `${t('jobs.loadingJobs')}`}
                 </h2>
                 <p className="text-muted-foreground">
                   {searchFilters.search || searchFilters.location 
-                    ? `Showing ${activeJobType} results for "${searchFilters.search || 'all jobs'}" ${searchFilters.location ? `in "${searchFilters.location}"` : ''}`
-                    : `Showing all available ${activeJobType} positions`
+                    ? `${t('jobs.showingResults')} "${searchFilters.search || 'all jobs'}" ${searchFilters.location ? `in "${searchFilters.location}"` : ''}`
+                    : `${t('jobs.showingAllPositions')}`
                   }
                 </p>
               </div>
@@ -219,8 +219,8 @@ export default function Jobs() {
                 ))
               ) : (
                 <div className="text-center py-12">
-                  <p className="text-muted-foreground text-lg">No {activeJobType} jobs found matching your criteria.</p>
-                  <p className="text-muted-foreground mt-2">Try adjusting your search filters.</p>
+                  <p className="text-muted-foreground text-lg">{t('jobs.noJobsFound')}</p>
+                  <p className="text-muted-foreground mt-2">{t('jobs.adjustFilters')}</p>
                 </div>
               )}
             </div>

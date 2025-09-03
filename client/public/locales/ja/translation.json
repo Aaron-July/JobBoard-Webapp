@@ -141,7 +141,19 @@
     "sortRecent": "最新順",
     "sortRelevant": "関連度順",
     "sortSalaryHigh": "給与: 高い順",
-    "sortSalaryLow": "給与: 安い順"
+    "sortSalaryLow": "給与: 安い順",
+    "filters": "フィルター",
+    "jobType": "雇用形態",
+    "experienceLevel": "経験レベル",
+    "salaryRange": "給与範囲",
+    "any": "すべて",
+    "clearFilters": "フィルターをクリア",
+    "jobsFound": "の求人が見つかりました",
+    "loadingJobs": "求人を読み込み中...",
+    "showingResults": "次の結果を表示中",
+    "showingAllPositions": "利用可能なすべてのポジションを表示中",
+    "noJobsFound": "条件に一致する求人が見つかりませんでした。",
+    "adjustFilters": "検索フィルターを調整してみてください。"
   },
   "resumeBuilder": {
     "title": "AI履歴書作成",

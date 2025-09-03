@@ -141,7 +141,19 @@
     "sortRecent": "Most Recent",
     "sortRelevant": "Most Relevant",
     "sortSalaryHigh": "Salary: High to Low",
-    "sortSalaryLow": "Salary: Low to High"
+    "sortSalaryLow": "Salary: Low to High",
+    "filters": "Filters",
+    "jobType": "Job Type",
+    "experienceLevel": "Experience Level",
+    "salaryRange": "Salary Range",
+    "any": "Any",
+    "clearFilters": "Clear Filters",
+    "jobsFound": "jobs found",
+    "loadingJobs": "Loading jobs...",
+    "showingResults": "Showing results for",
+    "showingAllPositions": "Showing all available positions",
+    "noJobsFound": "No jobs found matching your criteria.",
+    "adjustFilters": "Try adjusting your search filters."
   },
   "resumeBuilder": {
     "title": "AI Resume Builder",
