@@ -153,7 +153,21 @@
     "showingResults": "Showing results for",
     "showingAllPositions": "Showing all available positions",
     "noJobsFound": "No jobs found matching your criteria.",
-    "adjustFilters": "Try adjusting your search filters."
+    "adjustFilters": "Try adjusting your search filters.",
+    "backToJobs": "Back to Jobs",
+    "share": "Share",
+    "save": "Save",
+    "posted": "Posted",
+    "jobOverview": "Job Overview",
+    "jobType": "Job Type",
+    "experienceRequired": "Experience",
+    "salaryRange": "Salary Range",
+    "jobDescription": "Job Description",
+    "requiredSkills": "Required Skills",
+    "signInToApply": "Sign in to apply for this job",
+    "signInToApplyButton": "Sign In to Apply",
+    "otherJobsYouMayLike": "Other jobs you may like",
+    "onlyJobSeekersCanApply": "Only job seekers can apply for positions"
   },
   "resumeBuilder": {
     "title": "AI Resume Builder",

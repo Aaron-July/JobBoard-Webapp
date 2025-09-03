@@ -153,7 +153,21 @@
     "showingResults": "次の結果を表示中",
     "showingAllPositions": "利用可能なすべてのポジションを表示中",
     "noJobsFound": "条件に一致する求人が見つかりませんでした。",
-    "adjustFilters": "検索フィルターを調整してみてください。"
+    "adjustFilters": "検索フィルターを調整してみてください。",
+    "backToJobs": "求人一覧に戻る",
+    "share": "シェア",
+    "save": "保存",
+    "posted": "投稿日",
+    "jobOverview": "求人概要",
+    "jobType": "雇用形態",
+    "experienceRequired": "必要経験",
+    "salaryRange": "給与範囲",
+    "jobDescription": "仕事内容",
+    "requiredSkills": "必要スキル",
+    "signInToApply": "この求人に応募するにはサインインが必要です",
+    "signInToApplyButton": "サインインして応募",
+    "otherJobsYouMayLike": "あなたにおすすめの他の求人",
+    "onlyJobSeekersCanApply": "求職者のみがポジションに応募できます"
   },
   "resumeBuilder": {
     "title": "AI履歴書作成",

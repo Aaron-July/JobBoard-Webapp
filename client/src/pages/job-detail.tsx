@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation, useParams, Link } from "wouter";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "@/lib/auth-context";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -28,6 +29,7 @@ interface JobDetailParams {
 }
 
 export default function JobDetail() {
+  const { t } = useTranslation();
   const params = useParams<JobDetailParams>();
   const [, setLocation] = useLocation();
   const { user, isAuthenticated } = useAuth();
@@ -125,10 +127,10 @@ export default function JobDetail() {
               data-testid="button-back"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Jobs
+              {t('jobs.backToJobs')}
             </Button>
             <div className="flex items-center space-x-2 text-sm text-muted-foreground">
-              <Link href="/" className="hover:text-primary">Jobs</Link>
+              <Link href="/" className="hover:text-primary">{t('nav.jobs')}</Link>
               <ChevronRight className="w-4 h-4" />
               <span className="text-foreground">{job.title}</span>
             </div>
@@ -157,7 +159,7 @@ export default function JobDetail() {
                 </div>
                 <div className="flex items-center space-x-2">
                   <Calendar className="w-5 h-5" />
-                  <span>Posted {new Date(job.postedDate!).toLocaleDateString()}</span>
+                  <span>{t('jobs.posted')} {new Date(job.postedDate!).toLocaleDateString()}</span>
                 </div>
               </div>
             </div>
@@ -165,11 +167,11 @@ export default function JobDetail() {
             <div className="flex items-center space-x-3">
               <Button variant="outline" size="sm">
                 <Share2 className="w-4 h-4 mr-2" />
-                Share
+                {t('jobs.share')}
               </Button>
               <Button variant="outline" size="sm">
                 <Bookmark className="w-4 h-4 mr-2" />
-                Save
+                {t('jobs.save')}
               </Button>
             </div>
           </div>
@@ -186,20 +188,20 @@ export default function JobDetail() {
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
                   <Users className="w-5 h-5" />
-                  <span>Job Overview</span>
+                  <span>{t('jobs.jobOverview')}</span>
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground">Job Type</p>
+                    <p className="text-sm font-medium text-muted-foreground">{t('jobs.jobType')}</p>
                     <Badge className={getTypeBadgeColor(job.type)} data-testid="badge-type">
                       <Clock className="w-3 h-3 mr-1" />
                       {job.type.charAt(0).toUpperCase() + job.type.slice(1)}
                     </Badge>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground">Experience</p>
+                    <p className="text-sm font-medium text-muted-foreground">{t('jobs.experienceRequired')}</p>
                     <Badge className={getExperienceBadgeColor(job.experienceLevel)} data-testid="badge-experience">
                       <Award className="w-3 h-3 mr-1" />
                       {job.experienceLevel.charAt(0).toUpperCase() + job.experienceLevel.slice(1)}
@@ -207,7 +209,7 @@ export default function JobDetail() {
                   </div>
                   {job.salaryRange && (
                     <div className="col-span-2">
-                      <p className="text-sm font-medium text-muted-foreground">Salary Range</p>
+                      <p className="text-sm font-medium text-muted-foreground">{t('jobs.salaryRange')}</p>
                       <div className="flex items-center space-x-2 text-lg font-semibold text-primary">
                         <DollarSign className="w-5 h-5" />
                         <span data-testid="text-salary">{job.salaryRange}</span>
@@ -221,7 +223,7 @@ export default function JobDetail() {
             {/* Job Description */}
             <Card>
               <CardHeader>
-                <CardTitle>Job Description</CardTitle>
+                <CardTitle>{t('jobs.jobDescription')}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="prose prose-gray dark:prose-invert max-w-none">
@@ -235,7 +237,7 @@ export default function JobDetail() {
             {/* Required Skills */}
             <Card>
               <CardHeader>
-                <CardTitle>Required Skills</CardTitle>
+                <CardTitle>{t('jobs.requiredSkills')}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="flex flex-wrap gap-3">
@@ -266,25 +268,25 @@ export default function JobDetail() {
                       className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-medium py-3 rounded-lg transition-all hover:shadow-md"
                       data-testid="button-apply"
                     >
-                      Apply for this Job
+                      {t('jobs.apply')}
                     </Button>
                   ) : !isAuthenticated ? (
                     <div className="text-center space-y-3">
                       <p className="text-sm text-muted-foreground">
-                        Sign in to apply for this job
+                        {t('jobs.signInToApply')}
                       </p>
                       <Button 
                         onClick={() => setLocation('/login')}
                         className="w-full"
                         data-testid="button-sign-in-to-apply"
                       >
-                        Sign In to Apply
+                        {t('jobs.signInToApplyButton')}
                       </Button>
                     </div>
                   ) : (
                     <div className="text-center">
                       <p className="text-sm text-muted-foreground">
-                        Only job seekers can apply for positions
+                        {t('jobs.onlyJobSeekersCanApply')}
                       </p>
                     </div>
                   )}
@@ -293,15 +295,15 @@ export default function JobDetail() {
                   
                   <div className="space-y-3 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Company:</span>
+                      <span className="text-muted-foreground">{t('jobs.company')}:</span>
                       <span className="font-medium">{job.company}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Location:</span>
+                      <span className="text-muted-foreground">{t('jobs.location')}:</span>
                       <span className="font-medium">{job.location}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Posted:</span>
+                      <span className="text-muted-foreground">{t('jobs.posted')}:</span>
                       <span className="font-medium">{new Date(job.postedDate!).toLocaleDateString()}</span>
                     </div>
                   </div>
@@ -314,7 +316,7 @@ export default function JobDetail() {
         {/* Other Jobs You May Like */}
         {recommendations && recommendations.length > 0 && (
           <div className="mt-12">
-            <h2 className="text-2xl font-bold text-foreground mb-6">Other jobs you may like</h2>
+            <h2 className="text-2xl font-bold text-foreground mb-6">{t('jobs.otherJobsYouMayLike')}</h2>
             
             {recommendationsLoading ? (
               <div className="text-center py-8">
@@ -355,10 +357,10 @@ export default function JobDetail() {
                       </div>
                       
                       <div className="flex flex-wrap gap-1">
-                        <Badge size="sm" className={getTypeBadgeColor(recommendedJob.type)}>
+                        <Badge className={`text-xs ${getTypeBadgeColor(recommendedJob.type)}`}>
                           {recommendedJob.type}
                         </Badge>
-                        <Badge size="sm" className={getExperienceBadgeColor(recommendedJob.experienceLevel)}>
+                        <Badge className={`text-xs ${getExperienceBadgeColor(recommendedJob.experienceLevel)}`}>
                           {recommendedJob.experienceLevel}
                         </Badge>
                       </div>
