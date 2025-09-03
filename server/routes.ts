@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { insertJobSchema, insertApplicationSchema, signupSchema, loginSchema, jobSeekerProfileSchema, employerProfileSchema } from "@shared/schema";
 import { generateToken, authenticateToken, requireRole, optionalAuth } from "./auth";
 import { jobScraper } from "./job-scraper";
+import { generateResume, type ResumeData } from "./openai-service";
 import { z } from "zod";
 
 // Contact form schema
@@ -341,6 +342,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch stats" });
+    }
+  });
+
+  // Resume generation endpoint
+  app.post("/api/resume/generate", async (req, res) => {
+    try {
+      const resumeData: ResumeData = req.body;
+      
+      // Basic validation
+      if (!resumeData.fullName || !resumeData.email || !resumeData.phoneNumber) {
+        return res.status(400).json({ 
+          message: "Missing required fields: fullName, email, and phoneNumber are required" 
+        });
+      }
+
+      const generatedResume = await generateResume(resumeData);
+      res.json(generatedResume);
+    } catch (error) {
+      console.error("Resume generation error:", error);
+      res.status(500).json({ 
+        message: "Failed to generate resume. Please try again." 
+      });
     }
   });
 

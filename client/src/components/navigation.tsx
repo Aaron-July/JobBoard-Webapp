@@ -73,6 +73,7 @@ export default function Navigation() {
     const baseLinks: NavigationLink[] = [
       { href: "/", label: "Home" },
       { href: "/jobs", label: "Jobs" },
+      { href: "/resume-builder", label: "Resume Builder" },
       { href: "/about-us", label: "About Us" },
       { href: "/pricing", label: "Pricing" }
     ];
