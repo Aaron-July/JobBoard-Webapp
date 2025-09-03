@@ -70,10 +70,10 @@ export default function Pricing() {
 
   const seekerPlans = [
     {
-      name: t('pricing.free.name'),
-      price: t('pricing.free.price'),
-      period: "forever",
-      description: t('pricing.free.description'),
+      name: t('pricing.seekerPlans.free.name'),
+      price: t('pricing.seekerPlans.free.price'),
+      period: t('pricing.forever'),
+      description: t('pricing.seekerPlans.free.description'),
       popular: false,
       features: [
         "Browse all job listings",
@@ -87,14 +87,14 @@ export default function Pricing() {
         "No priority support",
         "Basic recommendations"
       ],
-      buttonText: "Get Started Free",
+      buttonText: t('pricing.seekerPlans.free.buttonText'),
       buttonVariant: "outline" as const
     },
     {
-      name: "Pro",
-      price: "$19",
-      period: "per month",
-      description: "Accelerate your job search with premium features",
+      name: t('pricing.seekerPlans.pro.name'),
+      price: t('pricing.seekerPlans.pro.price'),
+      period: t('pricing.perMonth'),
+      description: t('pricing.seekerPlans.pro.description'),
       popular: true,
       features: [
         "Unlimited job applications",
@@ -109,17 +109,17 @@ export default function Pricing() {
         "Career insights & trends"
       ],
       limitations: [],
-      buttonText: "Upgrade to Pro",
+      buttonText: t('pricing.seekerPlans.pro.buttonText'),
       buttonVariant: "default" as const
     }
   ];
 
   const employerPlans = [
     {
-      name: "Basic",
-      price: "$99",
-      period: "per month",
-      description: "Essential tools for small businesses and startups",
+      name: t('pricing.employerPlans.basic.name'),
+      price: t('pricing.employerPlans.basic.price'),
+      period: t('pricing.perMonth'),
+      description: t('pricing.employerPlans.basic.description'),
       popular: false,
       features: [
         "Post up to 5 jobs per month",
@@ -128,19 +128,15 @@ export default function Pricing() {
         "Email support",
         "Standard job promotion"
       ],
-      limitations: [
-        "Limited job postings",
-        "Basic analytics",
-        "No priority listing"
-      ],
-      buttonText: "Start Basic Plan",
+      limitations: [],
+      buttonText: t('pricing.employerPlans.basic.buttonText'),
       buttonVariant: "outline" as const
     },
     {
-      name: "Pro",
-      price: "$299",
-      period: "per month",
-      description: "Advanced hiring tools for growing companies",
+      name: t('pricing.employerPlans.pro.name'),
+      price: t('pricing.employerPlans.pro.price'),
+      period: t('pricing.perMonth'),
+      description: t('pricing.employerPlans.pro.description'),
       popular: true,
       features: [
         "Unlimited job postings",
@@ -151,20 +147,17 @@ export default function Pricing() {
         "Detailed analytics & reporting",
         "Branded company page",
         "Direct candidate messaging",
-        "Interview scheduling integration",
-        "Dedicated account manager",
-        "Custom screening questions",
-        "Bulk candidate actions"
+        "Interview scheduling integration"
       ],
       limitations: [],
-      buttonText: "Upgrade to Pro",
+      buttonText: t('pricing.employerPlans.pro.buttonText'),
       buttonVariant: "default" as const
     },
     {
-      name: "Enterprise",
-      price: "Custom",
-      period: "contact us",
-      description: "Complete solution for large organizations",
+      name: t('pricing.employerPlans.enterprise.name'),
+      price: t('pricing.employerPlans.enterprise.price'),
+      period: t('pricing.contactUs'),
+      description: t('pricing.employerPlans.enterprise.description'),
       popular: false,
       features: [
         "Everything in Pro plan",
@@ -180,7 +173,7 @@ export default function Pricing() {
         "SLA guarantees"
       ],
       limitations: [],
-      buttonText: "Contact Sales",
+      buttonText: t('pricing.employerPlans.enterprise.buttonText'),
       buttonVariant: "outline" as const
     }
   ];
@@ -198,7 +191,7 @@ export default function Pricing() {
         <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
           <Badge className="bg-primary text-primary-foreground px-4 py-1 font-medium">
             <Star className="w-4 h-4 mr-1" />
-            Most Popular
+            {t('pricing.mostPopular')}
           </Badge>
         </div>
       )}
@@ -210,10 +203,10 @@ export default function Pricing() {
               ? 'bg-gradient-to-br from-primary/20 to-primary/10 border border-primary/20'
               : 'bg-gradient-to-br from-muted to-muted/50 border border-border'
           }`}>
-            {plan.name === 'Free' && <Users className="w-8 h-8 text-muted-foreground" />}
-            {plan.name === 'Pro' && <Crown className="w-8 h-8 text-primary" />}
-            {plan.name === 'Basic' && <Briefcase className="w-8 h-8 text-muted-foreground" />}
-            {plan.name === 'Enterprise' && <Shield className="w-8 h-8 text-muted-foreground" />}
+            {plan.name.includes('Free') && <Users className="w-8 h-8 text-muted-foreground" />}
+            {plan.name.includes('Pro') && <Crown className="w-8 h-8 text-primary" />}
+            {plan.name.includes('Basic') && <Briefcase className="w-8 h-8 text-muted-foreground" />}
+            {plan.name.includes('Enterprise') && <Shield className="w-8 h-8 text-muted-foreground" />}
           </div>
         </div>
         
@@ -231,14 +224,14 @@ export default function Pricing() {
       <CardContent className="space-y-6">
         {/* Features */}
         <div className="space-y-3">
-          {plan.features.map((feature: string, featureIndex: number) => (
+          {(plan.features || []).map((feature: string, featureIndex: number) => (
             <div key={featureIndex} className="flex items-start space-x-3">
               <Check className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
               <span className="text-sm text-foreground">{feature}</span>
             </div>
           ))}
           
-          {plan.limitations.map((limitation: string, limitIndex: number) => (
+          {(plan.limitations || []).map((limitation: string, limitIndex: number) => (
             <div key={limitIndex} className="flex items-start space-x-3 opacity-60">
               <X className="w-5 h-5 text-muted-foreground mt-0.5 flex-shrink-0" />
               <span className="text-sm text-muted-foreground line-through">{limitation}</span>
@@ -276,29 +269,27 @@ export default function Pricing() {
         
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl sm:text-6xl font-bold text-foreground mb-6 leading-tight">
-            Choose Your{' '}
             <span className="text-primary bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
-              Perfect Plan
+              {t('pricing.title')}
             </span>
           </h1>
           
           <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
-            Whether you're searching for your dream job or looking to hire top talent, 
-            we have the right plan to accelerate your success.
+            {t('pricing.subtitle')}
           </p>
           
           <div className="flex items-center justify-center space-x-8 text-sm text-muted-foreground">
             <div className="flex items-center space-x-2">
               <Sparkles className="w-5 h-5 text-primary" />
-              <span>No Setup Fees</span>
+              <span>{t('pricing.noSetupFees')}</span>
             </div>
             <div className="flex items-center space-x-2">
               <Zap className="w-5 h-5 text-primary" />
-              <span>Cancel Anytime</span>
+              <span>{t('pricing.cancelAnytime')}</span>
             </div>
             <div className="flex items-center space-x-2">
               <Shield className="w-5 h-5 text-primary" />
-              <span>30-Day Guarantee</span>
+              <span>{t('pricing.dayGuarantee')}</span>
             </div>
           </div>
         </div>
@@ -316,14 +307,14 @@ export default function Pricing() {
                   className="flex items-center space-x-2 data-[state=active]:bg-background data-[state=active]:shadow-sm"
                 >
                   <Users className="w-4 h-4" />
-                  <span>Job Seekers</span>
+                  <span>{t('pricing.jobSeekers')}</span>
                 </TabsTrigger>
                 <TabsTrigger 
                   value="employers"
                   className="flex items-center space-x-2 data-[state=active]:bg-background data-[state=active]:shadow-sm"
                 >
                   <Briefcase className="w-4 h-4" />
-                  <span>Employers</span>
+                  <span>{t('pricing.employers')}</span>
                 </TabsTrigger>
               </TabsList>
             </div>
@@ -331,9 +322,9 @@ export default function Pricing() {
             {/* Job Seeker Plans */}
             <TabsContent value="seekers" className="space-y-8">
               <div className="text-center mb-12">
-                <h2 className="text-3xl font-bold text-foreground mb-4">Plans for Job Seekers</h2>
+                <h2 className="text-3xl font-bold text-foreground mb-4">{t('pricing.plansForJobSeekers')}</h2>
                 <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                  Find your dream job with tools designed to accelerate your career growth.
+                  {t('pricing.seekersSubtitle')}
                 </p>
               </div>
               
@@ -345,9 +336,9 @@ export default function Pricing() {
             {/* Employer Plans */}
             <TabsContent value="employers" className="space-y-8">
               <div className="text-center mb-12">
-                <h2 className="text-3xl font-bold text-foreground mb-4">Plans for Employers</h2>
+                <h2 className="text-3xl font-bold text-foreground mb-4">{t('pricing.plansForEmployers')}</h2>
                 <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                  Discover and hire the best talent with our comprehensive hiring platform.
+                  {t('pricing.employersSubtitle')}
                 </p>
               </div>
               
@@ -405,10 +396,10 @@ export default function Pricing() {
       <section className="py-20 bg-gradient-to-r from-primary/10 to-accent/10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">
-            Ready to Get Started?
+            {t('pricing.cta.title')}
           </h2>
           <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-            Join thousands of professionals who have already accelerated their careers and hiring success with JobConnect.
+            {t('pricing.cta.subtitle')}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button 
@@ -417,7 +408,7 @@ export default function Pricing() {
               className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3 text-lg font-medium transition-all hover:shadow-lg"
               data-testid="button-start-job-seeking"
             >
-              Start Job Searching
+              {t('pricing.cta.startJobSearching')}
             </Button>
             <Button 
               size="lg"
@@ -426,7 +417,7 @@ export default function Pricing() {
               className="border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-3 text-lg font-medium transition-all hover:shadow-lg"
               data-testid="button-start-hiring"
             >
-              Start Hiring
+              {t('pricing.cta.startHiring')}
             </Button>
           </div>
         </div>

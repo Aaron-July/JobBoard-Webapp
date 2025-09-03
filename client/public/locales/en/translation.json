@@ -307,8 +307,113 @@
       ],
       "popular": "Most Popular"
     },
-    "getStarted": "Get Started",
-    "choosePlan": "Choose Plan",
+    "noSetupFees": "No Setup Fees",
+    "cancelAnytime": "Cancel Anytime",
+    "dayGuarantee": "30-Day Guarantee",
+    "jobSeekers": "Job Seekers",
+    "employers": "Employers",
+    "plansForJobSeekers": "Plans for Job Seekers",
+    "seekersSubtitle": "Find your dream job with tools designed to accelerate your career growth.",
+    "plansForEmployers": "Plans for Employers",
+    "employersSubtitle": "Discover and hire the best talent with our comprehensive hiring platform.",
+    "mostPopular": "Most Popular",
+    "forever": "forever",
+    "perMonth": "per month",
+    "contactUs": "contact us",
+    "seekerPlans": {
+      "free": {
+        "name": "Free",
+        "price": "Free",
+        "period": "forever",
+        "description": "Perfect for getting started",
+        "features": [
+          "Browse all job listings",
+          "Apply to up to 5 jobs per month",
+          "Basic profile creation",
+          "Email notifications",
+          "Standard customer support"
+        ],
+        "limitations": [
+          "Limited applications",
+          "No priority support",
+          "Basic recommendations"
+        ],
+        "buttonText": "Get Started Free"
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "$19",
+        "period": "per month",
+        "description": "Accelerate your job search with premium features",
+        "features": [
+          "Unlimited job applications",
+          "AI-powered job recommendations",
+          "Premium profile features",
+          "Application tracking & analytics",
+          "Direct messaging with recruiters",
+          "Priority customer support",
+          "Resume optimization tips",
+          "Interview scheduling tools",
+          "Advanced search filters",
+          "Career insights & trends"
+        ],
+        "buttonText": "Upgrade to Pro"
+      }
+    },
+    "employerPlans": {
+      "basic": {
+        "name": "Basic",
+        "price": "$99",
+        "period": "per month",
+        "description": "Essential tools for small businesses and startups",
+        "features": [
+          "Post up to 5 jobs per month",
+          "Basic candidate search",
+          "Standard job listings",
+          "Email support",
+          "Basic analytics"
+        ],
+        "buttonText": "Get Started"
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "$299",
+        "period": "per month",
+        "description": "Advanced features for growing companies",
+        "features": [
+          "Unlimited job postings",
+          "Advanced candidate filtering",
+          "Priority job placement",
+          "Video interview tools",
+          "Team collaboration features",
+          "Advanced analytics & insights",
+          "Custom screening questions",
+          "Dedicated account manager",
+          "Bulk candidate actions"
+        ],
+        "buttonText": "Upgrade to Pro"
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "Custom",
+        "period": "contact us",
+        "description": "Complete solution for large organizations",
+        "features": [
+          "Everything in Pro plan",
+          "Custom integrations",
+          "Single Sign-On (SSO)",
+          "Advanced security features",
+          "Custom reporting",
+          "API access",
+          "White-label solutions",
+          "24/7 priority support",
+          "Dedicated success manager",
+          "Custom training sessions",
+          "SLA guarantees"
+        ],
+        "buttonText": "Contact Sales"
+      }
+    },
     "faq": {
       "title": "Frequently Asked Questions",
       "subtitle": "Get answers to common questions about our pricing and features.",
@@ -328,6 +433,12 @@
         "question": "Do you offer refunds?",
         "answer": "Yes, we offer a 30-day money-back guarantee for all paid plans. If you're not satisfied, we'll provide a full refund."
       }
+    },
+    "cta": {
+      "title": "Ready to Get Started?",
+      "subtitle": "Join thousands of professionals who have already accelerated their careers and hiring success with JobConnect.",
+      "startJobSearching": "Start Job Searching",
+      "startHiring": "Start Hiring"
     }
   },
   "aboutUs": {
