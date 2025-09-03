@@ -1,9 +1,5 @@
 import OpenAI from "openai";
 
-const openai = new OpenAI({ 
-  apiKey: process.env.OPENAI_API_KEY 
-});
-
 export interface ResumeData {
   fullName: string;
   email: string;
@@ -22,6 +18,17 @@ export interface GeneratedResume {
 
 export async function generateResume(data: ResumeData): Promise<GeneratedResume> {
   try {
+    // If OpenAI API key is not available, use fallback immediately
+    if (!process.env.OPENAI_API_KEY) {
+      console.log('OpenAI API key not available, using fallback resume generator');
+      return generateFallbackResume(data);
+    }
+
+    // Create OpenAI client only when needed
+    const openai = new OpenAI({ 
+      apiKey: process.env.OPENAI_API_KEY 
+    });
+
     // the newest OpenAI model is "gpt-5" which was released August 7, 2025. do not change this unless explicitly requested by the user
     const response = await openai.chat.completions.create({
       model: "gpt-5",
