@@ -126,7 +126,12 @@ const en = {
     salary: "Salary",
     skills: "Required Skills",
     description: "Job Description",
-    subscriptionRequired: "Subscription required to view these jobs."
+    subscriptionRequired: "Subscription Required",
+    subscriptionRequiredDesc: "Please subscribe to access foreign jobs",
+    sortRecent: "Most Recent",
+    sortRelevant: "Most Relevant", 
+    sortSalaryHigh: "Salary: High to Low",
+    sortSalaryLow: "Salary: Low to High"
   },
   resumeBuilder: {
     title: "AI Resume Builder",
@@ -241,8 +246,11 @@ const en = {
   },
   aboutUs: {
     title: "About JobConnect",
+    subtitle: "We're revolutionizing the way people find careers and companies discover talent. Our mission is to create meaningful connections that drive success for everyone.",
     mission: "Our Mission",
-    missionText: "To connect talented professionals with exceptional opportunities worldwide.",
+    missionText: "To democratize access to career opportunities by creating an intelligent, user-friendly platform that connects talented individuals with companies that value their skills. We believe everyone deserves a job they love and every company deserves the right talent to grow.",
+    vision: "Our Vision",
+    visionText: "To become the world's most trusted career platform, where AI-powered matching creates perfect synergies between talent and opportunity. We envision a future where job searching is seamless, hiring is efficient, and career growth is accessible to all.",
     story: "Our Story", 
     storyText: "Founded with the vision of making job searching more efficient and accessible, JobConnect bridges the gap between job seekers and employers globally.",
     values: "Our Values",
@@ -404,9 +412,14 @@ const ja = {
     type: "雇用形態",
     experience: "経験",
     salary: "給与",
-    skills: "必要スキル",
+    skills: "必要スキル", 
     description: "仕事内容",
-    subscriptionRequired: "これらの求人を見るには有料プランが必要です。"
+    subscriptionRequired: "サブスクリプション必須",
+    subscriptionRequiredDesc: "海外求人をご覧になるにはサブスクリプションが必要です",
+    sortRecent: "最新順",
+    sortRelevant: "関連度順",
+    sortSalaryHigh: "給与: 高い順",
+    sortSalaryLow: "給与: 安い順"
   },
   resumeBuilder: {
     title: "AI履歴書作成",

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "wouter";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Navigation from "@/components/navigation";
@@ -17,6 +18,7 @@ import {
 
 export default function AboutUs() {
   const [, setLocation] = useLocation();
+  const { t } = useTranslation();
 
   // SEO optimization
   useEffect(() => {
@@ -100,15 +102,11 @@ export default function AboutUs() {
         
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl sm:text-6xl font-bold text-foreground mb-6 leading-tight">
-            About{' '}
-            <span className="text-primary bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
-              JobConnect
-            </span>
+            {t('aboutUs.title')}
           </h1>
           
           <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
-            We're revolutionizing the way people find careers and companies discover talent. 
-            Our mission is to create meaningful connections that drive success for everyone.
+            {t('aboutUs.subtitle')}
           </p>
           
           <div className="flex items-center justify-center space-x-8 text-sm text-muted-foreground">
@@ -139,13 +137,10 @@ export default function AboutUs() {
                   <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/10 flex items-center justify-center">
                     <Target className="w-8 h-8 text-primary" />
                   </div>
-                  <h2 className="text-3xl font-bold text-foreground">Our Mission</h2>
+                  <h2 className="text-3xl font-bold text-foreground">{t('aboutUs.mission')}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed text-lg">
-                  To democratize access to career opportunities by creating an intelligent, 
-                  user-friendly platform that connects talented individuals with companies 
-                  that value their skills. We believe everyone deserves a job they love and 
-                  every company deserves the right talent to grow.
+                  {t('aboutUs.missionText')}
                 </p>
               </CardContent>
             </Card>
@@ -157,13 +152,10 @@ export default function AboutUs() {
                   <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-accent/10 to-accent/5 border border-accent/10 flex items-center justify-center">
                     <Heart className="w-8 h-8 text-accent" />
                   </div>
-                  <h2 className="text-3xl font-bold text-foreground">Our Vision</h2>
+                  <h2 className="text-3xl font-bold text-foreground">{t('aboutUs.vision')}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed text-lg">
-                  To become the world's most trusted career platform, where AI-powered 
-                  matching creates perfect synergies between talent and opportunity. 
-                  We envision a future where job searching is seamless, hiring is efficient, 
-                  and career growth is accessible to all.
+                  {t('aboutUs.visionText')}
                 </p>
               </CardContent>
             </Card>
@@ -175,7 +167,7 @@ export default function AboutUs() {
       <section className="py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">Our Story</h2>
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">{t('aboutUs.story')}</h2>
             <div className="w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto mb-8"></div>
           </div>
           

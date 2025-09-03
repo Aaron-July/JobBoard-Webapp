@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "@/lib/auth-context";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -24,6 +25,7 @@ export default function Pricing() {
   const [, setLocation] = useLocation();
   const { user, isAuthenticated } = useAuth();
   const [activeTab, setActiveTab] = useState("seekers");
+  const { t } = useTranslation();
 
   // SEO optimization
   useEffect(() => {
@@ -68,10 +70,10 @@ export default function Pricing() {
 
   const seekerPlans = [
     {
-      name: "Free",
-      price: "$0",
+      name: t('pricing.free.name'),
+      price: t('pricing.free.price'),
       period: "forever",
-      description: "Perfect for getting started with your job search",
+      description: t('pricing.free.description'),
       popular: false,
       features: [
         "Browse all job listings",

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
+import { useTranslation } from "react-i18next";
 import Navigation from "@/components/navigation";
 import JobSearch from "@/components/job-search";
 import JobFilters from "@/components/job-filters";
@@ -17,6 +18,7 @@ export default function Jobs() {
   const [location] = useLocation();
   const { user, isAuthenticated } = useAuth();
   const { toast } = useToast();
+  const { t } = useTranslation();
   
   const [searchFilters, setSearchFilters] = useState<{
     search?: string;
@@ -90,8 +92,8 @@ export default function Jobs() {
       setShowSubscriptionModal(true);
       setActiveJobType("local");
       toast({
-        title: "Subscription Required",
-        description: "Please subscribe to access foreign jobs",
+        title: t('jobs.subscriptionRequired'),
+        description: t('jobs.subscriptionRequiredDesc'),
         variant: "destructive",
       });
     }
@@ -104,8 +106,8 @@ export default function Jobs() {
       {/* Hero Section with Search */}
       <section className="bg-gradient-to-br from-primary/5 to-accent/5 py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl font-bold text-foreground mb-4">Find Your Dream Job</h1>
-          <p className="text-xl text-muted-foreground mb-8">Discover thousands of job opportunities from top companies</p>
+          <h1 className="text-4xl font-bold text-foreground mb-4">{t('jobs.title')}</h1>
+          <p className="text-xl text-muted-foreground mb-8">{t('jobs.subtitle')}</p>
           <JobSearch onSearch={setSearchFilters} />
         </div>
       </section>
@@ -124,7 +126,7 @@ export default function Jobs() {
               }`}
               data-testid="button-local-jobs"
             >
-              Local Jobs
+              {t('home.localJobs')}
             </Button>
             <Button
               variant="ghost"
@@ -136,10 +138,10 @@ export default function Jobs() {
               }`}
               data-testid="button-foreign-jobs"
             >
-              Foreign Jobs
+              {t('home.foreignJobs')}
               {!isAuthenticated || user?.isSubscribed !== "true" ? (
                 <span className="ml-2 text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full">
-                  Premium
+                  {t('jobs.premium')}
                 </span>
               ) : null}
             </Button>
@@ -170,10 +172,10 @@ export default function Jobs() {
                 className="border border-border rounded-md px-3 py-2 bg-background focus:ring-2 focus:ring-ring focus:border-transparent"
                 data-testid="select-sort"
               >
-                <option value="recent">Most Recent</option>
-                <option value="relevant">Most Relevant</option>
-                <option value="salary-high">Salary: High to Low</option>
-                <option value="salary-low">Salary: Low to High</option>
+                <option value="recent">{t('jobs.sortRecent')}</option>
+                <option value="relevant">{t('jobs.sortRelevant')}</option>
+                <option value="salary-high">{t('jobs.sortSalaryHigh')}</option>
+                <option value="salary-low">{t('jobs.sortSalaryLow')}</option>
               </select>
             </div>
 
