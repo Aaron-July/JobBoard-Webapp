@@ -1,0 +1,287 @@
+{
+  "nav": {
+    "home": "Home",
+    "jobs": "Browse Jobs",
+    "resumeBuilder": "Resume Builder",
+    "aboutUs": "About Us",
+    "pricing": "Pricing",
+    "contact": "Contact",
+    "dashboard": "Dashboard",
+    "postJob": "Post a Job",
+    "profile": "Profile",
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "logout": "Logout",
+    "jobConnect": "JobConnect"
+  },
+  "home": {
+    "heroTitle": "Find Your Dream Job Today",
+    "heroSubtitle": "Connect with top employers and discover opportunities that match your skills and ambitions.",
+    "localJobs": "Local Jobs",
+    "foreignJobs": "Foreign Jobs",
+    "featuredJobs": "Featured Jobs",
+    "recentJobs": "Recent Job Postings",
+    "viewAllJobs": "View All Jobs",
+    "searchPlaceholder": "Search jobs, companies, or skills...",
+    "searchButton": "Search Jobs",
+    "stats": {
+      "activeJobs": "Active Jobs",
+      "companies": "Companies",
+      "jobSeekers": "Job Seekers",
+      "successfulPlacements": "Successful Placements"
+    },
+    "features": {
+      "title": "Why Choose JobConnect?",
+      "subtitle": "Discover the features that make our platform the preferred choice for job seekers and employers alike.",
+      "search": {
+        "title": "Smart Job Search",
+        "description": "Advanced filters and AI-powered search help you find the perfect job opportunities that match your skills and preferences."
+      },
+      "ai": {
+        "title": "AI-Powered Recommendations",
+        "description": "Get personalized job recommendations based on your profile, experience, and career goals using our intelligent matching system."
+      },
+      "tracking": {
+        "title": "Application Tracking",
+        "description": "Keep track of all your job applications in one place. Monitor status updates and never miss an opportunity."
+      },
+      "security": {
+        "title": "Secure & Trusted",
+        "description": "Your data is protected with enterprise-grade security. All employers are verified to ensure legitimate opportunities."
+      }
+    },
+    "testimonials": {
+      "title": "What Our Users Say",
+      "subtitle": "Hear from job seekers and employers who have found success through our platform."
+    },
+    "cta": {
+      "title": "Ready to Get Started?",
+      "subtitle": "Join thousands of professionals who have already found success on our platform.",
+      "button": "Get Started Today"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Welcome Back",
+      "subtitle": "Sign in to your account to continue",
+      "email": "Email",
+      "password": "Password",
+      "signInButton": "Sign In",
+      "noAccount": "Don't have an account?",
+      "signUpLink": "Sign up here",
+      "success": "Login successful!",
+      "error": "Login failed. Please check your credentials."
+    },
+    "signup": {
+      "title": "Create Your Account",
+      "subtitle": "Join thousands of job seekers and employers",
+      "name": "Full Name",
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "role": "I am a",
+      "jobSeeker": "Job Seeker",
+      "employer": "Employer",
+      "company": "Company Name (for employers)",
+      "signUpButton": "Create Account",
+      "hasAccount": "Already have an account?",
+      "signInLink": "Sign in here",
+      "success": "Account created successfully!",
+      "error": "Registration failed. Please try again."
+    }
+  },
+  "jobs": {
+    "title": "Browse Jobs",
+    "subtitle": "Discover opportunities that match your skills and career goals",
+    "searchPlaceholder": "Search by job title, company, or keywords...",
+    "locationPlaceholder": "Location",
+    "filters": {
+      "type": "Job Type",
+      "experience": "Experience Level",
+      "all": "All",
+      "fullTime": "Full Time",
+      "partTime": "Part Time",
+      "contract": "Contract",
+      "remote": "Remote",
+      "entry": "Entry Level",
+      "mid": "Mid Level",
+      "senior": "Senior Level",
+      "executive": "Executive"
+    },
+    "noResults": "No jobs found",
+    "noResultsDesc": "Try adjusting your search criteria or browse all available positions.",
+    "premium": "Premium",
+    "apply": "Apply Now",
+    "viewDetails": "View Details",
+    "postedOn": "Posted on",
+    "company": "Company",
+    "location": "Location",
+    "type": "Type",
+    "experience": "Experience",
+    "salary": "Salary",
+    "skills": "Required Skills",
+    "description": "Job Description",
+    "subscriptionRequired": "Subscription Required",
+    "subscriptionRequiredDesc": "Please subscribe to access foreign jobs",
+    "sortRecent": "Most Recent",
+    "sortRelevant": "Most Relevant",
+    "sortSalaryHigh": "Salary: High to Low",
+    "sortSalaryLow": "Salary: Low to High"
+  },
+  "resumeBuilder": {
+    "title": "AI Resume Builder",
+    "subtitle": "Create a professional resume in minutes using the power of artificial intelligence. Just fill in your details and let AI craft the perfect resume for you.",
+    "form": {
+      "personalInfo": "Personal Information",
+      "fullName": "Full Name",
+      "fullNamePlaceholder": "John Doe",
+      "email": "Email",
+      "emailPlaceholder": "john@example.com",
+      "phone": "Phone",
+      "phonePlaceholder": "+1 (555) 123-4567",
+      "careerObjective": "Career Objective",
+      "careerObjectivePlaceholder": "Describe your career goals and what you want to achieve...",
+      "workExperience": "Work Experience",
+      "workExperiencePlaceholder": "Describe your work history, responsibilities, and achievements...",
+      "education": "Education",
+      "educationPlaceholder": "Your educational background, degrees, and certifications...",
+      "skills": "Skills",
+      "addSkill": "Add Skill",
+      "addSkillPlaceholder": "Add a skill (e.g., JavaScript, Python)",
+      "additionalSkills": "Additional Skills (Optional)",
+      "additionalSkillsPlaceholder": "Any other skills, tools, or technologies...",
+      "generateButton": "Generate AI Resume",
+      "generating": "Generating resume..."
+    },
+    "preview": {
+      "title": "Resume Preview",
+      "subtitle": "Your AI-generated professional resume will appear here",
+      "noResume": "No resume generated yet",
+      "noResumeDesc": "Fill in your information and click 'Generate AI Resume' to create a professional resume.",
+      "downloadPdf": "Download PDF"
+    },
+    "messages": {
+      "success": "Resume generated successfully!",
+      "successDesc": "Your professional resume has been created by AI.",
+      "error": "Generation failed",
+      "errorDesc": "Failed to generate resume. Please try again.",
+      "pdfSuccess": "PDF downloaded!",
+      "pdfSuccessDesc": "Your resume has been saved as a PDF file.",
+      "pdfError": "Download failed",
+      "pdfErrorDesc": "Failed to generate PDF. Please try again.",
+      "missingFields": "Missing required fields: Full name, email, and phone are required"
+    }
+  },
+  "dashboard": {
+    "welcome": "Welcome back",
+    "jobSeeker": {
+      "title": "Job Seeker Dashboard",
+      "applications": "Applications",
+      "savedJobs": "Saved Jobs",
+      "profileViews": "Profile Views",
+      "recommendations": "Recommendations"
+    },
+    "employer": {
+      "title": "Employer Dashboard",
+      "activeJobs": "Active Jobs",
+      "applications": "Applications",
+      "views": "Job Views"
+    }
+  },
+  "profile": {
+    "title": "My Profile",
+    "personalInfo": "Personal Information",
+    "updateButton": "Update Profile",
+    "success": "Profile updated successfully!",
+    "error": "Failed to update profile. Please try again."
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "Have questions or need support? We'd love to hear from you!",
+    "name": "Name",
+    "email": "Email",
+    "subject": "Subject",
+    "message": "Message",
+    "sendButton": "Send Message",
+    "success": "Message sent!",
+    "successDesc": "We'll get back to you as soon as possible.",
+    "error": "Failed to send message. Please try again."
+  },
+  "pricing": {
+    "title": "Choose Your Plan",
+    "subtitle": "Unlock premium features and advanced job search capabilities",
+    "free": {
+      "name": "Free",
+      "price": "$0",
+      "description": "Perfect for getting started",
+      "features": [
+        "Access to domestic jobs",
+        "Basic job search",
+        "Standard resume builder",
+        "Email support"
+      ]
+    },
+    "premium": {
+      "name": "Premium",
+      "price": "$19",
+      "period": "/month",
+      "description": "Everything you need for serious job hunting",
+      "features": [
+        "Access to all foreign jobs",
+        "Advanced job filtering",
+        "AI-powered resume builder",
+        "Priority customer support",
+        "Application tracking",
+        "Salary insights"
+      ],
+      "popular": "Most Popular"
+    },
+    "getStarted": "Get Started",
+    "choosePlan": "Choose Plan"
+  },
+  "aboutUs": {
+    "title": "About JobConnect",
+    "subtitle": "We're revolutionizing the way people find careers and companies discover talent. Our mission is to create meaningful connections that drive success for everyone.",
+    "mission": "Our Mission",
+    "missionText": "To democratize access to career opportunities by creating an intelligent, user-friendly platform that connects talented individuals with companies that value their skills. We believe everyone deserves a job they love and every company deserves the right talent to grow.",
+    "vision": "Our Vision",
+    "visionText": "To become the world's most trusted career platform, where AI-powered matching creates perfect synergies between talent and opportunity. We envision a future where job searching is seamless, hiring is efficient, and career growth is accessible to all.",
+    "story": "Our Story",
+    "storyText": "Founded with the vision of making job searching more efficient and accessible, JobConnect bridges the gap between job seekers and employers globally.",
+    "values": "Our Values",
+    "valuesText": "We believe in transparency, innovation, and creating meaningful connections that advance careers and build stronger organizations."
+  },
+  "subscription": {
+    "title": "Upgrade to Premium",
+    "subtitle": "Access exclusive foreign job opportunities",
+    "description": "Unlock international career opportunities with our premium subscription.",
+    "upgradeButton": "Upgrade Now",
+    "cancelButton": "Maybe Later"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "tryAgain": "Try Again",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "search": "Search",
+    "filter": "Filter",
+    "clear": "Clear",
+    "apply": "Apply",
+    "submit": "Submit",
+    "close": "Close",
+    "yes": "Yes",
+    "no": "No",
+    "confirm": "Confirm",
+    "success": "Success",
+    "failed": "Failed",
+    "required": "Required",
+    "optional": "Optional"
+  }
+}

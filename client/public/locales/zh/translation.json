@@ -1,0 +1,287 @@
+{
+  "nav": {
+    "home": "首页",
+    "jobs": "浏览职位",
+    "resumeBuilder": "简历生成器",
+    "aboutUs": "关于我们",
+    "pricing": "价格",
+    "contact": "联系我们",
+    "dashboard": "仪表板",
+    "postJob": "发布职位",
+    "profile": "个人资料",
+    "signIn": "登录",
+    "signUp": "注册",
+    "logout": "退出",
+    "jobConnect": "JobConnect"
+  },
+  "home": {
+    "heroTitle": "今天找到您的理想工作",
+    "heroSubtitle": "与顶级雇主建立联系，发现与您技能和志向相匹配的机会。",
+    "localJobs": "本地职位",
+    "foreignJobs": "海外职位",
+    "featuredJobs": "精选职位",
+    "recentJobs": "最新职位发布",
+    "viewAllJobs": "查看所有职位",
+    "searchPlaceholder": "搜索职位、公司或技能...",
+    "searchButton": "搜索职位",
+    "stats": {
+      "activeJobs": "活跃职位",
+      "companies": "企业",
+      "jobSeekers": "求职者",
+      "successfulPlacements": "成功安置"
+    },
+    "features": {
+      "title": "为什么选择JobConnect？",
+      "subtitle": "发现让我们的平台成为求职者和雇主首选的功能。",
+      "search": {
+        "title": "智能职位搜索",
+        "description": "高级过滤器和AI驱动的搜索帮助您找到与您技能和偏好完美匹配的工作机会。"
+      },
+      "ai": {
+        "title": "AI驱动的推荐",
+        "description": "基于您的个人资料、经验和职业目标，通过我们的智能匹配系统获得个性化的职位推荐。"
+      },
+      "tracking": {
+        "title": "申请跟踪",
+        "description": "在一个地方跟踪您所有的工作申请。监控状态更新，永不错过机会。"
+      },
+      "security": {
+        "title": "安全可信",
+        "description": "您的数据受到企业级安全保护。所有雇主都经过验证，确保合法的机会。"
+      }
+    },
+    "testimonials": {
+      "title": "用户评价",
+      "subtitle": "听听通过我们平台找到成功的求职者和雇主的声音。"
+    },
+    "cta": {
+      "title": "准备开始了吗？",
+      "subtitle": "加入已经在我们平台上找到成功的数千名专业人士。",
+      "button": "今天开始"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "欢迎回来",
+      "subtitle": "登录您的账户继续",
+      "email": "邮箱",
+      "password": "密码",
+      "signInButton": "登录",
+      "noAccount": "没有账户？",
+      "signUpLink": "在这里注册",
+      "success": "登录成功！",
+      "error": "登录失败。请检查您的凭据。"
+    },
+    "signup": {
+      "title": "创建您的账户",
+      "subtitle": "加入数千名求职者和雇主",
+      "name": "全名",
+      "email": "邮箱",
+      "password": "密码",
+      "confirmPassword": "确认密码",
+      "role": "我是",
+      "jobSeeker": "求职者",
+      "employer": "雇主",
+      "company": "公司名称（雇主）",
+      "signUpButton": "创建账户",
+      "hasAccount": "已有账户？",
+      "signInLink": "在这里登录",
+      "success": "账户创建成功！",
+      "error": "注册失败。请重试。"
+    }
+  },
+  "jobs": {
+    "title": "浏览职位",
+    "subtitle": "发现与您技能和职业目标相匹配的机会",
+    "searchPlaceholder": "按职位标题、公司或关键词搜索...",
+    "locationPlaceholder": "地点",
+    "filters": {
+      "type": "职位类型",
+      "experience": "经验水平",
+      "all": "全部",
+      "fullTime": "全职",
+      "partTime": "兼职",
+      "contract": "合同",
+      "remote": "远程",
+      "entry": "入门级",
+      "mid": "中级",
+      "senior": "高级",
+      "executive": "高管"
+    },
+    "noResults": "未找到职位",
+    "noResultsDesc": "尝试调整搜索条件或浏览所有可用职位。",
+    "premium": "高级",
+    "apply": "立即申请",
+    "viewDetails": "查看详情",
+    "postedOn": "发布于",
+    "company": "公司",
+    "location": "地点",
+    "type": "类型",
+    "experience": "经验",
+    "salary": "薪资",
+    "skills": "所需技能",
+    "description": "职位描述",
+    "subscriptionRequired": "需要订阅",
+    "subscriptionRequiredDesc": "请订阅以访问海外职位",
+    "sortRecent": "最新",
+    "sortRelevant": "最相关",
+    "sortSalaryHigh": "薪资：从高到低",
+    "sortSalaryLow": "薪资：从低到高"
+  },
+  "resumeBuilder": {
+    "title": "AI简历生成器",
+    "subtitle": "使用人工智能的力量在几分钟内创建专业简历。只需填写您的详细信息，让AI为您制作完美的简历。",
+    "form": {
+      "personalInfo": "个人信息",
+      "fullName": "全名",
+      "fullNamePlaceholder": "张三",
+      "email": "邮箱",
+      "emailPlaceholder": "zhang@example.com",
+      "phone": "电话",
+      "phonePlaceholder": "+86 (138) 0013-8000",
+      "careerObjective": "职业目标",
+      "careerObjectivePlaceholder": "描述您的职业目标和想要实现的目标...",
+      "workExperience": "工作经验",
+      "workExperiencePlaceholder": "描述您的工作历史、职责和成就...",
+      "education": "教育背景",
+      "educationPlaceholder": "您的教育背景、学位和证书...",
+      "skills": "技能",
+      "addSkill": "添加技能",
+      "addSkillPlaceholder": "添加技能（如：JavaScript, Python）",
+      "additionalSkills": "其他技能（可选）",
+      "additionalSkillsPlaceholder": "任何其他技能、工具或技术...",
+      "generateButton": "生成AI简历",
+      "generating": "正在生成简历..."
+    },
+    "preview": {
+      "title": "简历预览",
+      "subtitle": "您的AI生成的专业简历将在这里显示",
+      "noResume": "尚未生成简历",
+      "noResumeDesc": "填写您的信息并点击'生成AI简历'来创建专业简历。",
+      "downloadPdf": "下载PDF"
+    },
+    "messages": {
+      "success": "简历生成成功！",
+      "successDesc": "您的专业简历已由AI创建。",
+      "error": "生成失败",
+      "errorDesc": "简历生成失败。请重试。",
+      "pdfSuccess": "PDF已下载！",
+      "pdfSuccessDesc": "您的简历已保存为PDF文件。",
+      "pdfError": "下载失败",
+      "pdfErrorDesc": "PDF生成失败。请重试。",
+      "missingFields": "缺少必填字段：全名、邮箱和电话是必需的"
+    }
+  },
+  "dashboard": {
+    "welcome": "欢迎回来",
+    "jobSeeker": {
+      "title": "求职者仪表板",
+      "applications": "申请",
+      "savedJobs": "保存的职位",
+      "profileViews": "个人资料浏览",
+      "recommendations": "推荐"
+    },
+    "employer": {
+      "title": "雇主仪表板",
+      "activeJobs": "活跃职位",
+      "applications": "申请",
+      "views": "职位浏览"
+    }
+  },
+  "profile": {
+    "title": "我的个人资料",
+    "personalInfo": "个人信息",
+    "updateButton": "更新个人资料",
+    "success": "个人资料更新成功！",
+    "error": "个人资料更新失败。请重试。"
+  },
+  "contact": {
+    "title": "联系我们",
+    "subtitle": "有问题或需要支持？我们很乐意听到您的声音！",
+    "name": "姓名",
+    "email": "邮箱",
+    "subject": "主题",
+    "message": "消息",
+    "sendButton": "发送消息",
+    "success": "消息已发送！",
+    "successDesc": "我们会尽快回复您。",
+    "error": "消息发送失败。请重试。"
+  },
+  "pricing": {
+    "title": "选择您的计划",
+    "subtitle": "解锁高级功能和先进的职位搜索能力",
+    "free": {
+      "name": "免费",
+      "price": "¥0",
+      "description": "开始的完美选择",
+      "features": [
+        "访问国内职位",
+        "基本职位搜索",
+        "标准简历生成器",
+        "邮件支持"
+      ]
+    },
+    "premium": {
+      "name": "高级",
+      "price": "¥128",
+      "period": "/月",
+      "description": "认真求职所需的一切",
+      "features": [
+        "访问所有海外职位",
+        "高级职位过滤",
+        "AI驱动的简历生成器",
+        "优先客户支持",
+        "申请跟踪",
+        "薪资洞察"
+      ],
+      "popular": "最受欢迎"
+    },
+    "getStarted": "开始",
+    "choosePlan": "选择计划"
+  },
+  "aboutUs": {
+    "title": "关于JobConnect",
+    "subtitle": "我们正在彻底改变人们寻找职业和公司发现人才的方式。我们的使命是创造有意义的联系，推动每个人的成功。",
+    "mission": "我们的使命",
+    "missionText": "通过创建一个智能、用户友好的平台，将有才华的个人与重视他们技能的公司联系起来，从而民主化职业机会的获取。我们相信每个人都应该拥有他们热爱的工作，每家公司都应该拥有合适的人才来成长。",
+    "vision": "我们的愿景",
+    "visionText": "成为世界上最值得信赖的职业平台，AI驱动的匹配在人才和机会之间创造完美的协同效应。我们设想一个求职无缝、招聘高效、职业发展对所有人都可及的未来。",
+    "story": "我们的故事",
+    "storyText": "JobConnect怀着让求职更高效、更容易获得的愿景而成立，在全球范围内弥合求职者和雇主之间的差距。",
+    "values": "我们的价值观",
+    "valuesText": "我们相信透明度、创新，以及创造有意义的联系来推进职业发展并建立更强大的组织。"
+  },
+  "subscription": {
+    "title": "升级到高级",
+    "subtitle": "访问独家海外工作机会",
+    "description": "通过我们的高级订阅解锁国际职业机会。",
+    "upgradeButton": "立即升级",
+    "cancelButton": "稍后再说"
+  },
+  "common": {
+    "loading": "加载中...",
+    "error": "发生错误",
+    "tryAgain": "重试",
+    "save": "保存",
+    "cancel": "取消",
+    "delete": "删除",
+    "edit": "编辑",
+    "view": "查看",
+    "back": "返回",
+    "next": "下一步",
+    "previous": "上一步",
+    "search": "搜索",
+    "filter": "过滤",
+    "clear": "清除",
+    "apply": "应用",
+    "submit": "提交",
+    "close": "关闭",
+    "yes": "是",
+    "no": "否",
+    "confirm": "确认",
+    "success": "成功",
+    "failed": "失败",
+    "required": "必需",
+    "optional": "可选"
+  }
+}

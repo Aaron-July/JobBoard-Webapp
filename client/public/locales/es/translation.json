@@ -1,0 +1,287 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "jobs": "Buscar Empleos",
+    "resumeBuilder": "Creador de CV",
+    "aboutUs": "Acerca de",
+    "pricing": "Precios",
+    "contact": "Contacto",
+    "dashboard": "Panel",
+    "postJob": "Publicar Empleo",
+    "profile": "Perfil",
+    "signIn": "Iniciar Sesión",
+    "signUp": "Registrarse",
+    "logout": "Cerrar Sesión",
+    "jobConnect": "JobConnect"
+  },
+  "home": {
+    "heroTitle": "Encuentra tu Trabajo Soñado Hoy",
+    "heroSubtitle": "Conéctate con los mejores empleadores y descubre oportunidades que coincidan con tus habilidades y ambiciones.",
+    "localJobs": "Empleos Locales",
+    "foreignJobs": "Empleos en el Extranjero",
+    "featuredJobs": "Empleos Destacados",
+    "recentJobs": "Ofertas de Empleo Recientes",
+    "viewAllJobs": "Ver Todos los Empleos",
+    "searchPlaceholder": "Buscar empleos, empresas, o habilidades...",
+    "searchButton": "Buscar Empleos",
+    "stats": {
+      "activeJobs": "Empleos Activos",
+      "companies": "Empresas",
+      "jobSeekers": "Buscadores de Empleo",
+      "successfulPlacements": "Colocaciones Exitosas"
+    },
+    "features": {
+      "title": "¿Por Qué Elegir JobConnect?",
+      "subtitle": "Descubre las características que hacen de nuestra plataforma la opción preferida tanto para buscadores de empleo como para empleadores.",
+      "search": {
+        "title": "Búsqueda Inteligente de Empleos",
+        "description": "Filtros avanzados y búsqueda potenciada por IA te ayudan a encontrar las oportunidades de empleo perfectas que coincidan con tus habilidades y preferencias."
+      },
+      "ai": {
+        "title": "Recomendaciones Potenciadas por IA",
+        "description": "Obtén recomendaciones personalizadas de empleos basadas en tu perfil, experiencia y objetivos profesionales usando nuestro sistema inteligente de emparejamiento."
+      },
+      "tracking": {
+        "title": "Seguimiento de Aplicaciones",
+        "description": "Mantén un registro de todas tus aplicaciones de empleo en un solo lugar. Monitorea actualizaciones de estado y nunca pierdas una oportunidad."
+      },
+      "security": {
+        "title": "Seguro y Confiable",
+        "description": "Tus datos están protegidos con seguridad de nivel empresarial. Todos los empleadores están verificados para asegurar oportunidades legítimas."
+      }
+    },
+    "testimonials": {
+      "title": "Lo que Dicen Nuestros Usuarios",
+      "subtitle": "Escucha a buscadores de empleo y empleadores que han encontrado éxito a través de nuestra plataforma."
+    },
+    "cta": {
+      "title": "¿Listo para Empezar?",
+      "subtitle": "Únete a miles de profesionales que ya han encontrado éxito en nuestra plataforma.",
+      "button": "Empezar Hoy"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Bienvenido de Vuelta",
+      "subtitle": "Inicia sesión en tu cuenta para continuar",
+      "email": "Email",
+      "password": "Contraseña",
+      "signInButton": "Iniciar Sesión",
+      "noAccount": "¿No tienes una cuenta?",
+      "signUpLink": "Regístrate aquí",
+      "success": "¡Inicio de sesión exitoso!",
+      "error": "Error en el inicio de sesión. Por favor verifica tus credenciales."
+    },
+    "signup": {
+      "title": "Crea tu Cuenta",
+      "subtitle": "Únete a miles de buscadores de empleo y empleadores",
+      "name": "Nombre Completo",
+      "email": "Email",
+      "password": "Contraseña",
+      "confirmPassword": "Confirmar Contraseña",
+      "role": "Soy un",
+      "jobSeeker": "Buscador de Empleo",
+      "employer": "Empleador",
+      "company": "Nombre de la Empresa (para empleadores)",
+      "signUpButton": "Crear Cuenta",
+      "hasAccount": "¿Ya tienes una cuenta?",
+      "signInLink": "Inicia sesión aquí",
+      "success": "¡Cuenta creada exitosamente!",
+      "error": "Error en el registro. Por favor intenta de nuevo."
+    }
+  },
+  "jobs": {
+    "title": "Buscar Empleos",
+    "subtitle": "Descubre oportunidades que coincidan con tus habilidades y objetivos profesionales",
+    "searchPlaceholder": "Buscar por título de empleo, empresa, o palabras clave...",
+    "locationPlaceholder": "Ubicación",
+    "filters": {
+      "type": "Tipo de Empleo",
+      "experience": "Nivel de Experiencia",
+      "all": "Todos",
+      "fullTime": "Tiempo Completo",
+      "partTime": "Tiempo Parcial",
+      "contract": "Contrato",
+      "remote": "Remoto",
+      "entry": "Nivel Inicial",
+      "mid": "Nivel Intermedio",
+      "senior": "Nivel Senior",
+      "executive": "Ejecutivo"
+    },
+    "noResults": "No se encontraron empleos",
+    "noResultsDesc": "Intenta ajustar tus criterios de búsqueda o navega por todas las posiciones disponibles.",
+    "premium": "Premium",
+    "apply": "Aplicar Ahora",
+    "viewDetails": "Ver Detalles",
+    "postedOn": "Publicado el",
+    "company": "Empresa",
+    "location": "Ubicación",
+    "type": "Tipo",
+    "experience": "Experiencia",
+    "salary": "Salario",
+    "skills": "Habilidades Requeridas",
+    "description": "Descripción del Empleo",
+    "subscriptionRequired": "Suscripción Requerida",
+    "subscriptionRequiredDesc": "Por favor suscríbete para acceder a empleos en el extranjero",
+    "sortRecent": "Más Recientes",
+    "sortRelevant": "Más Relevantes",
+    "sortSalaryHigh": "Salario: Alto a Bajo",
+    "sortSalaryLow": "Salario: Bajo a Alto"
+  },
+  "resumeBuilder": {
+    "title": "Creador de CV con IA",
+    "subtitle": "Crea un currículum profesional en minutos usando el poder de la inteligencia artificial. Solo completa tus detalles y deja que la IA cree el currículum perfecto para ti.",
+    "form": {
+      "personalInfo": "Información Personal",
+      "fullName": "Nombre Completo",
+      "fullNamePlaceholder": "Juan Pérez",
+      "email": "Email",
+      "emailPlaceholder": "juan@example.com",
+      "phone": "Teléfono",
+      "phonePlaceholder": "+34 (123) 456-789",
+      "careerObjective": "Objetivo Profesional",
+      "careerObjectivePlaceholder": "Describe tus objetivos profesionales y lo que quieres lograr...",
+      "workExperience": "Experiencia Laboral",
+      "workExperiencePlaceholder": "Describe tu historial laboral, responsabilidades y logros...",
+      "education": "Educación",
+      "educationPlaceholder": "Tu formación académica, títulos y certificaciones...",
+      "skills": "Habilidades",
+      "addSkill": "Agregar Habilidad",
+      "addSkillPlaceholder": "Agregar una habilidad (ej: JavaScript, Python)",
+      "additionalSkills": "Habilidades Adicionales (Opcional)",
+      "additionalSkillsPlaceholder": "Cualquier otra habilidad, herramienta o tecnología...",
+      "generateButton": "Generar CV con IA",
+      "generating": "Generando currículum..."
+    },
+    "preview": {
+      "title": "Vista Previa del CV",
+      "subtitle": "Tu currículum profesional generado por IA aparecerá aquí",
+      "noResume": "Aún no se ha generado ningún currículum",
+      "noResumeDesc": "Completa tu información y haz clic en 'Generar CV con IA' para crear un currículum profesional.",
+      "downloadPdf": "Descargar PDF"
+    },
+    "messages": {
+      "success": "¡Currículum generado exitosamente!",
+      "successDesc": "Tu currículum profesional ha sido creado por IA.",
+      "error": "Error en la generación",
+      "errorDesc": "Error al generar el currículum. Por favor intenta de nuevo.",
+      "pdfSuccess": "¡PDF descargado!",
+      "pdfSuccessDesc": "Tu currículum ha sido guardado como archivo PDF.",
+      "pdfError": "Error en la descarga",
+      "pdfErrorDesc": "Error al generar el PDF. Por favor intenta de nuevo.",
+      "missingFields": "Campos requeridos faltantes: Nombre completo, email y teléfono son requeridos"
+    }
+  },
+  "dashboard": {
+    "welcome": "Bienvenido de vuelta",
+    "jobSeeker": {
+      "title": "Panel del Buscador de Empleo",
+      "applications": "Aplicaciones",
+      "savedJobs": "Empleos Guardados",
+      "profileViews": "Vistas del Perfil",
+      "recommendations": "Recomendaciones"
+    },
+    "employer": {
+      "title": "Panel del Empleador",
+      "activeJobs": "Empleos Activos",
+      "applications": "Aplicaciones",
+      "views": "Vistas de Empleos"
+    }
+  },
+  "profile": {
+    "title": "Mi Perfil",
+    "personalInfo": "Información Personal",
+    "updateButton": "Actualizar Perfil",
+    "success": "¡Perfil actualizado exitosamente!",
+    "error": "Error al actualizar el perfil. Por favor intenta de nuevo."
+  },
+  "contact": {
+    "title": "Contáctanos",
+    "subtitle": "¿Tienes preguntas o necesitas soporte? ¡Nos encantaría saber de ti!",
+    "name": "Nombre",
+    "email": "Email",
+    "subject": "Asunto",
+    "message": "Mensaje",
+    "sendButton": "Enviar Mensaje",
+    "success": "¡Mensaje enviado!",
+    "successDesc": "Te responderemos lo antes posible.",
+    "error": "Error al enviar el mensaje. Por favor intenta de nuevo."
+  },
+  "pricing": {
+    "title": "Elige tu Plan",
+    "subtitle": "Desbloquea características premium y capacidades avanzadas de búsqueda de empleo",
+    "free": {
+      "name": "Gratis",
+      "price": "€0",
+      "description": "Perfecto para empezar",
+      "features": [
+        "Acceso a empleos locales",
+        "Búsqueda básica de empleos",
+        "Creador de CV estándar",
+        "Soporte por email"
+      ]
+    },
+    "premium": {
+      "name": "Premium",
+      "price": "€19",
+      "period": "/mes",
+      "description": "Todo lo que necesitas para una búsqueda seria de empleo",
+      "features": [
+        "Acceso a todos los empleos en el extranjero",
+        "Filtrado avanzado de empleos",
+        "Creador de CV potenciado por IA",
+        "Soporte al cliente prioritario",
+        "Seguimiento de aplicaciones",
+        "Información de salarios"
+      ],
+      "popular": "Más Popular"
+    },
+    "getStarted": "Empezar",
+    "choosePlan": "Elegir Plan"
+  },
+  "aboutUs": {
+    "title": "Acerca de JobConnect",
+    "subtitle": "Estamos revolucionando la forma en que las personas encuentran carreras y las empresas descubren talento. Nuestra misión es crear conexiones significativas que impulsen el éxito para todos.",
+    "mission": "Nuestra Misión",
+    "missionText": "Democratizar el acceso a oportunidades profesionales creando una plataforma inteligente y fácil de usar que conecte a individuos talentosos con empresas que valoren sus habilidades. Creemos que todos merecen un trabajo que amen y que cada empresa merece el talento adecuado para crecer.",
+    "vision": "Nuestra Visión",
+    "visionText": "Convertirnos en la plataforma profesional más confiable del mundo, donde el emparejamiento potenciado por IA crea sinergias perfectas entre talento y oportunidad. Visualizamos un futuro donde la búsqueda de empleo es fluida, la contratación es eficiente, y el crecimiento profesional es accesible para todos.",
+    "story": "Nuestra Historia",
+    "storyText": "Fundada con la visión de hacer la búsqueda de empleo más eficiente y accesible, JobConnect une la brecha entre buscadores de empleo y empleadores a nivel global.",
+    "values": "Nuestros Valores",
+    "valuesText": "Creemos en la transparencia, la innovación, y crear conexiones significativas que hagan avanzar las carreras y construyan organizaciones más fuertes."
+  },
+  "subscription": {
+    "title": "Actualizar a Premium",
+    "subtitle": "Accede a oportunidades exclusivas de empleo en el extranjero",
+    "description": "Desbloquea oportunidades profesionales internacionales con nuestra suscripción premium.",
+    "upgradeButton": "Actualizar Ahora",
+    "cancelButton": "Tal vez Más Tarde"
+  },
+  "common": {
+    "loading": "Cargando...",
+    "error": "Ocurrió un error",
+    "tryAgain": "Intentar de Nuevo",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "view": "Ver",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "previous": "Anterior",
+    "search": "Buscar",
+    "filter": "Filtrar",
+    "clear": "Limpiar",
+    "apply": "Aplicar",
+    "submit": "Enviar",
+    "close": "Cerrar",
+    "yes": "Sí",
+    "no": "No",
+    "confirm": "Confirmar",
+    "success": "Éxito",
+    "failed": "Falló",
+    "required": "Requerido",
+    "optional": "Opcional"
+  }
+}

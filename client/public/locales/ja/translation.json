@@ -1,0 +1,287 @@
+{
+  "nav": {
+    "home": "ホーム",
+    "jobs": "求人検索",
+    "resumeBuilder": "履歴書作成",
+    "aboutUs": "会社概要",
+    "pricing": "料金プラン",
+    "contact": "お問い合わせ",
+    "dashboard": "ダッシュボード",
+    "postJob": "求人投稿",
+    "profile": "プロフィール",
+    "signIn": "ログイン",
+    "signUp": "会員登録",
+    "logout": "ログアウト",
+    "jobConnect": "JobConnect"
+  },
+  "home": {
+    "heroTitle": "今日、理想の仕事を見つけよう",
+    "heroSubtitle": "一流の雇用主とつながり、あなたのスキルと野心にマッチする機会を発見しましょう。",
+    "localJobs": "国内求人",
+    "foreignJobs": "海外求人",
+    "featuredJobs": "注目の求人",
+    "recentJobs": "最新の求人",
+    "viewAllJobs": "すべての求人を見る",
+    "searchPlaceholder": "求人、企業、スキルを検索...",
+    "searchButton": "求人を検索",
+    "stats": {
+      "activeJobs": "アクティブ求人数",
+      "companies": "企業数",
+      "jobSeekers": "求職者数",
+      "successfulPlacements": "成功事例数"
+    },
+    "features": {
+      "title": "なぜJobConnectを選ぶのか？",
+      "subtitle": "求職者と雇用主の両方から愛される、私たちのプラットフォームの特徴をご紹介します。",
+      "search": {
+        "title": "スマート求人検索",
+        "description": "高度なフィルターとAI搭載検索で、あなたのスキルと好みに完璧にマッチする求人を見つけましょう。"
+      },
+      "ai": {
+        "title": "AI求人推薦",
+        "description": "あなたのプロフィール、経験、キャリア目標に基づいて、インテリジェントなマッチングシステムによる個別の求人推薦を受け取りましょう。"
+      },
+      "tracking": {
+        "title": "応募追跡",
+        "description": "すべての求人応募を一箇所で管理し、ステータスの更新を監視して機会を逃しません。"
+      },
+      "security": {
+        "title": "安全で信頼できる",
+        "description": "あなたのデータは企業レベルのセキュリティで保護されています。すべての雇用主は検証済みで、正当な機会を保証します。"
+      }
+    },
+    "testimonials": {
+      "title": "利用者の声",
+      "subtitle": "私たちのプラットフォームで成功を見つけた求職者と雇用主の声をお聞きください。"
+    },
+    "cta": {
+      "title": "始める準備はできましたか？",
+      "subtitle": "すでに私たちのプラットフォームで成功を見つけた何千人もの専門家に参加しましょう。",
+      "button": "今すぐ始める"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "おかえりなさい",
+      "subtitle": "アカウントにサインインして続行",
+      "email": "メールアドレス",
+      "password": "パスワード",
+      "signInButton": "サインイン",
+      "noAccount": "アカウントをお持ちでない方",
+      "signUpLink": "こちらから登録",
+      "success": "ログインに成功しました！",
+      "error": "ログインに失敗しました。認証情報を確認してください。"
+    },
+    "signup": {
+      "title": "アカウント作成",
+      "subtitle": "数千人の求職者と雇用主に参加",
+      "name": "氏名",
+      "email": "メールアドレス",
+      "password": "パスワード",
+      "confirmPassword": "パスワード確認",
+      "role": "登録者区分",
+      "jobSeeker": "求職者",
+      "employer": "雇用主",
+      "company": "会社名（雇用主の場合）",
+      "signUpButton": "アカウント作成",
+      "hasAccount": "既にアカウントをお持ちの方",
+      "signInLink": "こちらからサインイン",
+      "success": "アカウントが正常に作成されました！",
+      "error": "登録に失敗しました。もう一度お試しください。"
+    }
+  },
+  "jobs": {
+    "title": "求人を検索",
+    "subtitle": "あなたのスキルとキャリア目標にマッチした機会を発見",
+    "searchPlaceholder": "職種、企業名、キーワードで検索...",
+    "locationPlaceholder": "勤務地",
+    "filters": {
+      "type": "雇用形態",
+      "experience": "経験レベル",
+      "all": "すべて",
+      "fullTime": "正社員",
+      "partTime": "アルバイト",
+      "contract": "契約社員",
+      "remote": "リモート",
+      "entry": "新卒・第二新卒",
+      "mid": "中堅",
+      "senior": "シニア",
+      "executive": "エグゼクティブ"
+    },
+    "noResults": "該当する求人がありません",
+    "noResultsDesc": "検索条件を調整するか、すべての求人をご覧ください。",
+    "premium": "プレミアム",
+    "apply": "今すぐ応募",
+    "viewDetails": "詳細を見る",
+    "postedOn": "投稿日",
+    "company": "企業名",
+    "location": "勤務地",
+    "type": "雇用形態",
+    "experience": "経験",
+    "salary": "給与",
+    "skills": "必要スキル",
+    "description": "仕事内容",
+    "subscriptionRequired": "サブスクリプション必須",
+    "subscriptionRequiredDesc": "海外求人をご覧になるにはサブスクリプションが必要です",
+    "sortRecent": "最新順",
+    "sortRelevant": "関連度順",
+    "sortSalaryHigh": "給与: 高い順",
+    "sortSalaryLow": "給与: 安い順"
+  },
+  "resumeBuilder": {
+    "title": "AI履歴書作成",
+    "subtitle": "AI技術を使って数分でプロフェッショナルな履歴書を作成。詳細を入力するだけで、AIが完璧な履歴書を作成します。",
+    "form": {
+      "personalInfo": "個人情報",
+      "fullName": "氏名",
+      "fullNamePlaceholder": "田中太郎",
+      "email": "メールアドレス",
+      "emailPlaceholder": "tanaka@example.com",
+      "phone": "電話番号",
+      "phonePlaceholder": "090-1234-5678",
+      "careerObjective": "志望動機",
+      "careerObjectivePlaceholder": "キャリア目標と達成したいことを記述してください...",
+      "workExperience": "職歴",
+      "workExperiencePlaceholder": "これまでの職歴、担当業務、実績を記載してください...",
+      "education": "学歴",
+      "educationPlaceholder": "学歴、学位、資格を記載してください...",
+      "skills": "スキル",
+      "addSkill": "追加",
+      "addSkillPlaceholder": "スキルを追加 (例: JavaScript, Python)",
+      "additionalSkills": "その他のスキル（任意）",
+      "additionalSkillsPlaceholder": "追加のスキル、ツール、技術...",
+      "generateButton": "AI履歴書を生成",
+      "generating": "履歴書を生成中..."
+    },
+    "preview": {
+      "title": "履歴書プレビュー",
+      "subtitle": "AI生成されたプロの履歴書がここに表示されます",
+      "noResume": "履歴書がまだ生成されていません",
+      "noResumeDesc": "情報を入力し、「AI履歴書を生成」をクリックしてプロの履歴書を作成してください。",
+      "downloadPdf": "PDFをダウンロード"
+    },
+    "messages": {
+      "success": "履歴書が正常に生成されました！",
+      "successDesc": "AIによってプロの履歴書が作成されました。",
+      "error": "生成に失敗しました",
+      "errorDesc": "履歴書の生成に失敗しました。もう一度お試しください。",
+      "pdfSuccess": "PDFがダウンロードされました！",
+      "pdfSuccessDesc": "履歴書がPDFファイルとして保存されました。",
+      "pdfError": "ダウンロードに失敗しました",
+      "pdfErrorDesc": "PDFの生成に失敗しました。もう一度お試しください。",
+      "missingFields": "必須項目が不足しています: 氏名、メールアドレス、電話番号は必須です"
+    }
+  },
+  "dashboard": {
+    "welcome": "おかえりなさい",
+    "jobSeeker": {
+      "title": "求職者ダッシュボード",
+      "applications": "応募済み",
+      "savedJobs": "保存済み求人",
+      "profileViews": "プロフィール閲覧数",
+      "recommendations": "おすすめ"
+    },
+    "employer": {
+      "title": "雇用主ダッシュボード",
+      "activeJobs": "募集中の求人",
+      "applications": "応募者",
+      "views": "求人閲覧数"
+    }
+  },
+  "profile": {
+    "title": "マイプロフィール",
+    "personalInfo": "個人情報",
+    "updateButton": "プロフィール更新",
+    "success": "プロフィールが正常に更新されました！",
+    "error": "プロフィールの更新に失敗しました。もう一度お試しください。"
+  },
+  "contact": {
+    "title": "お問い合わせ",
+    "subtitle": "ご質問やサポートが必要でしょうか？お気軽にお問い合わせください！",
+    "name": "お名前",
+    "email": "メールアドレス",
+    "subject": "件名",
+    "message": "メッセージ",
+    "sendButton": "送信",
+    "success": "メッセージが送信されました！",
+    "successDesc": "可能な限り迅速に返信いたします。",
+    "error": "メッセージの送信に失敗しました。もう一度お試しください。"
+  },
+  "pricing": {
+    "title": "プランを選択",
+    "subtitle": "プレミアム機能と高度な求人検索機能をアンロック",
+    "free": {
+      "name": "無料",
+      "price": "無料",
+      "description": "始めるのに最適",
+      "features": [
+        "国内求人へのアクセス",
+        "基本的な求人検索",
+        "標準履歴書作成",
+        "メールサポート"
+      ]
+    },
+    "premium": {
+      "name": "プレミアム",
+      "price": "¥1,980",
+      "period": "/月",
+      "description": "本格的な転職活動に必要なすべて",
+      "features": [
+        "すべての海外求人へのアクセス",
+        "高度な求人フィルタリング",
+        "AI搭載履歴書作成",
+        "優先カスタマーサポート",
+        "応募追跡機能",
+        "給与インサイト"
+      ],
+      "popular": "人気プラン"
+    },
+    "getStarted": "今すぐ始める",
+    "choosePlan": "プランを選択"
+  },
+  "aboutUs": {
+    "title": "JobConnectについて",
+    "subtitle": "私たちは人々がキャリアを見つけ、企業が才能を発見する方法を革命的に変革しています。私たちの使命は、すべての人の成功を促進する有意義なつながりを作ることです。",
+    "mission": "私たちの使命",
+    "missionText": "インテリジェントで使いやすいプラットフォームを作ることで、キャリア機会へのアクセスを民主化し、才能ある個人とその技術を価値とする企業をつなげます。すべての人が愛する仕事を持ち、すべての企業が成長のための適切な人材を持つべきだと信じています。",
+    "vision": "私たちのビジョン",
+    "visionText": "AI搭載マッチングが才能と機会の完璧なシナジーを生む、世界で最も信頼されるキャリアプラットフォームになることです。求職がシームレスで、採用が効率的で、キャリア成長がすべての人にアクセス可能な未来を思い描いています。",
+    "story": "私たちのストーリー",
+    "storyText": "求職をより効率的でアクセスしやすくするビジョンで設立されたJobConnectは、グローバルに求職者と雇用主の間のギャップを埋めます。",
+    "values": "私たちの価値観",
+    "valuesText": "透明性、革新、そしてキャリアを進歩させより強い組織を構築する有意義なつながりを作ることを信じています。"
+  },
+  "subscription": {
+    "title": "プレミアムにアップグレード",
+    "subtitle": "独占的な海外求人機会にアクセス",
+    "description": "プレミアムサブスクリプションで国際的なキャリア機会をアンロック。",
+    "upgradeButton": "今すぐアップグレード",
+    "cancelButton": "後で"
+  },
+  "common": {
+    "loading": "読み込み中...",
+    "error": "エラーが発生しました",
+    "tryAgain": "再試行",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "delete": "削除",
+    "edit": "編集",
+    "view": "表示",
+    "back": "戻る",
+    "next": "次へ",
+    "previous": "前へ",
+    "search": "検索",
+    "filter": "フィルター",
+    "clear": "クリア",
+    "apply": "適用",
+    "submit": "送信",
+    "close": "閉じる",
+    "yes": "はい",
+    "no": "いいえ",
+    "confirm": "確認",
+    "success": "成功",
+    "failed": "失敗",
+    "required": "必須",
+    "optional": "任意"
+  }
+}

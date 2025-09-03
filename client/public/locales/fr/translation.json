@@ -1,0 +1,287 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "jobs": "Parcourir les Emplois",
+    "resumeBuilder": "Créateur de CV",
+    "aboutUs": "À Propos",
+    "pricing": "Tarifs",
+    "contact": "Contact",
+    "dashboard": "Tableau de Bord",
+    "postJob": "Publier un Emploi",
+    "profile": "Profil",
+    "signIn": "Se Connecter",
+    "signUp": "S'Inscrire",
+    "logout": "Se Déconnecter",
+    "jobConnect": "JobConnect"
+  },
+  "home": {
+    "heroTitle": "Trouvez Votre Emploi de Rêve Aujourd'hui",
+    "heroSubtitle": "Connectez-vous avec les meilleurs employeurs et découvrez des opportunités qui correspondent à vos compétences et ambitions.",
+    "localJobs": "Emplois Locaux",
+    "foreignJobs": "Emplois à l'Étranger",
+    "featuredJobs": "Emplois en Vedette",
+    "recentJobs": "Offres d'Emploi Récentes",
+    "viewAllJobs": "Voir Tous les Emplois",
+    "searchPlaceholder": "Rechercher emplois, entreprises, ou compétences...",
+    "searchButton": "Rechercher des Emplois",
+    "stats": {
+      "activeJobs": "Emplois Actifs",
+      "companies": "Entreprises",
+      "jobSeekers": "Chercheurs d'Emploi",
+      "successfulPlacements": "Placements Réussis"
+    },
+    "features": {
+      "title": "Pourquoi Choisir JobConnect ?",
+      "subtitle": "Découvrez les fonctionnalités qui font de notre plateforme le choix privilégié des chercheurs d'emploi et des employeurs.",
+      "search": {
+        "title": "Recherche d'Emploi Intelligente",
+        "description": "Des filtres avancés et une recherche alimentée par l'IA vous aident à trouver les opportunités d'emploi parfaites qui correspondent à vos compétences et préférences."
+      },
+      "ai": {
+        "title": "Recommandations Alimentées par l'IA",
+        "description": "Obtenez des recommandations d'emploi personnalisées basées sur votre profil, votre expérience et vos objectifs de carrière grâce à notre système de correspondance intelligent."
+      },
+      "tracking": {
+        "title": "Suivi des Candidatures",
+        "description": "Gardez une trace de toutes vos candidatures d'emploi en un seul endroit. Surveillez les mises à jour de statut et ne manquez jamais une opportunité."
+      },
+      "security": {
+        "title": "Sécurisé et Fiable",
+        "description": "Vos données sont protégées par une sécurité de niveau entreprise. Tous les employeurs sont vérifiés pour garantir des opportunités légitimes."
+      }
+    },
+    "testimonials": {
+      "title": "Ce que Disent Nos Utilisateurs",
+      "subtitle": "Écoutez les chercheurs d'emploi et les employeurs qui ont trouvé le succès grâce à notre plateforme."
+    },
+    "cta": {
+      "title": "Prêt à Commencer ?",
+      "subtitle": "Rejoignez des milliers de professionnels qui ont déjà trouvé le succès sur notre plateforme.",
+      "button": "Commencer Aujourd'hui"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Bon Retour",
+      "subtitle": "Connectez-vous à votre compte pour continuer",
+      "email": "Email",
+      "password": "Mot de Passe",
+      "signInButton": "Se Connecter",
+      "noAccount": "Vous n'avez pas de compte ?",
+      "signUpLink": "Inscrivez-vous ici",
+      "success": "Connexion réussie !",
+      "error": "Échec de la connexion. Veuillez vérifier vos identifiants."
+    },
+    "signup": {
+      "title": "Créez Votre Compte",
+      "subtitle": "Rejoignez des milliers de chercheurs d'emploi et d'employeurs",
+      "name": "Nom Complet",
+      "email": "Email",
+      "password": "Mot de Passe",
+      "confirmPassword": "Confirmer le Mot de Passe",
+      "role": "Je suis un",
+      "jobSeeker": "Chercheur d'Emploi",
+      "employer": "Employeur",
+      "company": "Nom de l'Entreprise (pour les employeurs)",
+      "signUpButton": "Créer un Compte",
+      "hasAccount": "Vous avez déjà un compte ?",
+      "signInLink": "Connectez-vous ici",
+      "success": "Compte créé avec succès !",
+      "error": "Échec de l'inscription. Veuillez réessayer."
+    }
+  },
+  "jobs": {
+    "title": "Parcourir les Emplois",
+    "subtitle": "Découvrez des opportunités qui correspondent à vos compétences et objectifs de carrière",
+    "searchPlaceholder": "Rechercher par titre d'emploi, entreprise, ou mots-clés...",
+    "locationPlaceholder": "Lieu",
+    "filters": {
+      "type": "Type d'Emploi",
+      "experience": "Niveau d'Expérience",
+      "all": "Tous",
+      "fullTime": "Temps Plein",
+      "partTime": "Temps Partiel",
+      "contract": "Contrat",
+      "remote": "À Distance",
+      "entry": "Niveau Débutant",
+      "mid": "Niveau Intermédiaire",
+      "senior": "Niveau Senior",
+      "executive": "Exécutif"
+    },
+    "noResults": "Aucun emploi trouvé",
+    "noResultsDesc": "Essayez d'ajuster vos critères de recherche ou parcourez tous les postes disponibles.",
+    "premium": "Premium",
+    "apply": "Postuler Maintenant",
+    "viewDetails": "Voir les Détails",
+    "postedOn": "Publié le",
+    "company": "Entreprise",
+    "location": "Lieu",
+    "type": "Type",
+    "experience": "Expérience",
+    "salary": "Salaire",
+    "skills": "Compétences Requises",
+    "description": "Description du Poste",
+    "subscriptionRequired": "Abonnement Requis",
+    "subscriptionRequiredDesc": "Veuillez vous abonner pour accéder aux emplois à l'étranger",
+    "sortRecent": "Plus Récent",
+    "sortRelevant": "Plus Pertinent",
+    "sortSalaryHigh": "Salaire : Élevé à Faible",
+    "sortSalaryLow": "Salaire : Faible à Élevé"
+  },
+  "resumeBuilder": {
+    "title": "Créateur de CV IA",
+    "subtitle": "Créez un CV professionnel en quelques minutes en utilisant la puissance de l'intelligence artificielle. Il suffit de remplir vos détails et laissez l'IA créer le CV parfait pour vous.",
+    "form": {
+      "personalInfo": "Informations Personnelles",
+      "fullName": "Nom Complet",
+      "fullNamePlaceholder": "Jean Dupont",
+      "email": "Email",
+      "emailPlaceholder": "jean@example.com",
+      "phone": "Téléphone",
+      "phonePlaceholder": "+33 (0)1 23 45 67 89",
+      "careerObjective": "Objectif de Carrière",
+      "careerObjectivePlaceholder": "Décrivez vos objectifs de carrière et ce que vous voulez accomplir...",
+      "workExperience": "Expérience Professionnelle",
+      "workExperiencePlaceholder": "Décrivez votre historique professionnel, vos responsabilités et vos réalisations...",
+      "education": "Éducation",
+      "educationPlaceholder": "Votre formation, diplômes et certifications...",
+      "skills": "Compétences",
+      "addSkill": "Ajouter une Compétence",
+      "addSkillPlaceholder": "Ajouter une compétence (ex: JavaScript, Python)",
+      "additionalSkills": "Compétences Supplémentaires (Optionnel)",
+      "additionalSkillsPlaceholder": "Toute autre compétence, outil ou technologie...",
+      "generateButton": "Générer un CV IA",
+      "generating": "Génération du CV..."
+    },
+    "preview": {
+      "title": "Aperçu du CV",
+      "subtitle": "Votre CV professionnel généré par l'IA apparaîtra ici",
+      "noResume": "Aucun CV généré pour le moment",
+      "noResumeDesc": "Remplissez vos informations et cliquez sur 'Générer un CV IA' pour créer un CV professionnel.",
+      "downloadPdf": "Télécharger PDF"
+    },
+    "messages": {
+      "success": "CV généré avec succès !",
+      "successDesc": "Votre CV professionnel a été créé par l'IA.",
+      "error": "Échec de la génération",
+      "errorDesc": "Échec de la génération du CV. Veuillez réessayer.",
+      "pdfSuccess": "PDF téléchargé !",
+      "pdfSuccessDesc": "Votre CV a été sauvegardé en fichier PDF.",
+      "pdfError": "Échec du téléchargement",
+      "pdfErrorDesc": "Échec de la génération du PDF. Veuillez réessayer.",
+      "missingFields": "Champs requis manquants : Le nom complet, l'email et le téléphone sont requis"
+    }
+  },
+  "dashboard": {
+    "welcome": "Bon retour",
+    "jobSeeker": {
+      "title": "Tableau de Bord Chercheur d'Emploi",
+      "applications": "Candidatures",
+      "savedJobs": "Emplois Sauvegardés",
+      "profileViews": "Vues du Profil",
+      "recommendations": "Recommandations"
+    },
+    "employer": {
+      "title": "Tableau de Bord Employeur",
+      "activeJobs": "Emplois Actifs",
+      "applications": "Candidatures",
+      "views": "Vues d'Emploi"
+    }
+  },
+  "profile": {
+    "title": "Mon Profil",
+    "personalInfo": "Informations Personnelles",
+    "updateButton": "Mettre à Jour le Profil",
+    "success": "Profil mis à jour avec succès !",
+    "error": "Échec de la mise à jour du profil. Veuillez réessayer."
+  },
+  "contact": {
+    "title": "Nous Contacter",
+    "subtitle": "Vous avez des questions ou besoin d'assistance ? Nous aimerions avoir de vos nouvelles !",
+    "name": "Nom",
+    "email": "Email",
+    "subject": "Sujet",
+    "message": "Message",
+    "sendButton": "Envoyer le Message",
+    "success": "Message envoyé !",
+    "successDesc": "Nous vous répondrons dès que possible.",
+    "error": "Échec de l'envoi du message. Veuillez réessayer."
+  },
+  "pricing": {
+    "title": "Choisissez Votre Plan",
+    "subtitle": "Débloquez les fonctionnalités premium et les capacités avancées de recherche d'emploi",
+    "free": {
+      "name": "Gratuit",
+      "price": "0€",
+      "description": "Parfait pour commencer",
+      "features": [
+        "Accès aux emplois locaux",
+        "Recherche d'emploi de base",
+        "Créateur de CV standard",
+        "Support par email"
+      ]
+    },
+    "premium": {
+      "name": "Premium",
+      "price": "19€",
+      "period": "/mois",
+      "description": "Tout ce dont vous avez besoin pour une recherche d'emploi sérieuse",
+      "features": [
+        "Accès à tous les emplois à l'étranger",
+        "Filtrage d'emploi avancé",
+        "Créateur de CV alimenté par l'IA",
+        "Support client prioritaire",
+        "Suivi des candidatures",
+        "Informations sur les salaires"
+      ],
+      "popular": "Le Plus Populaire"
+    },
+    "getStarted": "Commencer",
+    "choosePlan": "Choisir le Plan"
+  },
+  "aboutUs": {
+    "title": "À Propos de JobConnect",
+    "subtitle": "Nous révolutionnons la façon dont les gens trouvent des carrières et les entreprises découvrent les talents. Notre mission est de créer des connexions significatives qui favorisent le succès de tous.",
+    "mission": "Notre Mission",
+    "missionText": "Démocratiser l'accès aux opportunités de carrière en créant une plateforme intelligente et conviviale qui connecte les individus talentueux avec les entreprises qui valorisent leurs compétences. Nous croyons que tout le monde mérite un emploi qu'il aime et que chaque entreprise mérite le bon talent pour grandir.",
+    "vision": "Notre Vision",
+    "visionText": "Devenir la plateforme de carrière la plus fiable au monde, où la correspondance alimentée par l'IA crée des synergies parfaites entre le talent et l'opportunité. Nous envisageons un avenir où la recherche d'emploi est transparente, l'embauche est efficace, et la croissance de carrière est accessible à tous.",
+    "story": "Notre Histoire",
+    "storyText": "Fondé avec la vision de rendre la recherche d'emploi plus efficace et accessible, JobConnect comble le fossé entre les chercheurs d'emploi et les employeurs à l'échelle mondiale.",
+    "values": "Nos Valeurs",
+    "valuesText": "Nous croyons en la transparence, l'innovation, et la création de connexions significatives qui font progresser les carrières et construisent des organisations plus fortes."
+  },
+  "subscription": {
+    "title": "Passer au Premium",
+    "subtitle": "Accédez aux opportunités d'emploi exclusives à l'étranger",
+    "description": "Débloquez les opportunités de carrière internationales avec notre abonnement premium.",
+    "upgradeButton": "Passer au Premium Maintenant",
+    "cancelButton": "Peut-être Plus Tard"
+  },
+  "common": {
+    "loading": "Chargement...",
+    "error": "Une erreur s'est produite",
+    "tryAgain": "Réessayer",
+    "save": "Sauvegarder",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "view": "Voir",
+    "back": "Retour",
+    "next": "Suivant",
+    "previous": "Précédent",
+    "search": "Rechercher",
+    "filter": "Filtrer",
+    "clear": "Effacer",
+    "apply": "Appliquer",
+    "submit": "Soumettre",
+    "close": "Fermer",
+    "yes": "Oui",
+    "no": "Non",
+    "confirm": "Confirmer",
+    "success": "Succès",
+    "failed": "Échoué",
+    "required": "Requis",
+    "optional": "Optionnel"
+  }
+}
