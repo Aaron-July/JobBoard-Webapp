@@ -146,6 +146,15 @@
   "resumeBuilder": {
     "title": "AI履歴書作成",
     "subtitle": "AI技術を使って数分でプロフェッショナルな履歴書を作成。詳細を入力するだけで、AIが完璧な履歴書を作成します。",
+    "formTitle": "あなたの情報",
+    "formSubtitle": "プロフェッショナルな履歴書を生成するために詳細を入力してください",
+    "sections": {
+      "personalInfo": "個人情報",
+      "careerObjective": "志望動機",
+      "workExperience": "職歴",
+      "education": "学歴",
+      "skills": "スキル"
+    },
     "form": {
       "personalInfo": "個人情報",
       "fullName": "氏名",
@@ -153,15 +162,15 @@
       "email": "メールアドレス",
       "emailPlaceholder": "tanaka@example.com",
       "phone": "電話番号",
-      "phonePlaceholder": "090-1234-5678",
+      "phonePlaceholder": "+234 80 1234 5678",
       "careerObjective": "志望動機",
       "careerObjectivePlaceholder": "キャリア目標と達成したいことを記述してください...",
       "workExperience": "職歴",
-      "workExperiencePlaceholder": "これまでの職歴、担当業務、実績を記載してください...",
+      "workExperiencePlaceholder": "これまでの職務、担当業務、実績をリストしてください...",
       "education": "学歴",
-      "educationPlaceholder": "学歴、学位、資格を記載してください...",
+      "educationPlaceholder": "学歴、学位、認定資格をリストしてください...",
       "skills": "スキル",
-      "addSkill": "追加",
+      "addButton": "追加",
       "addSkillPlaceholder": "スキルを追加 (例: JavaScript, Python)",
       "additionalSkills": "その他のスキル（任意）",
       "additionalSkillsPlaceholder": "追加のスキル、ツール、技術...",
@@ -171,7 +180,7 @@
     "preview": {
       "title": "履歴書プレビュー",
       "subtitle": "AI生成されたプロの履歴書がここに表示されます",
-      "noResume": "履歴書がまだ生成されていません",
+      "noResumeTitle": "履歴書がまだ生成されていません",
       "noResumeDesc": "情報を入力し、「AI履歴書を生成」をクリックしてプロの履歴書を作成してください。",
       "downloadPdf": "PDFをダウンロード"
     },

@@ -80,14 +80,14 @@ export default function ResumeBuilder() {
     onSuccess: (data: GeneratedResume) => {
       setGeneratedResume(data);
       toast({
-        title: "Resume Generated Successfully!",
-        description: "Your professional resume has been created using AI.",
+        title: t('resumeBuilder.messages.success'),
+        description: t('resumeBuilder.messages.successDesc'),
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Generation Failed",
-        description: error.message || "Failed to generate resume. Please try again.",
+        title: t('resumeBuilder.messages.error'),
+        description: error.message || t('resumeBuilder.messages.errorDesc'),
         variant: "destructive",
       });
     }
@@ -157,14 +157,14 @@ export default function ResumeBuilder() {
       pdf.save(`${fullName.replace(/\s+/g, '_')}_Resume.pdf`);
 
       toast({
-        title: "PDF Downloaded!",
-        description: "Your resume has been saved as a PDF file.",
+        title: t('resumeBuilder.messages.pdfSuccess'),
+        description: t('resumeBuilder.messages.pdfSuccessDesc'),
       });
     } catch (error) {
       console.error('Error generating PDF:', error);
       toast({
-        title: "Download Failed",
-        description: "Failed to generate PDF. Please try again.",
+        title: t('resumeBuilder.messages.pdfError'),
+        description: t('resumeBuilder.messages.pdfErrorDesc'),
         variant: "destructive",
       });
     }
@@ -178,11 +178,10 @@ export default function ResumeBuilder() {
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4 flex items-center justify-center gap-2">
             <Brain className="w-8 h-8 text-blue-600" />
-            AI Resume Builder
+            {t('resumeBuilder.title')}
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Create a professional resume in minutes using the power of artificial intelligence.
-            Just fill in your details and let AI craft the perfect resume for you.
+            {t('resumeBuilder.subtitle')}
           </p>
         </div>
 
@@ -192,10 +191,10 @@ export default function ResumeBuilder() {
             <CardHeader className="text-center">
               <CardTitle className="flex items-center gap-2 justify-center">
                 <User className="w-5 h-5 text-blue-600" />
-                Your Information
+                {t('resumeBuilder.formTitle')}
               </CardTitle>
               <CardDescription>
-                Fill in your details to generate a professional resume
+                {t('resumeBuilder.formSubtitle')}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -205,7 +204,7 @@ export default function ResumeBuilder() {
                   <div className="space-y-4">
                     <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
                       <User className="w-4 h-4" />
-                      Personal Information
+                      {t('resumeBuilder.sections.personalInfo')}
                     </h3>
                     
                     <FormField
@@ -213,9 +212,9 @@ export default function ResumeBuilder() {
                       name="fullName"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Full Name</FormLabel>
+                          <FormLabel>{t('resumeBuilder.form.fullName')}</FormLabel>
                           <FormControl>
-                            <Input placeholder="John Doe" data-testid="input-full-name" {...field} />
+                            <Input placeholder={t('resumeBuilder.form.fullNamePlaceholder')} data-testid="input-full-name" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -228,9 +227,9 @@ export default function ResumeBuilder() {
                         name="email"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Email Address</FormLabel>
+                            <FormLabel>{t('resumeBuilder.form.email')}</FormLabel>
                             <FormControl>
-                              <Input type="email" placeholder="john@example.com" data-testid="input-email" {...field} />
+                              <Input type="email" placeholder={t('resumeBuilder.form.emailPlaceholder')} data-testid="input-email" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -242,9 +241,9 @@ export default function ResumeBuilder() {
                         name="phoneNumber"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Phone Number</FormLabel>
+                            <FormLabel>{t('resumeBuilder.form.phone')}</FormLabel>
                             <FormControl>
-                              <Input placeholder="+234 80 1234 5678" data-testid="input-phone" {...field} />
+                              <Input placeholder={t('resumeBuilder.form.phonePlaceholder')} data-testid="input-phone" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -259,7 +258,7 @@ export default function ResumeBuilder() {
                   <div className="space-y-4">
                     <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
                       <Target className="w-4 h-4" />
-                      Career Objective
+                      {t('resumeBuilder.sections.careerObjective')}
                     </h3>
                     
                     <FormField
@@ -267,10 +266,10 @@ export default function ResumeBuilder() {
                       name="careerObjective"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Career Objective</FormLabel>
+                          <FormLabel>{t('resumeBuilder.form.careerObjective')}</FormLabel>
                           <FormControl>
                             <Textarea 
-                              placeholder="Describe your career goals and what you aim to achieve..."
+                              placeholder={t('resumeBuilder.form.careerObjectivePlaceholder')}
                               className="min-h-[100px]"
                               data-testid="textarea-career-objective"
                               {...field} 
@@ -288,7 +287,7 @@ export default function ResumeBuilder() {
                   <div className="space-y-4">
                     <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
                       <Briefcase className="w-4 h-4" />
-                      Work Experience
+                      {t('resumeBuilder.sections.workExperience')}
                     </h3>
                     
                     <FormField
@@ -296,10 +295,10 @@ export default function ResumeBuilder() {
                       name="workExperience"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Work Experience</FormLabel>
+                          <FormLabel>{t('resumeBuilder.form.workExperience')}</FormLabel>
                           <FormControl>
                             <Textarea 
-                              placeholder="List your previous jobs, responsibilities, and achievements..."
+                              placeholder={t('resumeBuilder.form.workExperiencePlaceholder')}
                               className="min-h-[120px]"
                               data-testid="textarea-work-experience"
                               {...field} 
@@ -317,7 +316,7 @@ export default function ResumeBuilder() {
                   <div className="space-y-4">
                     <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
                       <GraduationCap className="w-4 h-4" />
-                      Education
+                      {t('resumeBuilder.sections.education')}
                     </h3>
                     
                     <FormField
@@ -325,10 +324,10 @@ export default function ResumeBuilder() {
                       name="education"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Education Background</FormLabel>
+                          <FormLabel>{t('resumeBuilder.form.education')}</FormLabel>
                           <FormControl>
                             <Textarea 
-                              placeholder="List your educational qualifications, degrees, certifications..."
+                              placeholder={t('resumeBuilder.form.educationPlaceholder')}
                               className="min-h-[100px]"
                               data-testid="textarea-education"
                               {...field} 
@@ -344,7 +343,7 @@ export default function ResumeBuilder() {
 
                   {/* Skills */}
                   <div className="space-y-4">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Skills</h3>
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{t('resumeBuilder.sections.skills')}</h3>
                     
                     {/* Skill Tags */}
                     {skillTags.length > 0 && (
@@ -371,7 +370,7 @@ export default function ResumeBuilder() {
                     {/* Add Skills */}
                     <div className="flex gap-2">
                       <Input
-                        placeholder="Add a skill (e.g., JavaScript, Python)"
+                        placeholder={t('resumeBuilder.form.addSkillPlaceholder')}
                         value={currentSkill}
                         onChange={(e) => setCurrentSkill(e.target.value)}
                         onKeyPress={handleKeyPress}
@@ -383,7 +382,7 @@ export default function ResumeBuilder() {
                         variant="outline"
                         data-testid="button-add-skill"
                       >
-                        Add
+                        {t('resumeBuilder.form.addButton')}
                       </Button>
                     </div>
 
@@ -392,10 +391,10 @@ export default function ResumeBuilder() {
                       name="skills"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Additional Skills (Optional)</FormLabel>
+                          <FormLabel>{t('resumeBuilder.form.additionalSkills')}</FormLabel>
                           <FormControl>
                             <Textarea 
-                              placeholder="Any additional skills, tools, or technologies..."
+                              placeholder={t('resumeBuilder.form.additionalSkillsPlaceholder')}
                               className="min-h-[80px]"
                               data-testid="textarea-additional-skills"
                               {...field} 
@@ -417,12 +416,12 @@ export default function ResumeBuilder() {
                     {generateResumeMutation.isPending ? (
                       <>
                         <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                        Generating Resume...
+                        {t('resumeBuilder.form.generating')}
                       </>
                     ) : (
                       <>
                         <Brain className="w-4 h-4 mr-2" />
-                        Generate AI Resume
+                        {t('resumeBuilder.form.generateButton')}
                       </>
                     )}
                   </Button>
@@ -436,10 +435,10 @@ export default function ResumeBuilder() {
             <CardHeader className="text-center">
               <CardTitle className="flex items-center gap-2 justify-center">
                 <FileDown className="w-5 h-5 text-green-600" />
-                Resume Preview
+                {t('resumeBuilder.preview.title')}
               </CardTitle>
               <CardDescription>
-                Your AI-generated professional resume will appear here
+                {t('resumeBuilder.preview.subtitle')}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -453,7 +452,7 @@ export default function ResumeBuilder() {
                       data-testid="button-download-pdf"
                     >
                       <FileDown className="w-4 h-4 mr-2" />
-                      Download PDF
+                      {t('resumeBuilder.preview.downloadPdf')}
                     </Button>
                   </div>
 
@@ -468,8 +467,8 @@ export default function ResumeBuilder() {
               ) : (
                 <div className="text-center py-12 text-gray-500 dark:text-gray-400">
                   <Brain className="w-16 h-16 mx-auto mb-4 text-gray-300" />
-                  <p className="text-lg font-medium mb-2">No Resume Generated Yet</p>
-                  <p>Fill in your information and click "Generate AI Resume" to create your professional resume.</p>
+                  <p className="text-lg font-medium mb-2">{t('resumeBuilder.preview.noResumeTitle')}</p>
+                  <p>{t('resumeBuilder.preview.noResumeDesc')}</p>
                 </div>
               )}
             </CardContent>
