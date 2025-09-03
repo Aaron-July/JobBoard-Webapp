@@ -285,10 +285,19 @@ export default function Navigation() {
               </Link>
             ))}
 
+            {/* Mobile Language Switcher */}
+            <div className={`pt-4 border-t border-border/40 transition-all duration-300 transform ${
+              mobileMenuOpen ? "translate-x-0 opacity-100" : "-translate-x-4 opacity-0"
+            }`} style={{ transitionDelay: mobileMenuOpen ? `${navigationLinks.length * 50}ms` : "0ms" }}>
+              <div className="px-2">
+                <LanguageSwitcher />
+              </div>
+            </div>
+
             {/* Mobile User Section */}
             <div className={`pt-4 border-t border-border/40 transition-all duration-300 transform ${
               mobileMenuOpen ? "translate-x-0 opacity-100" : "-translate-x-4 opacity-0"
-            }`} style={{ transitionDelay: mobileMenuOpen ? `${navigationLinks.length * 50 + 100}ms` : "0ms" }}>
+            }`} style={{ transitionDelay: mobileMenuOpen ? `${navigationLinks.length * 50 + 150}ms` : "0ms" }}>
               {isAuthenticated && user ? (
                 <div className="space-y-2">
                   <div className="flex items-center space-x-3 px-3 py-2">
