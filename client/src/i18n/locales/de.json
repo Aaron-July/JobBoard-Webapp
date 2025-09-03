@@ -1,0 +1,53 @@
+{
+  "nav": {
+    "home": "Startseite",
+    "jobs": "Jobs",
+    "resumeBuilder": "Lebenslauf Erstellen",
+    "aboutUs": "Über Uns",
+    "pricing": "Preise",
+    "contact": "Kontakt",
+    "dashboard": "Dashboard",
+    "postJob": "Job Veröffentlichen",
+    "profile": "Profil",
+    "signIn": "Anmelden",
+    "signUp": "Registrieren",
+    "logout": "Abmelden",
+    "jobConnect": "JobConnect"
+  },
+  "home": {
+    "heroTitle": "Finden Sie Heute Ihren Traumjob",
+    "heroSubtitle": "Verbinden Sie sich mit Top-Arbeitgebern und entdecken Sie Möglichkeiten, die zu Ihren Fähigkeiten und Ambitionen passen.",
+    "searchPlaceholder": "Jobs, Unternehmen oder Fähigkeiten suchen...",
+    "searchButton": "Jobs Suchen",
+    "localJobs": "Lokale Jobs",
+    "foreignJobs": "Internationale Jobs",
+    "featuredJobs": "Featured Jobs",
+    "recentJobs": "Aktuelle Jobs",
+    "viewAllJobs": "Alle Jobs Anzeigen",
+    "stats": {
+      "activeJobs": "Aktive Jobs",
+      "companies": "Unternehmen",
+      "jobSeekers": "Jobsuchende",
+      "successfulPlacements": "Erfolgreiche Vermittlungen"
+    }
+  },
+  "common": {
+    "loading": "Laden...",
+    "error": "Ein Fehler ist aufgetreten",
+    "tryAgain": "Erneut Versuchen",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "view": "Anzeigen",
+    "back": "Zurück",
+    "next": "Weiter",
+    "previous": "Vorherige",
+    "search": "Suchen",
+    "filter": "Filtern",
+    "clear": "Löschen",
+    "apply": "Anwenden",
+    "submit": "Senden",
+    "close": "Schließen"
+  }
+}

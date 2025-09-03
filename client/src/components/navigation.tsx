@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/lib/auth-context";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import LanguageSwitcher from "@/components/language-switcher";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -22,6 +24,7 @@ interface NavigationLink {
 export default function Navigation() {
   const [location] = useLocation();
   const { user, isAuthenticated, logout, isLoading } = useAuth();
+  const { t } = useTranslation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Close mobile menu on scroll
@@ -71,33 +74,33 @@ export default function Navigation() {
 
   const getNavigationLinks = (): NavigationLink[] => {
     const baseLinks: NavigationLink[] = [
-      { href: "/", label: "Home" },
-      { href: "/jobs", label: "Jobs" },
-      { href: "/resume-builder", label: "Resume Builder" },
-      { href: "/about-us", label: "About Us" },
-      { href: "/pricing", label: "Pricing" }
+      { href: "/", label: t('nav.home') },
+      { href: "/jobs", label: t('nav.jobs') },
+      { href: "/resume-builder", label: t('nav.resumeBuilder') },
+      { href: "/about-us", label: t('nav.aboutUs') },
+      { href: "/pricing", label: t('nav.pricing') }
     ];
 
     if (!isAuthenticated) {
       return [
         ...baseLinks,
-        { href: "/contact", label: "Contact" }
+        { href: "/contact", label: t('nav.contact') }
       ];
     }
 
     const authenticatedLinks = [...baseLinks];
 
     // Add contact link for authenticated users
-    authenticatedLinks.push({ href: "/contact", label: "Contact" });
+    authenticatedLinks.push({ href: "/contact", label: t('nav.contact') });
 
     if (user?.role === "job_seeker") {
       authenticatedLinks.push(
-        { href: "/dashboard", label: "Dashboard" }
+        { href: "/dashboard", label: t('nav.dashboard') }
       );
     } else if (user?.role === "employer") {
       authenticatedLinks.push(
-        { href: "/employer", label: "Dashboard" },
-        { href: "/post-job", label: "Post a Job", isPrimary: true }
+        { href: "/employer", label: t('nav.dashboard') },
+        { href: "/post-job", label: t('nav.postJob'), isPrimary: true }
       );
     }
 
@@ -117,7 +120,7 @@ export default function Navigation() {
               className="text-2xl font-bold text-primary hover:text-primary/80 transition-colors" 
               data-testid="link-logo"
             >
-              JobConnect
+              {t('nav.jobConnect')}
             </Link>
           </div>
 
@@ -148,11 +151,14 @@ export default function Navigation() {
           </div>
 
           {/* User Section */}
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-2">
+            {/* Language Switcher */}
+            <LanguageSwitcher />
+            <div className="flex items-center space-x-4">
             {isLoading ? (
               <div className="flex items-center space-x-2">
                 <div className="w-6 h-6 border-2 border-primary/20 border-t-primary rounded-full animate-spin" />
-                <span className="text-sm text-muted-foreground">Loading...</span>
+                <span className="text-sm text-muted-foreground">{t('common.loading')}</span>
               </div>
             ) : isAuthenticated && user ? (
               <div className="hidden md:flex md:items-center md:space-x-3">
@@ -192,12 +198,12 @@ export default function Navigation() {
                     <DropdownMenuSeparator />
                     <DropdownMenuItem asChild>
                       <Link href="/profile" className="cursor-pointer">
-                        Profile
+                        {t('nav.profile')}
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={handleLogout} className="text-red-600 cursor-pointer">
-                      Logout
+                      {t('nav.logout')}
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -211,7 +217,7 @@ export default function Navigation() {
                     className="hover:bg-secondary/80 transition-colors"
                     data-testid="button-sign-in"
                   >
-                    Sign In
+                    {t('nav.signIn')}
                   </Button>
                 </Link>
                 <Link href="/signup">
@@ -220,11 +226,12 @@ export default function Navigation() {
                     className="bg-primary hover:bg-primary/90 text-primary-foreground transition-colors shadow-md hover:shadow-lg"
                     data-testid="button-sign-up"
                   >
-                    Sign Up
+                    {t('nav.signUp')}
                   </Button>
                 </Link>
               </div>
             )}
+            </div>
 
             {/* Mobile hamburger menu button */}
             <div className="md:hidden">
@@ -300,7 +307,7 @@ export default function Navigation() {
                   </div>
                   <Link href="/profile" onClick={handleMobileLinkClick}>
                     <Button variant="ghost" size="sm" className="w-full justify-start hover:bg-secondary/80 transition-colors">
-                      Profile
+                      {t('nav.profile')}
                     </Button>
                   </Link>
                   <Button
@@ -310,7 +317,7 @@ export default function Navigation() {
                     className="w-full justify-start text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950 transition-colors"
                     data-testid="mobile-button-logout"
                   >
-                    Logout
+                    {t('nav.logout')}
                   </Button>
                 </div>
               ) : (
@@ -322,7 +329,7 @@ export default function Navigation() {
                       className="w-full justify-start hover:bg-secondary/80 transition-colors"
                       data-testid="mobile-button-sign-in"
                     >
-                      Sign In
+                      {t('nav.signIn')}
                     </Button>
                   </Link>
                   <Link href="/signup" onClick={handleMobileLinkClick}>
@@ -331,7 +338,7 @@ export default function Navigation() {
                       className="w-full justify-start bg-primary hover:bg-primary/90 text-primary-foreground transition-colors shadow-md hover:shadow-lg"
                       data-testid="mobile-button-sign-up"
                     >
-                      Sign Up
+                      {t('nav.signUp')}
                     </Button>
                   </Link>
                 </div>

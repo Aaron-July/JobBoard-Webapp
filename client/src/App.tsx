@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/lib/auth-context";
+import "./i18n";
 import NotFound from "@/pages/not-found";
 import LandingPage from "@/pages/landing-page";
 import Jobs from "@/pages/jobs";

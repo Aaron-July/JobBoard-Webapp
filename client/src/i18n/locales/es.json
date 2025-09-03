@@ -1,0 +1,53 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "jobs": "Empleos",
+    "resumeBuilder": "Creador de CV",
+    "aboutUs": "Acerca de",
+    "pricing": "Precios",
+    "contact": "Contacto",
+    "dashboard": "Panel",
+    "postJob": "Publicar Empleo",
+    "profile": "Perfil",
+    "signIn": "Iniciar Sesión",
+    "signUp": "Registrarse",
+    "logout": "Cerrar Sesión",
+    "jobConnect": "JobConnect"
+  },
+  "home": {
+    "heroTitle": "Encuentra tu Trabajo Soñado Hoy",
+    "heroSubtitle": "Conéctate con los mejores empleadores y descubre oportunidades que coincidan con tus habilidades y ambiciones.",
+    "searchPlaceholder": "Buscar empleos, empresas o habilidades...",
+    "searchButton": "Buscar Empleos",
+    "localJobs": "Empleos Locales",
+    "foreignJobs": "Empleos Internacionales",
+    "featuredJobs": "Empleos Destacados",
+    "recentJobs": "Empleos Recientes",
+    "viewAllJobs": "Ver Todos los Empleos",
+    "stats": {
+      "activeJobs": "Empleos Activos",
+      "companies": "Empresas",
+      "jobSeekers": "Buscadores de Empleo",
+      "successfulPlacements": "Colocaciones Exitosas"
+    }
+  },
+  "common": {
+    "loading": "Cargando...",
+    "error": "Ocurrió un error",
+    "tryAgain": "Intentar de Nuevo",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "view": "Ver",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "previous": "Anterior",
+    "search": "Buscar",
+    "filter": "Filtrar",
+    "clear": "Limpiar",
+    "apply": "Aplicar",
+    "submit": "Enviar",
+    "close": "Cerrar"
+  }
+}

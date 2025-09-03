@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/lib/auth-context";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -28,6 +29,7 @@ import Navigation from "@/components/navigation";
 export default function LandingPage() {
   const [, setLocation] = useLocation();
   const { isAuthenticated, user } = useAuth();
+  const { t } = useTranslation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Smooth scrolling function
@@ -79,15 +81,14 @@ export default function LandingPage() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-4xl sm:text-6xl font-bold text-foreground mb-6 leading-tight">
-              Find Your Dream Job or{' '}
+              {t('home.heroTitle')}{' '}
               <span className="text-primary bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
-                Hire Top Talent
+                
               </span>
             </h1>
             
             <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
-              Connect with opportunities that matter. Our AI-powered platform makes job searching 
-              and talent hiring effortless, efficient, and effective.
+              {t('home.heroSubtitle')}
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
@@ -98,7 +99,7 @@ export default function LandingPage() {
                 data-testid="button-browse-jobs"
               >
                 <Search className="w-5 h-5 mr-2" />
-                Browse Jobs
+                {t('nav.jobs')}
               </Button>
               
               <Button 
@@ -109,7 +110,7 @@ export default function LandingPage() {
                 data-testid="button-post-job"
               >
                 <Briefcase className="w-5 h-5 mr-2" />
-                Post a Job
+                {t('nav.postJob')}
               </Button>
             </div>
             
@@ -117,11 +118,11 @@ export default function LandingPage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-3xl mx-auto">
               <div className="text-center">
                 <div className="text-3xl font-bold text-primary mb-2">1000+</div>
-                <div className="text-muted-foreground">Active Jobs</div>
+                <div className="text-muted-foreground">{t('home.stats.activeJobs')}</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-primary mb-2">500+</div>
-                <div className="text-muted-foreground">Companies</div>
+                <div className="text-muted-foreground">{t('home.stats.companies')}</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-primary mb-2">95%</div>

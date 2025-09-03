@@ -1,0 +1,53 @@
+{
+  "nav": {
+    "home": "الرئيسية",
+    "jobs": "الوظائف",
+    "resumeBuilder": "منشئ السيرة الذاتية",
+    "aboutUs": "من نحن",
+    "pricing": "الأسعار",
+    "contact": "اتصل بنا",
+    "dashboard": "لوحة التحكم",
+    "postJob": "نشر وظيفة",
+    "profile": "الملف الشخصي",
+    "signIn": "تسجيل الدخول",
+    "signUp": "إنشاء حساب",
+    "logout": "تسجيل الخروج",
+    "jobConnect": "جوب كونكت"
+  },
+  "home": {
+    "heroTitle": "ابحث عن وظيفة أحلامك اليوم",
+    "heroSubtitle": "تواصل مع أفضل أصحاب العمل واكتشف الفرص التي تتناسب مع مهاراتك وطموحاتك.",
+    "searchPlaceholder": "البحث عن وظائف أو شركات أو مهارات...",
+    "searchButton": "البحث عن وظائف",
+    "localJobs": "الوظائف المحلية",
+    "foreignJobs": "الوظائف الخارجية",
+    "featuredJobs": "الوظائف المميزة",
+    "recentJobs": "الوظائف الحديثة",
+    "viewAllJobs": "عرض جميع الوظائف",
+    "stats": {
+      "activeJobs": "الوظائف النشطة",
+      "companies": "الشركات",
+      "jobSeekers": "الباحثون عن عمل",
+      "successfulPlacements": "التوظيفات الناجحة"
+    }
+  },
+  "common": {
+    "loading": "جاري التحميل...",
+    "error": "حدث خطأ",
+    "tryAgain": "حاول مرة أخرى",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "view": "عرض",
+    "back": "رجوع",
+    "next": "التالي",
+    "previous": "السابق",
+    "search": "بحث",
+    "filter": "تصفية",
+    "clear": "مسح",
+    "apply": "تطبيق",
+    "submit": "إرسال",
+    "close": "إغلاق"
+  }
+}

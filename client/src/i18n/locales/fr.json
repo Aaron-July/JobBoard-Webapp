@@ -1,0 +1,53 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "jobs": "Emplois",
+    "resumeBuilder": "Créateur de CV",
+    "aboutUs": "À Propos",
+    "pricing": "Tarifs",
+    "contact": "Contact",
+    "dashboard": "Tableau de Bord",
+    "postJob": "Publier un Emploi",
+    "profile": "Profil",
+    "signIn": "Se Connecter",
+    "signUp": "S'inscrire",
+    "logout": "Se Déconnecter",
+    "jobConnect": "JobConnect"
+  },
+  "home": {
+    "heroTitle": "Trouvez Votre Emploi de Rêve Aujourd'hui",
+    "heroSubtitle": "Connectez-vous avec les meilleurs employeurs et découvrez des opportunités qui correspondent à vos compétences et ambitions.",
+    "searchPlaceholder": "Rechercher emplois, entreprises, ou compétences...",
+    "searchButton": "Rechercher des Emplois",
+    "localJobs": "Emplois Locaux",
+    "foreignJobs": "Emplois Internationaux",
+    "featuredJobs": "Emplois En Vedette",
+    "recentJobs": "Emplois Récents",
+    "viewAllJobs": "Voir Tous les Emplois",
+    "stats": {
+      "activeJobs": "Emplois Actifs",
+      "companies": "Entreprises",
+      "jobSeekers": "Chercheurs d'Emploi",
+      "successfulPlacements": "Placements Réussis"
+    }
+  },
+  "common": {
+    "loading": "Chargement...",
+    "error": "Une erreur s'est produite",
+    "tryAgain": "Réessayer",
+    "save": "Sauvegarder",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "view": "Voir",
+    "back": "Retour",
+    "next": "Suivant",
+    "previous": "Précédent",
+    "search": "Rechercher",
+    "filter": "Filtrer",
+    "clear": "Effacer",
+    "apply": "Appliquer",
+    "submit": "Soumettre",
+    "close": "Fermer"
+  }
+}

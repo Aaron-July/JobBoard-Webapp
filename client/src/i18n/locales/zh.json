@@ -1,0 +1,53 @@
+{
+  "nav": {
+    "home": "首页",
+    "jobs": "职位",
+    "resumeBuilder": "简历制作",
+    "aboutUs": "关于我们",
+    "pricing": "价格",
+    "contact": "联系我们",
+    "dashboard": "仪表板",
+    "postJob": "发布职位",
+    "profile": "个人资料",
+    "signIn": "登录",
+    "signUp": "注册",
+    "logout": "退出",
+    "jobConnect": "职位连接"
+  },
+  "home": {
+    "heroTitle": "今天找到您的理想工作",
+    "heroSubtitle": "与顶级雇主联系，发现与您的技能和抱负相匹配的机会。",
+    "searchPlaceholder": "搜索工作、公司或技能...",
+    "searchButton": "搜索工作",
+    "localJobs": "本地工作",
+    "foreignJobs": "国外工作",
+    "featuredJobs": "精选工作",
+    "recentJobs": "最新工作",
+    "viewAllJobs": "查看所有工作",
+    "stats": {
+      "activeJobs": "活跃职位",
+      "companies": "公司",
+      "jobSeekers": "求职者",
+      "successfulPlacements": "成功匹配"
+    }
+  },
+  "common": {
+    "loading": "加载中...",
+    "error": "发生错误",
+    "tryAgain": "重试",
+    "save": "保存",
+    "cancel": "取消",
+    "delete": "删除",
+    "edit": "编辑",
+    "view": "查看",
+    "back": "返回",
+    "next": "下一步",
+    "previous": "上一步",
+    "search": "搜索",
+    "filter": "筛选",
+    "clear": "清除",
+    "apply": "应用",
+    "submit": "提交",
+    "close": "关闭"
+  }
+}
