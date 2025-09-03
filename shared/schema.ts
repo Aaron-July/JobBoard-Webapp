@@ -16,6 +16,7 @@ export const jobs = pgTable("jobs", {
   status: text("status").notNull().default("active"), // active, draft, closed
   locationType: text("location_type").notNull().default("local"), // local, foreign
   isPremium: text("is_premium").notNull().default("false"), // "true" or "false" for premium jobs
+  applyLink: text("apply_link"), // URL to apply for the job
   postedDate: timestamp("posted_date").defaultNow(),
   employerId: varchar("employer_id").notNull(),
 });

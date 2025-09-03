@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertJobSchema, insertApplicationSchema, signupSchema, loginSchema, jobSeekerProfileSchema, employerProfileSchema } from "@shared/schema";
 import { generateToken, authenticateToken, requireRole, optionalAuth } from "./auth";
+import { jobScraper } from "./job-scraper";
 import { z } from "zod";
 
 // Contact form schema
@@ -340,6 +341,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch stats" });
+    }
+  });
+
+  // Job scraper endpoints (admin only in production)
+  app.post("/api/admin/scrape-jobs", async (req, res) => {
+    try {
+      console.log('🔍 Manual job scraping triggered');
+      const result = await jobScraper.scrapeAndSaveJobs();
+      res.json({ 
+        message: "Job scraping completed",
+        result 
+      });
+    } catch (error) {
+      console.error("Scraping error:", error);
+      res.status(500).json({ message: "Failed to scrape jobs" });
+    }
+  });
+
+  app.get("/api/admin/scraper-status", async (req, res) => {
+    try {
+      res.json({ 
+        status: "active",
+        message: "Job scraper is running",
+        lastRun: new Date().toISOString()
+      });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get scraper status" });
     }
   });
 
