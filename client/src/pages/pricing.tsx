@@ -363,42 +363,38 @@ export default function Pricing() {
       <section className="py-20 bg-muted/30">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-foreground mb-4">Frequently Asked Questions</h2>
+            <h2 className="text-3xl font-bold text-foreground mb-4">{t('pricing.faq.title')}</h2>
             <p className="text-xl text-muted-foreground">
-              Get answers to common questions about our pricing and features.
+              {t('pricing.faq.subtitle')}
             </p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
-              <h3 className="text-lg font-semibold text-foreground mb-3">Can I change plans anytime?</h3>
+              <h3 className="text-lg font-semibold text-foreground mb-3">{t('pricing.faq.q1.question')}</h3>
               <p className="text-muted-foreground">
-                Yes! You can upgrade, downgrade, or cancel your subscription at any time. 
-                Changes take effect at the next billing cycle.
+                {t('pricing.faq.q1.answer')}
               </p>
             </div>
             
             <div>
-              <h3 className="text-lg font-semibold text-foreground mb-3">Is there a free trial?</h3>
+              <h3 className="text-lg font-semibold text-foreground mb-3">{t('pricing.faq.q2.question')}</h3>
               <p className="text-muted-foreground">
-                Job seekers can use our Free plan indefinitely. Employers get a 14-day free trial 
-                of our Pro plan to test all premium features.
+                {t('pricing.faq.q2.answer')}
               </p>
             </div>
             
             <div>
-              <h3 className="text-lg font-semibold text-foreground mb-3">What payment methods do you accept?</h3>
+              <h3 className="text-lg font-semibold text-foreground mb-3">{t('pricing.faq.q3.question')}</h3>
               <p className="text-muted-foreground">
-                We accept all major credit cards, PayPal, and bank transfers for Enterprise plans. 
-                All transactions are secure and encrypted.
+                {t('pricing.faq.q3.answer')}
               </p>
             </div>
             
             <div>
-              <h3 className="text-lg font-semibold text-foreground mb-3">Do you offer refunds?</h3>
+              <h3 className="text-lg font-semibold text-foreground mb-3">{t('pricing.faq.q4.question')}</h3>
               <p className="text-muted-foreground">
-                Yes, we offer a 30-day money-back guarantee for all paid plans. 
-                If you're not satisfied, we'll provide a full refund.
+                {t('pricing.faq.q4.answer')}
               </p>
             </div>
           </div>

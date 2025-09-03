@@ -52,7 +52,22 @@
     },
     "testimonials": {
       "title": "What Our Users Say",
-      "subtitle": "Hear from job seekers and employers who have found success through our platform."
+      "subtitle": "Hear from job seekers and employers who have found success through our platform.",
+      "testimonial1": {
+        "quote": "JobConnect made my job search incredibly easy. The AI recommendations were spot-on, and I found my dream job within two weeks!",
+        "name": "Sarah Johnson",
+        "role": "Software Developer"
+      },
+      "testimonial2": {
+        "quote": "As an employer, this platform has been a game-changer. We've hired 5 amazing candidates and the quality of applicants is outstanding.",
+        "name": "Mike Chen",
+        "role": "HR Director"
+      },
+      "testimonial3": {
+        "quote": "The resume builder feature saved me hours. Professional-looking resume generated in minutes with perfect formatting!",
+        "name": "Alex Thompson",
+        "role": "Marketing Manager"
+      }
     },
     "cta": {
       "title": "Ready to Get Started?",
@@ -237,7 +252,27 @@
       "popular": "Most Popular"
     },
     "getStarted": "Get Started",
-    "choosePlan": "Choose Plan"
+    "choosePlan": "Choose Plan",
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "subtitle": "Get answers to common questions about our pricing and features.",
+      "q1": {
+        "question": "Can I change plans anytime?",
+        "answer": "Yes! You can upgrade, downgrade, or cancel your subscription at any time. Changes take effect at the next billing cycle."
+      },
+      "q2": {
+        "question": "Is there a free trial?",
+        "answer": "Job seekers can use our Free plan indefinitely. Employers get a 14-day free trial of our Pro plan to test all premium features."
+      },
+      "q3": {
+        "question": "What payment methods do you accept?",
+        "answer": "We accept all major credit cards, PayPal, and bank transfers for Enterprise plans. All transactions are secure and encrypted."
+      },
+      "q4": {
+        "question": "Do you offer refunds?",
+        "answer": "Yes, we offer a 30-day money-back guarantee for all paid plans. If you're not satisfied, we'll provide a full refund."
+      }
+    }
   },
   "aboutUs": {
     "title": "About JobConnect",
@@ -247,9 +282,37 @@
     "vision": "Our Vision",
     "visionText": "To become the world's most trusted career platform, where AI-powered matching creates perfect synergies between talent and opportunity. We envision a future where job searching is seamless, hiring is efficient, and career growth is accessible to all.",
     "story": "Our Story",
-    "storyText": "Founded with the vision of making job searching more efficient and accessible, JobConnect bridges the gap between job seekers and employers globally.",
+    "storyText": "JobConnect was born from a simple frustration: the job search process was broken. Our founders, Sarah and Michael, experienced firsthand how difficult it was to find the right opportunities and connect with the right people. In 2023, they decided to build something better. Starting in a small coffee shop in San Francisco, they created the first version of JobConnect with a clear goal: make job searching and hiring more human, more intelligent, and more effective. What started as a weekend project quickly grew into a mission. We assembled a team of passionate individuals who shared our vision of transforming the employment landscape through technology and genuine care for user experience. Today, we're proud to serve thousands of job seekers and hundreds of companies, facilitating meaningful career connections every day. Our journey is just beginning, and we're excited to continue building the future of work.",
     "values": "Our Values",
-    "valuesText": "We believe in transparency, innovation, and creating meaningful connections that advance careers and build stronger organizations."
+    "valuesText": "We believe in transparency, innovation, and creating meaningful connections that advance careers and build stronger organizations.",
+    "teamTitle": "Meet Our Team",
+    "teamSubtitle": "The passionate individuals working every day to revolutionize how people find careers and companies discover talent.",
+    "team": {
+      "sarah": {
+        "name": "Sarah Johnson",
+        "role": "Co-Founder & CEO",
+        "bio": "Former VP of Engineering at a Fortune 500 company. Sarah brings 12+ years of experience in building scalable platforms and leading high-performing teams.",
+        "initials": "SJ"
+      },
+      "michael": {
+        "name": "Michael Chen",
+        "role": "Co-Founder & CTO",
+        "bio": "Ex-Google engineer with expertise in AI/ML and distributed systems. Michael leads our technical vision and product development.",
+        "initials": "MC"
+      },
+      "emily": {
+        "name": "Emily Rodriguez",
+        "role": "Head of Design",
+        "bio": "Award-winning UX designer from Airbnb. Emily ensures our platform is intuitive, accessible, and delightful for all users.",
+        "initials": "ER"
+      },
+      "david": {
+        "name": "David Kim",
+        "role": "Head of Growth",
+        "bio": "Former marketing director at LinkedIn. David drives our user acquisition and helps connect more people with their dream careers.",
+        "initials": "DK"
+      }
+    }
   },
   "subscription": {
     "title": "Upgrade to Premium",

@@ -309,15 +309,15 @@ export default function LandingPage() {
                   </div>
                 </div>
                 <p className="text-muted-foreground mb-6 leading-relaxed">
-                  "JobConnect made my job search incredibly easy. The AI recommendations were spot-on, and I found my dream job within two weeks!"
+                  "{t('home.testimonials.testimonial1.quote')}"
                 </p>
                 <div className="flex items-center">
                   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center mr-3">
                     <Users className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <div className="font-semibold text-foreground">Sarah Johnson</div>
-                    <div className="text-sm text-muted-foreground">Software Developer</div>
+                    <div className="font-semibold text-foreground">{t('home.testimonials.testimonial1.name')}</div>
+                    <div className="text-sm text-muted-foreground">{t('home.testimonials.testimonial1.role')}</div>
                   </div>
                 </div>
               </CardContent>
@@ -334,15 +334,15 @@ export default function LandingPage() {
                   </div>
                 </div>
                 <p className="text-muted-foreground mb-6 leading-relaxed">
-                  "As an employer, this platform has been a game-changer. We've hired 5 amazing candidates and the quality of applicants is outstanding."
+                  "{t('home.testimonials.testimonial2.quote')}"
                 </p>
                 <div className="flex items-center">
                   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-accent/20 to-accent/10 flex items-center justify-center mr-3">
                     <Award className="w-5 h-5 text-accent" />
                   </div>
                   <div>
-                    <div className="font-semibold text-foreground">Mike Chen</div>
-                    <div className="text-sm text-muted-foreground">HR Director, TechCorp</div>
+                    <div className="font-semibold text-foreground">{t('home.testimonials.testimonial2.name')}</div>
+                    <div className="text-sm text-muted-foreground">{t('home.testimonials.testimonial2.role')}</div>
                   </div>
                 </div>
               </CardContent>
@@ -359,15 +359,15 @@ export default function LandingPage() {
                   </div>
                 </div>
                 <p className="text-muted-foreground mb-6 leading-relaxed">
-                  "The application tracking feature is brilliant! I can manage all my job applications in one place and never miss any updates."
+                  "{t('home.testimonials.testimonial3.quote')}"
                 </p>
                 <div className="flex items-center">
                   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-green-500/20 to-green-500/10 flex items-center justify-center mr-3">
                     <Target className="w-5 h-5 text-green-500" />
                   </div>
                   <div>
-                    <div className="font-semibold text-foreground">Emily Rodriguez</div>
-                    <div className="text-sm text-muted-foreground">Marketing Manager</div>
+                    <div className="font-semibold text-foreground">{t('home.testimonials.testimonial3.name')}</div>
+                    <div className="text-sm text-muted-foreground">{t('home.testimonials.testimonial3.role')}</div>
                   </div>
                 </div>
               </CardContent>

@@ -58,34 +58,34 @@ export default function AboutUs() {
 
   const teamMembers = [
     {
-      name: "Sarah Johnson",
-      role: "CEO & Co-Founder",
-      bio: "Former tech recruiter with 10+ years of experience in talent acquisition and career development.",
-      initials: "SJ",
+      name: t('aboutUs.team.sarah.name'),
+      role: t('aboutUs.team.sarah.role'),
+      bio: t('aboutUs.team.sarah.bio'),
+      initials: t('aboutUs.team.sarah.initials'),
       email: "sarah@jobconnect.com",
       linkedin: "#"
     },
     {
-      name: "Michael Chen",
-      role: "CTO & Co-Founder",
-      bio: "Full-stack developer and AI enthusiast, passionate about building technology that connects people.",
-      initials: "MC",
+      name: t('aboutUs.team.michael.name'),
+      role: t('aboutUs.team.michael.role'),
+      bio: t('aboutUs.team.michael.bio'),
+      initials: t('aboutUs.team.michael.initials'),
       email: "michael@jobconnect.com",
       linkedin: "#"
     },
     {
-      name: "Emily Rodriguez",
-      role: "Head of Product",
-      bio: "UX designer and product strategist focused on creating intuitive experiences for job seekers.",
-      initials: "ER",
+      name: t('aboutUs.team.emily.name'),
+      role: t('aboutUs.team.emily.role'),
+      bio: t('aboutUs.team.emily.bio'),
+      initials: t('aboutUs.team.emily.initials'),
       email: "emily@jobconnect.com",
       linkedin: "#"
     },
     {
-      name: "David Kim",
-      role: "Head of Engineering",
-      bio: "Software architect with expertise in scalable systems and machine learning algorithms.",
-      initials: "DK",
+      name: t('aboutUs.team.david.name'),
+      role: t('aboutUs.team.david.role'),
+      bio: t('aboutUs.team.david.bio'),
+      initials: t('aboutUs.team.david.initials'),
       email: "david@jobconnect.com",
       linkedin: "#"
     }
@@ -172,28 +172,8 @@ export default function AboutUs() {
           </div>
           
           <div className="prose prose-lg max-w-none text-muted-foreground leading-relaxed">
-            <p className="text-lg mb-6">
-              JobConnect was born from a simple frustration: the job search process was broken. 
-              Our founders, Sarah and Michael, experienced firsthand how difficult it was to find 
-              the right opportunities and connect with the right people.
-            </p>
-            
-            <p className="text-lg mb-6">
-              In 2023, they decided to build something better. Starting in a small coffee shop in 
-              San Francisco, they created the first version of JobConnect with a clear goal: 
-              make job searching and hiring more human, more intelligent, and more effective.
-            </p>
-            
-            <p className="text-lg mb-6">
-              What started as a weekend project quickly grew into a mission. We assembled a team 
-              of passionate individuals who shared our vision of transforming the employment 
-              landscape through technology and genuine care for user experience.
-            </p>
-            
             <p className="text-lg">
-              Today, we're proud to serve thousands of job seekers and hundreds of companies, 
-              facilitating meaningful career connections every day. Our journey is just beginning, 
-              and we're excited to continue building the future of work.
+              {t('aboutUs.storyText')}
             </p>
           </div>
         </div>
@@ -203,9 +183,9 @@ export default function AboutUs() {
       <section className="py-20 bg-muted/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">Meet Our Team</h2>
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">{t('aboutUs.teamTitle')}</h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              The passionate individuals working every day to revolutionize how people find careers and companies discover talent.
+              {t('aboutUs.teamSubtitle')}
             </p>
           </div>
           
