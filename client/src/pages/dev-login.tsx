@@ -38,8 +38,7 @@ export default function DevLogin() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          username: data.password, // Use password as username for backward compatibility
-          password: data.password,
+          password: data.password, // Legacy authentication - password only
         }),
       });
       
