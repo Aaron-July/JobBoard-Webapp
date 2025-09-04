@@ -145,7 +145,20 @@
     }
   },
   "pricing": {
+    "title": "プランを選択",
+    "subtitle": "あなたのキャリアの旅を加速させる完璧なプランを見つけましょう",
     "monthly": "/月額",
+    "noSetupFees": "初期費用なし",
+    "cancelAnytime": "いつでもキャンセル可能",
+    "dayGuarantee": "30日間返金保証",
+    "jobSeekers": "求職者",
+    "employers": "雇用主",
+    "plansForJobSeekers": "求職者向けプラン",
+    "seekersSubtitle": "次の機会を見つけるために必要なすべて",
+    "mostPopular": "最も人気",
+    "plansForEmployers": "雇用主向けプラン", 
+    "employersSubtitle": "最高の人材を見つけて採用するための強力なツール",
+    "contactUs": "お問い合わせ",
     "features": {
       "unlimitedApplications": "無制限の求人応募",
       "aiRecommendations": "AIパワード求人推薦",
@@ -157,6 +170,52 @@
       "interviewScheduling": "面接スケジュールツール",
       "advancedFilters": "高度な検索フィルター",
       "careerInsights": "キャリア洞察・トレンド"
+    },
+    "employerPlans": {
+      "starter": {
+        "name": "スターター",
+        "price": "¥9,900",
+        "description": "小規模チームやスタートアップに最適",
+        "buttonText": "始める"
+      },
+      "pro": {
+        "name": "プロフェッショナル",
+        "price": "¥19,900", 
+        "description": "成長企業向けの高度な採用ツール",
+        "buttonText": "無料トライアル開始"
+      },
+      "enterprise": {
+        "name": "エンタープライズ",
+        "price": "カスタム",
+        "description": "大規模組織向けのカスタマイズソリューション",
+        "buttonText": "営業に連絡"
+      }
+    },
+    "faq": {
+      "title": "よくある質問",
+      "subtitle": "ご質問がありますか？回答をご用意しています",
+      "q1": {
+        "question": "プランはいつでも変更できますか？",
+        "answer": "はい、いつでもプランのアップグレード、ダウングレード、キャンセルが可能です。変更は即座に反映されます。"
+      },
+      "q2": {
+        "question": "返金制度はありますか？",
+        "answer": "すべての有料プランに30日間の返金保証があります。質問は一切ありません。"
+      },
+      "q3": {
+        "question": "私のデータは安全ですか？",
+        "answer": "はい、業界標準の暗号化とセキュリティ対策を使用してデータを保護しています。"
+      },
+      "q4": {
+        "question": "請求はどのように行われますか？",
+        "answer": "選択したプランに応じて月額または年額で請求されます。すべての請求は自動で安全です。"
+      }
+    },
+    "cta": {
+      "title": "始める準備はできましたか？",
+      "subtitle": "理想の仕事を見つけた何千ものプロフェッショナルに参加しましょう",
+      "startJobSearching": "求職を開始",
+      "startHiring": "採用を開始"
     }
   },
   "subscription": {
