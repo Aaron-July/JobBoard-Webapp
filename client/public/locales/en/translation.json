@@ -68,6 +68,44 @@
       "button": "Get Started Now"
     }
   },
+  "resumeBuilder": {
+    "title": "AI Resume Builder",
+    "subtitle": "Create a professional resume in minutes using the power of artificial intelligence. Just fill in your details and let AI craft the perfect resume for you.",
+    "formTitle": "Build Your Resume",
+    "formSubtitle": "Fill in your information below and our AI will generate a professional resume for you.",
+    "sections": {
+      "personalInfo": "Personal Information",
+      "careerObjective": "Career Objective",
+      "workExperience": "Work Experience",
+      "education": "Education",
+      "skills": "Skills"
+    },
+    "form": {
+      "fullName": "Full Name",
+      "fullNamePlaceholder": "John Doe",
+      "email": "Email Address",
+      "emailPlaceholder": "john@example.com",
+      "phone": "Phone Number",
+      "phonePlaceholder": "+1 (555) 123-4567",
+      "careerObjective": "Career Objective",
+      "careerObjectivePlaceholder": "Describe your career goals and what you're looking for in your next role...",
+      "workExperience": "Work Experience",
+      "workExperiencePlaceholder": "List your previous jobs, responsibilities, and achievements...",
+      "education": "Education",
+      "educationPlaceholder": "List your educational background, degrees, and certifications...",
+      "additionalSkills": "Additional Skills",
+      "additionalSkillsPlaceholder": "Enter additional skills separated by commas",
+      "addSkillPlaceholder": "Add a skill",
+      "addButton": "Add",
+      "generateButton": "Generate Resume"
+    },
+    "preview": {
+      "title": "Resume Preview",
+      "subtitle": "Your generated resume will appear here",
+      "noResumeTitle": "No Resume Generated Yet",
+      "noResumeDesc": "Fill out the form on the left and click 'Generate Resume' to see your AI-crafted resume here."
+    }
+  },
   "jobs": {
     "title": "Find Your Next Job",
     "subtitle": "Discover amazing opportunities",

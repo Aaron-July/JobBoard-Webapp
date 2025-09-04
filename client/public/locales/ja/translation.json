@@ -68,6 +68,44 @@
       "button": "今すぐ始める"
     }
   },
+  "resumeBuilder": {
+    "title": "AI履歴書作成",
+    "subtitle": "人工知能の力を使って、数分でプロフェッショナルな履歴書を作成しましょう。詳細を入力するだけで、AIが完璧な履歴書を作成します。",
+    "formTitle": "履歴書を作成",
+    "formSubtitle": "以下の情報を入力すると、AIがプロフェッショナルな履歴書を生成します。",
+    "sections": {
+      "personalInfo": "個人情報",
+      "careerObjective": "キャリア目標",
+      "workExperience": "職歴",
+      "education": "学歴",
+      "skills": "スキル"
+    },
+    "form": {
+      "fullName": "氏名",
+      "fullNamePlaceholder": "山田 太郎",
+      "email": "メールアドレス",
+      "emailPlaceholder": "yamada@example.com",
+      "phone": "電話番号",
+      "phonePlaceholder": "090-1234-5678",
+      "careerObjective": "キャリア目標",
+      "careerObjectivePlaceholder": "キャリア目標と次の役職で求めることを記述してください...",
+      "workExperience": "職歴",
+      "workExperiencePlaceholder": "これまでの職歴、責任、実績をリストアップしてください...",
+      "education": "学歴",
+      "educationPlaceholder": "学歴、学位、資格をリストアップしてください...",
+      "additionalSkills": "追加スキル",
+      "additionalSkillsPlaceholder": "追加のスキルをカンマ区切りで入力してください",
+      "addSkillPlaceholder": "スキルを追加",
+      "addButton": "追加",
+      "generateButton": "履歴書を生成"
+    },
+    "preview": {
+      "title": "履歴書プレビュー",
+      "subtitle": "生成された履歴書がここに表示されます",
+      "noResumeTitle": "まだ履歴書が生成されていません",
+      "noResumeDesc": "左側のフォームに入力して「履歴書を生成」をクリックすると、AI作成の履歴書がここに表示されます。"
+    }
+  },
   "jobs": {
     "title": "次の仕事を見つけよう",
     "subtitle": "理想の求人を見つけよう",
