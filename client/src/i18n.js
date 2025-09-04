@@ -8,8 +8,7 @@ const detectionOptions = {
   order: ['localStorage', 'navigator'],
   lookupLocalStorage: 'language',
   caches: ['localStorage'],
-  excludeCacheFor: ['cimode'],
-  checkWhitelist: true
+  excludeCacheFor: ['cimode']
 };
 
 i18n
@@ -19,8 +18,8 @@ i18n
   .init({
     detection: detectionOptions,
     fallbackLng: 'en',
-    whitelist: ['en', 'ja'],
-    debug: false,
+    supportedLngs: ['en', 'ja'],
+    debug: true,
     backend: {
       loadPath: '/locales/{{lng}}/translation.json'
     },
