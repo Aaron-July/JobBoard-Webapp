@@ -10,22 +10,25 @@
     "title": "Find Your Next Job",
     "searchPlaceholder": "Search jobs...",
     "locationPlaceholder": "Location",
+    "filters": "Filters",
+    "jobType": "Employment Type", 
+    "experienceLevel": "Experience Level",
+    "salaryRange": "Salary Range",
+    "clearFilters": "Clear Filters",
+    "requiredSkills": "Required Skills",
+    "posted": "Posted",
+    "applyNow": "Apply Now",
+    "any": "Any",
+    "level": "Level",
+    "more": "more",
     "filters": {
-      "employmentType": "Employment Type",
       "fullTime": "Full Time",
       "partTime": "Part Time", 
       "contract": "Contract",
       "remote": "Remote",
-      "experienceLevel": "Experience Level",
       "entry": "Entry Level",
       "mid": "Mid Level",
-      "senior": "Senior Level",
-      "salaryRange": "Salary Range"
-    },
-    "details": {
-      "description": "Description",
-      "requirements": "Requirements",
-      "applyNow": "Apply Now"
+      "senior": "Senior Level"
     }
   }
 }

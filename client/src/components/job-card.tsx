@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { useLocation } from "wouter";
+import { useTranslation } from "react-i18next";
 
 interface JobCardProps {
   job: Job;
@@ -12,6 +13,7 @@ interface JobCardProps {
 
 export default function JobCard({ job, onApply }: JobCardProps) {
   const [, setLocation] = useLocation();
+  const { t } = useTranslation();
   const getExperienceBadgeColor = (level: string) => {
     switch (level.toLowerCase()) {
       case 'entry': return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300';
@@ -83,12 +85,12 @@ export default function JobCard({ job, onApply }: JobCardProps) {
           <div className="flex items-center space-x-2">
             <Badge className={getTypeBadgeColor(job.type)} data-testid={`badge-type-${job.id}`}>
               <Clock className="w-3 h-3 mr-1" />
-              {job.type.charAt(0).toUpperCase() + job.type.slice(1)}
+              {t(`jobs.filters.${job.type.replace('-', '')}`)}
             </Badge>
           </div>
           <div className="flex items-center space-x-2">
             <Badge className={getExperienceBadgeColor(job.experienceLevel)} data-testid={`badge-experience-${job.id}`}>
-              {job.experienceLevel.charAt(0).toUpperCase() + job.experienceLevel.slice(1)} Level
+              {t(`jobs.filters.${job.experienceLevel}`)} {t('jobs.level')}
             </Badge>
           </div>
         </div>
@@ -108,7 +110,7 @@ export default function JobCard({ job, onApply }: JobCardProps) {
 
         {/* Skills */}
         <div className="space-y-2">
-          <h4 className="text-sm font-medium text-foreground">Required Skills</h4>
+          <h4 className="text-sm font-medium text-foreground">{t('jobs.requiredSkills')}</h4>
           <div className="flex flex-wrap gap-2">
             {(job.requiredSkills || []).slice(0, 6).map((skill, index) => (
               <Badge 
@@ -122,7 +124,7 @@ export default function JobCard({ job, onApply }: JobCardProps) {
             ))}
             {(job.requiredSkills || []).length > 6 && (
               <Badge variant="outline" className="text-xs">
-                +{(job.requiredSkills || []).length - 6} more
+                +{(job.requiredSkills || []).length - 6} {t('jobs.more')}
               </Badge>
             )}
           </div>
@@ -132,7 +134,7 @@ export default function JobCard({ job, onApply }: JobCardProps) {
         {job.postedDate && (
           <div className="flex items-center space-x-2 text-xs text-muted-foreground">
             <Calendar className="w-3 h-3" />
-            <span>Posted {new Date(job.postedDate).toLocaleDateString()}</span>
+            <span>{t('jobs.posted')} {new Date(job.postedDate).toLocaleDateString()}</span>
           </div>
         )}
 
@@ -143,7 +145,7 @@ export default function JobCard({ job, onApply }: JobCardProps) {
             className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-medium py-2.5 rounded-lg transition-all hover:shadow-md"
             data-testid={`button-apply-${job.id}`}
           >
-            Apply Now
+            {t('jobs.applyNow')}
           </Button>
         </div>
       </CardContent>
