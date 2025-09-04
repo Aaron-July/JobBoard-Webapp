@@ -114,7 +114,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         maxAge: 24 * 60 * 60 * 1000, // 24 hours
-        sameSite: 'strict'
+        sameSite: 'lax', // Change from 'strict' to 'lax' to allow redirects
+        path: '/' // Ensure cookie is available site-wide
       });
 
       res.json({ 
