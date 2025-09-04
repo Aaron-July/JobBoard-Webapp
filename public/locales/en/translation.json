@@ -60,5 +60,33 @@
     },
     "startSubscription": "Start Premium Subscription",
     "maybeLater": "Maybe Later"
+  },
+  "nav": {
+    "jobConnect": "JobConnect"
+  },
+  "footer": {
+    "companyDescription": "The leading platform for connecting talent with opportunity. Find your next career move or discover your next hire.",
+    "followUs": "Follow Us",
+    "forJobSeekers": "For Job Seekers",
+    "browseJobs": "Browse Jobs",
+    "remoteJobs": "Remote Jobs",
+    "resumeBuilder": "Resume Builder",
+    "dashboard": "Dashboard",
+    "profile": "Profile",
+    "forEmployers": "For Employers",
+    "postJobs": "Post Jobs",
+    "findCandidates": "Find Candidates",
+    "employerPricing": "Employer Pricing",
+    "employerAnalytics": "Analytics",
+    "company": "Company",
+    "aboutUs": "About Us",
+    "contact": "Contact",
+    "pricing": "Pricing",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "allRightsReserved": "All rights reserved.",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service",
+    "cookiePolicy": "Cookie Policy"
   }
 }

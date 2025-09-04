@@ -60,5 +60,33 @@
     },
     "startSubscription": "プレミアムサブスクリプション開始",
     "maybeLater": "後で"
+  },
+  "nav": {
+    "jobConnect": "JobConnect"
+  },
+  "footer": {
+    "companyDescription": "才能と機会をつなぐ主要なプラットフォーム。次のキャリアムーブを見つけるか、次の採用を発見してください。",
+    "followUs": "フォローする",
+    "forJobSeekers": "求職者向け",
+    "browseJobs": "求人を閲覧",
+    "remoteJobs": "リモート求人",
+    "resumeBuilder": "履歴書作成",
+    "dashboard": "ダッシュボード", 
+    "profile": "プロフィール",
+    "forEmployers": "雇用主向け",
+    "postJobs": "求人投稿",
+    "findCandidates": "候補者を探す",
+    "employerPricing": "雇用主向け料金",
+    "employerAnalytics": "分析ダッシュボード",
+    "company": "会社",
+    "aboutUs": "会社概要",
+    "contact": "お問い合わせ",
+    "pricing": "料金",
+    "privacy": "プライバシー",
+    "terms": "利用規約",
+    "allRightsReserved": "すべての権利を保有しています。",
+    "privacyPolicy": "プライバシーポリシー",
+    "termsOfService": "利用規約",
+    "cookiePolicy": "クッキーポリシー"
   }
 }
