@@ -85,12 +85,27 @@ export default function JobCard({ job, onApply }: JobCardProps) {
           <div className="flex items-center space-x-2">
             <Badge className={getTypeBadgeColor(job.type)} data-testid={`badge-type-${job.id}`}>
               <Clock className="w-3 h-3 mr-1" />
-              {t(`jobs.filters.${job.type.replace('-', '')}`)}
+              {(() => {
+                const typeMap: Record<string, string> = {
+                  'full-time': 'jobs.filters.fullTime',
+                  'part-time': 'jobs.filters.partTime',
+                  'contract': 'jobs.filters.contract',
+                  'remote': 'jobs.filters.remote'
+                };
+                return t(typeMap[job.type] || job.type);
+              })()}
             </Badge>
           </div>
           <div className="flex items-center space-x-2">
             <Badge className={getExperienceBadgeColor(job.experienceLevel)} data-testid={`badge-experience-${job.id}`}>
-              {t(`jobs.filters.${job.experienceLevel}`)} {t('jobs.level')}
+              {(() => {
+                const levelMap: Record<string, string> = {
+                  'entry': 'jobs.filters.entry',
+                  'mid': 'jobs.filters.mid',
+                  'senior': 'jobs.filters.senior'
+                };
+                return t(levelMap[job.experienceLevel] || job.experienceLevel);
+              })()} {t('jobs.level')}
             </Badge>
           </div>
         </div>

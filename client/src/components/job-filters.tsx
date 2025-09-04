@@ -58,7 +58,7 @@ export default function JobFilters({ onFiltersChange }: JobFiltersProps) {
   return (
     <aside className="lg:w-64 flex-shrink-0">
       <div className="bg-card rounded-lg shadow-sm border border-border p-6 sticky top-24">
-        <h3 className="text-lg font-semibold text-foreground mb-4">{t('jobs.filters')}</h3>
+        <h3 className="text-lg font-semibold text-foreground mb-4">{t('jobs.filtersLabel')}</h3>
         
         {/* Job Type Filter */}
         <div className="mb-6">
