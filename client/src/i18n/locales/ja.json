@@ -1,235 +1,98 @@
 {
-  "nav": {
-    "home": "ホーム",
-    "jobs": "求人",
-    "resumeBuilder": "履歴書作成",
-    "aboutUs": "会社概要",
-    "pricing": "料金プラン",
-    "contact": "お問い合わせ",
-    "dashboard": "ダッシュボード",
-    "postJob": "求人投稿",
-    "profile": "プロフィール",
-    "signIn": "ログイン",
-    "signUp": "新規登録",
-    "logout": "ログアウト",
-    "jobConnect": "ジョブコネクト"
-  },
-  "home": {
-    "heroTitle": "理想の仕事を今日見つけよう",
-    "heroSubtitle": "一流企業と繋がり、あなたのスキルと野心にマッチした機会を発見しましょう。",
-    "searchPlaceholder": "求人、企業、スキルを検索...",
-    "searchButton": "求人を検索",
-    "localJobs": "国内求人",
-    "foreignJobs": "海外求人",
-    "featuredJobs": "おすすめ求人",
-    "recentJobs": "新着求人",
-    "viewAllJobs": "すべての求人を見る",
-    "stats": {
-      "activeJobs": "アクティブ求人数",
-      "companies": "企業数",
-      "jobSeekers": "求職者数",
-      "successfulPlacements": "成功事例数"
-    }
-  },
-  "jobs": {
-    "title": "求人を検索",
-    "subtitle": "あなたのスキルとキャリア目標にマッチした機会を発見",
-    "searchPlaceholder": "職種、企業名、キーワードで検索...",
-    "locationPlaceholder": "勤務地",
-    "filters": {
-      "type": "雇用形態",
-      "experience": "経験レベル",
-      "all": "すべて",
-      "fullTime": "正社員",
-      "partTime": "アルバイト",
-      "contract": "契約社員",
-      "remote": "リモート",
-      "entry": "新卒・第二新卒",
-      "mid": "中堅",
-      "senior": "シニア",
-      "executive": "エグゼクティブ"
-    },
-    "noResults": "該当する求人がありません",
-    "noResultsDesc": "検索条件を調整するか、すべての求人をご覧ください。",
-    "premium": "プレミアム",
-    "apply": "今すぐ応募",
-    "viewDetails": "詳細を見る",
-    "postedOn": "投稿日",
-    "company": "企業名",
-    "location": "勤務地",
-    "type": "雇用形態",
-    "experience": "経験",
-    "salary": "給与",
-    "skills": "必要スキル",
-    "description": "仕事内容"
-  },
-  "resumeBuilder": {
-    "title": "AI履歴書作成",
-    "subtitle": "AI技術を使って数分でプロフェッショナルな履歴書を作成。詳細を入力するだけで、AIが完璧な履歴書を作成します。",
-    "form": {
-      "personalInfo": "個人情報",
-      "fullName": "氏名",
-      "fullNamePlaceholder": "田中太郎",
-      "email": "メールアドレス",
-      "emailPlaceholder": "tanaka@example.com",
-      "phone": "電話番号",
-      "phonePlaceholder": "090-1234-5678",
-      "careerObjective": "志望動機",
-      "careerObjectivePlaceholder": "キャリア目標と達成したいことを記述してください...",
-      "workExperience": "職歴",
-      "workExperiencePlaceholder": "これまでの職歴、担当業務、実績を記載してください...",
-      "education": "学歴",
-      "educationPlaceholder": "学歴、学位、資格を記載してください...",
-      "skills": "スキル",
-      "addSkill": "追加",
-      "addSkillPlaceholder": "スキルを追加 (例: JavaScript, Python)",
-      "additionalSkills": "その他のスキル（任意）",
-      "additionalSkillsPlaceholder": "追加のスキル、ツール、技術...",
-      "generateButton": "AI履歴書を生成",
-      "generating": "履歴書を生成中..."
-    },
-    "preview": {
-      "title": "履歴書プレビュー",
-      "subtitle": "AI生成されたプロの履歴書がここに表示されます",
-      "noResume": "履歴書がまだ生成されていません",
-      "noResumeDesc": "情報を入力し、「AI履歴書を生成」をクリックしてプロの履歴書を作成してください。",
-      "downloadPdf": "PDFをダウンロード"
-    },
-    "messages": {
-      "success": "履歴書が正常に生成されました！",
-      "successDesc": "AIによってプロの履歴書が作成されました。",
-      "error": "生成に失敗しました",
-      "errorDesc": "履歴書の生成に失敗しました。もう一度お試しください。",
-      "pdfSuccess": "PDFがダウンロードされました！",
-      "pdfSuccessDesc": "履歴書がPDFファイルとして保存されました。",
-      "pdfError": "ダウンロードに失敗しました",
-      "pdfErrorDesc": "PDFの生成に失敗しました。もう一度お試しください。",
-      "missingFields": "必須項目が不足しています：氏名、メールアドレス、電話番号は必須です"
-    }
-  },
-  "auth": {
-    "login": {
-      "title": "おかえりなさい",
-      "subtitle": "アカウントにサインインして続行",
-      "email": "メールアドレス",
-      "password": "パスワード",
-      "signInButton": "サインイン",
-      "noAccount": "アカウントをお持ちでない方",
-      "signUpLink": "こちらから登録",
-      "success": "ログインに成功しました！",
-      "error": "ログインに失敗しました。認証情報を確認してください。"
-    },
-    "signup": {
-      "title": "アカウント作成",
-      "subtitle": "数千人の求職者と雇用主に参加",
-      "name": "氏名",
-      "email": "メールアドレス",
-      "password": "パスワード",
-      "confirmPassword": "パスワード確認",
-      "role": "登録者区分",
-      "jobSeeker": "求職者",
-      "employer": "雇用主",
-      "company": "会社名（雇用主の場合）",
-      "signUpButton": "アカウント作成",
-      "hasAccount": "既にアカウントをお持ちの方",
-      "signInLink": "こちらからサインイン",
-      "success": "アカウントが正常に作成されました！",
-      "error": "登録に失敗しました。もう一度お試しください。"
-    }
-  },
-  "profile": {
-    "title": "マイプロフィール",
-    "personalInfo": "個人情報",
-    "updateButton": "プロフィールを更新",
-    "success": "プロフィールが正常に更新されました！",
-    "error": "プロフィールの更新に失敗しました。もう一度お試しください。"
-  },
-  "dashboard": {
-    "welcome": "おかえりなさい",
-    "jobSeeker": {
-      "title": "求職者ダッシュボード",
-      "applications": "応募履歴",
-      "savedJobs": "保存した求人",
-      "profileViews": "プロフィール閲覧数",
-      "recommendations": "おすすめ求人"
-    },
-    "employer": {
-      "title": "雇用主ダッシュボード",
-      "activeJobs": "アクティブ求人",
-      "applications": "応募者数",
-      "views": "求人閲覧数"
-    }
-  },
-  "contact": {
-    "title": "お問い合わせ",
-    "subtitle": "ご質問やサポートが必要でしたら、お気軽にお問い合わせください！",
-    "name": "お名前",
-    "email": "メールアドレス",
-    "subject": "件名",
-    "message": "メッセージ",
-    "sendButton": "メッセージを送信",
-    "success": "メッセージが正常に送信されました！",
-    "successDesc": "できるだけ早くご返信いたします。",
-    "error": "メッセージの送信に失敗しました。もう一度お試しください。"
-  },
-  "pricing": {
-    "title": "プランを選択",
-    "subtitle": "プレミアム機能と高度な求人検索機能をアンロック",
-    "free": {
-      "name": "無料",
-      "price": "無料",
-      "description": "始めるのに最適",
-      "features": [
-        "国内求人へのアクセス",
-        "基本的な求人検索",
-        "標準履歴書作成",
-        "メールサポート"
-      ]
-    },
-    "premium": {
-      "name": "プレミアム",
-      "price": "¥1,980",
-      "period": "/月",
-      "description": "本格的な転職活動に必要なすべて",
-      "features": [
-        "すべての海外求人へのアクセス",
-        "高度な求人フィルタリング",
-        "AI搭載履歴書作成",
-        "優先カスタマーサポート",
-        "応募追跡機能",
-        "給与インサイト"
-      ],
-      "popular": "人気プラン"
-    },
-    "getStarted": "今すぐ始める",
-    "choosePlan": "プランを選択"
-  },
-  "aboutUs": {
-    "title": "ジョブコネクトについて",
-    "mission": "私たちの使命",
-    "missionText": "世界中の優秀な人材と素晴らしい機会を結びつけること。",
-    "story": "私たちのストーリー",
-    "storyText": "転職をより効率的でアクセスしやすくするビジョンを持って設立され、ジョブコネクトは求職者と雇用主を世界規模で橋渡しします。",
-    "values": "私たちの価値観",
-    "valuesText": "透明性、革新性、そしてキャリアを発展させ、より強い組織を築く有意義な繋がりを創造することを信じています。"
-  },
   "common": {
-    "loading": "読み込み中...",
-    "error": "エラーが発生しました",
-    "tryAgain": "再試行",
-    "save": "保存",
-    "cancel": "キャンセル",
-    "delete": "削除",
-    "edit": "編集",
-    "view": "表示",
-    "back": "戻る",
-    "next": "次へ",
-    "previous": "前へ",
     "search": "検索",
     "filter": "フィルター",
-    "clear": "クリア",
     "apply": "適用",
-    "submit": "送信",
-    "close": "閉じる"
+    "clear": "クリア",
+    "all": "すべて"
+  },
+  "jobs": {
+    "title": "次の仕事を見つけよう",
+    "subtitle": "理想の求人を見つけよう",
+    "searchPlaceholder": "求人を検索...",
+    "locationPlaceholder": "勤務地",
+    "filtersLabel": "フィルター",
+    "jobType": "雇用形態",
+    "experienceLevel": "経験レベル", 
+    "salaryRange": "給与範囲",
+    "clearFilters": "フィルターをクリア",
+    "requiredSkills": "必要スキル",
+    "posted": "投稿日",
+    "applyNow": "今すぐ応募",
+    "any": "すべて",
+    "level": "レベル",
+    "more": "他",
+    "noJobsFound": "求人が見つかりませんでした",
+    "adjustFilters": "フィルターを調整してください",
+    "subscriptionRequired": "プレミアムサブスクリプションが必要です",
+    "subscriptionRequiredDesc": "海外求人を見るにはプレミアムサブスクリプションが必要です",
+    "premium": "プレミアム",
+    "filters": {
+      "fullTime": "正社員",
+      "partTime": "パートタイム",
+      "contract": "契約社員",
+      "remote": "リモート",
+      "entry": "未経験・初級",
+      "mid": "中級",
+      "senior": "上級"
+    }
+  },
+  "pricing": {
+    "monthly": "/月額",
+    "features": {
+      "unlimitedApplications": "無制限の求人応募",
+      "aiRecommendations": "AIパワード求人推薦",
+      "premiumProfile": "プレミアムプロフィール機能",
+      "applicationTracking": "応募状況管理・分析",
+      "directMessaging": "リクルーターとの直接メッセージ",
+      "prioritySupport": "優先カスタマーサポート",
+      "resumeOptimization": "履歴書最適化ティップス",
+      "interviewScheduling": "面接スケジュールツール",
+      "advancedFilters": "高度な検索フィルター",
+      "careerInsights": "キャリア洞察・トレンド"
+    }
+  },
+  "subscription": {
+    "title": "海外求人をアンロック",
+    "subtitle": "プレミアムサブスクリプションで数千の国際求人機会にアクセス",
+    "price": "$19",
+    "period": "/月額",
+    "mostPopular": "最人気",
+    "features": {
+      "foreignJobs": "すべての海外求人リストへのアクセス",
+      "priorityProcessing": "優先応募処理",
+      "advancedFilters": "高度な求人フィルターとアラート",
+      "resumeOptimization": "履歴書最適化ツール"
+    },
+    "startSubscription": "プレミアムサブスクリプション開始",
+    "maybeLater": "後で"
+  },
+  "nav": {
+    "jobConnect": "JobConnect"
+  },
+  "footer": {
+    "companyDescription": "才能と機会をつなぐ主要なプラットフォーム。次のキャリアムーブを見つけるか、次の採用を発見してください。",
+    "followUs": "フォローする",
+    "forJobSeekers": "求職者向け",
+    "browseJobs": "求人を閲覧",
+    "remoteJobs": "リモート求人",
+    "resumeBuilder": "履歴書作成",
+    "dashboard": "ダッシュボード", 
+    "profile": "プロフィール",
+    "forEmployers": "雇用主向け",
+    "postJobs": "求人投稿",
+    "findCandidates": "候補者を探す",
+    "employerPricing": "雇用主向け料金",
+    "employerAnalytics": "分析ダッシュボード",
+    "company": "会社",
+    "aboutUs": "会社概要",
+    "contact": "お問い合わせ",
+    "pricing": "料金",
+    "privacy": "プライバシー",
+    "terms": "利用規約",
+    "allRightsReserved": "すべての権利を保有しています。",
+    "privacyPolicy": "プライバシーポリシー",
+    "termsOfService": "利用規約",
+    "cookiePolicy": "クッキーポリシー"
   }
 }
