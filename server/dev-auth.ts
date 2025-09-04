@@ -86,6 +86,21 @@ export async function validateDevSession(sessionToken: string): Promise<{
   if (sessions.length === 0) return { valid: false };
 
   const session = sessions[0];
+  
+  // Handle legacy sessions (no userId) - these are valid for backward compatibility
+  if (!session.session.userId) {
+    return {
+      valid: true,
+      user: {
+        id: 'legacy',
+        username: 'Developer',
+        email: 'developer@local',
+        role: 'admin' as 'admin' | 'author',
+      },
+    };
+  }
+  
+  // Handle user-based sessions - require active user
   if (!session.user || !session.user.isActive) {
     return { valid: false };
   }
