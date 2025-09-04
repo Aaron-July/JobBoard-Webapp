@@ -30,5 +30,20 @@
       "mid": "Mid Level",
       "senior": "Senior Level"
     }
+  },
+  "pricing": {
+    "monthly": "/month",
+    "features": {
+      "unlimitedApplications": "Unlimited job applications",
+      "aiRecommendations": "AI-powered job recommendations",
+      "premiumProfile": "Premium profile features",
+      "applicationTracking": "Application tracking & analytics",
+      "directMessaging": "Direct messaging with recruiters",
+      "prioritySupport": "Priority customer support",
+      "resumeOptimization": "Resume optimization tips",
+      "interviewScheduling": "Interview scheduling tools",
+      "advancedFilters": "Advanced search filters",
+      "careerInsights": "Career insights & trends"
+    }
   }
 }

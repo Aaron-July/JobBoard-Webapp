@@ -30,5 +30,20 @@
       "mid": "中級",
       "senior": "上級"
     }
+  },
+  "pricing": {
+    "monthly": "/月額",
+    "features": {
+      "unlimitedApplications": "無制限の求人応募",
+      "aiRecommendations": "AIパワード求人推薦",
+      "premiumProfile": "プレミアムプロフィール機能",
+      "applicationTracking": "応募状況管理・分析",
+      "directMessaging": "リクルーターとの直接メッセージ",
+      "prioritySupport": "優先カスタマーサポート",
+      "resumeOptimization": "履歴書最適化ティップス",
+      "interviewScheduling": "面接スケジュールツール",
+      "advancedFilters": "高度な検索フィルター",
+      "careerInsights": "キャリア洞察・トレンド"
+    }
   }
 }
