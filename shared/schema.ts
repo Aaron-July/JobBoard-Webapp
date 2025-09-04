@@ -202,6 +202,23 @@ export const apiTokens = pgTable("api_tokens", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// Content Preview/Staging System
+export const contentPreviews = pgTable("content_previews", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  contentType: text("content_type").notNull(), // 'blog_post', 'cms_content', 'page_section', 'media_file'
+  contentId: varchar("content_id").notNull(), // ID of the original content
+  previewData: jsonb("preview_data").notNull(), // Staged content data
+  status: text("status").notNull().default("draft"), // 'draft', 'ready_for_review', 'approved', 'published'
+  changesSummary: text("changes_summary"), // Description of what changed
+  authorId: varchar("author_id").references(() => devUsers.id),
+  reviewerId: varchar("reviewer_id").references(() => devUsers.id),
+  scheduledPublishAt: timestamp("scheduled_publish_at"), // For scheduled publishing
+  previewUrl: text("preview_url"), // Generated preview URL
+  expiresAt: timestamp("expires_at"), // Preview expiration
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 export const insertJobSchema = createInsertSchema(jobs).omit({
   id: true,
   postedDate: true,
@@ -277,6 +294,12 @@ export const insertThemeSettingSchema = createInsertSchema(themeSettings).omit({
 export const insertApiTokenSchema = createInsertSchema(apiTokens).omit({
   id: true,
   createdAt: true,
+});
+
+export const insertContentPreviewSchema = createInsertSchema(contentPreviews).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
 });
 
 // Authentication schemas
@@ -421,6 +444,9 @@ export type ThemeSetting = typeof themeSettings.$inferSelect;
 
 export type InsertApiToken = z.infer<typeof insertApiTokenSchema>;
 export type ApiToken = typeof apiTokens.$inferSelect;
+
+export type InsertContentPreview = z.infer<typeof insertContentPreviewSchema>;
+export type ContentPreview = typeof contentPreviews.$inferSelect;
 
 // Authentication types
 export type SignupRequest = z.infer<typeof signupSchema>;
