@@ -306,6 +306,31 @@
         "question": "人材紹介会社と連携していますか？",
         "answer": "もちろんです。人材紹介会社、教育機関、企業クライアント向けのパートナーシッププログラムがあります。"
       }
+    },
+    "validation": {
+      "nameMin": "名前は2文字以上で入力してください",
+      "invalidEmail": "有効なメールアドレスを入力してください",
+      "subjectMin": "件名は5文字以上で入力してください",
+      "messageMin": "メッセージは10文字以上で入力してください"
+    },
+    "emailUs": "メールでお問い合わせ",
+    "emailDescription": "メールをお送りいただければ、24時間以内にご返信いたします",
+    "callUs": "お電話でお問い合わせ",
+    "phoneNumber": "+81 (03) 1234-5678",
+    "phoneDescription": "営業時間内にチームとお話しいただけます",
+    "visitUs": "ご来社",
+    "addressDescription": "東京都渋谷区恵比寿1-2-3 イノベーションビル5F",
+    "businessHours": "営業時間: 月曜日 - 金曜日、午前9時 - 午後6時 (JST)"
+  },
+  "auth": {
+    "login": {
+      "title": "おかえりなさい",
+      "subtitle": "JobConnectアカウントにサインイン",
+      "email": "メールアドレス",
+      "password": "パスワード",
+      "signInButton": "サインイン",
+      "noAccount": "アカウントをお持ちでないですか？",
+      "signUpLink": "こちらからサインアップ"
     }
   },
   "subscription": {

@@ -306,6 +306,31 @@
         "question": "Do you work with recruiting agencies?",
         "answer": "Absolutely. We have partnership programs for recruiting agencies, educational institutions, and corporate clients."
       }
+    },
+    "validation": {
+      "nameMin": "Name must be at least 2 characters",
+      "invalidEmail": "Please enter a valid email address",
+      "subjectMin": "Subject must be at least 5 characters",
+      "messageMin": "Message must be at least 10 characters"
+    },
+    "emailUs": "Email Us",
+    "emailDescription": "Send us an email and we'll respond within 24 hours",
+    "callUs": "Call Us",
+    "phoneNumber": "+1 (555) 123-4567",
+    "phoneDescription": "Speak with our team during business hours",
+    "visitUs": "Visit Us",
+    "addressDescription": "123 Innovation Drive, San Francisco, CA 94105",
+    "businessHours": "Business Hours: Monday - Friday, 9AM - 6PM PST"
+  },
+  "auth": {
+    "login": {
+      "title": "Welcome Back",
+      "subtitle": "Sign in to your JobConnect account",
+      "email": "Email Address",
+      "password": "Password",
+      "signInButton": "Sign In",
+      "noAccount": "Don't have an account?",
+      "signUpLink": "Sign up here"
     }
   },
   "subscription": {
