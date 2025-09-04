@@ -13,6 +13,7 @@ import type { Job } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
+import Footer from "@/components/footer";
 
 export default function Jobs() {
   const [location] = useLocation();
@@ -267,6 +268,8 @@ export default function Jobs() {
         open={showSubscriptionModal}
         onOpenChange={setShowSubscriptionModal}
       />
+      
+      <Footer />
     </div>
   );
 }

@@ -45,5 +45,20 @@
       "advancedFilters": "Advanced search filters",
       "careerInsights": "Career insights & trends"
     }
+  },
+  "subscription": {
+    "title": "Unlock Foreign Jobs",
+    "subtitle": "Access thousands of international job opportunities with a premium subscription",
+    "price": "$19",
+    "period": "/month",
+    "mostPopular": "Most Popular",
+    "features": {
+      "foreignJobs": "Access to all foreign job listings",
+      "priorityProcessing": "Priority application processing",
+      "advancedFilters": "Advanced job filters and alerts",
+      "resumeOptimization": "Resume optimization tools"
+    },
+    "startSubscription": "Start Premium Subscription",
+    "maybeLater": "Maybe Later"
   }
 }

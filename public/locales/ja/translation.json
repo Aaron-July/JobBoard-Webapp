@@ -45,5 +45,20 @@
       "advancedFilters": "高度な検索フィルター",
       "careerInsights": "キャリア洞察・トレンド"
     }
+  },
+  "subscription": {
+    "title": "海外求人をアンロック",
+    "subtitle": "プレミアムサブスクリプションで数千の国際求人機会にアクセス",
+    "price": "$19",
+    "period": "/月額",
+    "mostPopular": "最人気",
+    "features": {
+      "foreignJobs": "すべての海外求人リストへのアクセス",
+      "priorityProcessing": "優先応募処理",
+      "advancedFilters": "高度な求人フィルターとアラート",
+      "resumeOptimization": "履歴書最適化ツール"
+    },
+    "startSubscription": "プレミアムサブスクリプション開始",
+    "maybeLater": "後で"
   }
 }

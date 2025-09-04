@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
+import Footer from "@/components/footer";
 import { useAuth } from "@/lib/auth-context";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -422,6 +423,8 @@ export default function Pricing() {
           </div>
         </div>
       </section>
+      
+      <Footer />
     </div>
   );
 }
