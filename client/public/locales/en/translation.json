@@ -5,7 +5,8 @@
     "apply": "Apply",
     "clear": "Clear",
     "all": "All",
-    "back": "Back"
+    "back": "Back",
+    "loading": "Loading..."
   },
   "home": {
     "heroTitle": "Find Your Dream Job Today",
@@ -347,6 +348,131 @@
     },
     "startSubscription": "Start Premium Subscription",
     "maybeLater": "Maybe Later"
+  },
+  "aboutUs": {
+    "title": "About JobConnect",
+    "subtitle": "Connecting talent with opportunity across the globe",
+    "mission": "Our Mission",
+    "missionText": "To bridge the gap between exceptional talent and meaningful career opportunities, creating a world where everyone can find their perfect professional match.",
+    "vision": "Our Vision",
+    "visionText": "To become the world's most trusted platform for career advancement, empowering millions of professionals to achieve their dreams while helping companies build exceptional teams.",
+    "story": "Our Story",
+    "storyText": "Founded in 2020, JobConnect emerged from a simple belief: finding the right job shouldn't be a matter of luck. Our founders, having experienced the frustrations of traditional job searching, set out to create a platform that puts both job seekers and employers in control of their destiny.",
+    "teamTitle": "Meet Our Team",
+    "teamSubtitle": "The passionate individuals driving innovation in career matching",
+    "values": "Our Core Values",
+    "valuesText": "Everything we do is guided by these fundamental principles that shape our culture and drive our mission forward.",
+    "valuesSection": {
+      "humanCentered": {
+        "title": "Human-Centered Approach",
+        "description": "We believe every career journey is unique. Our platform is designed to understand and adapt to individual needs, preferences, and aspirations."
+      },
+      "resultsDriven": {
+        "title": "Results-Driven Innovation",
+        "description": "We continuously evolve our technology and services based on real outcomes, ensuring both job seekers and employers achieve their goals."
+      },
+      "authentic": {
+        "title": "Authentic Connections",
+        "description": "We foster genuine relationships between candidates and companies, building trust through transparency and honest communication."
+      }
+    },
+    "cta": {
+      "title": "Ready to Find Your Next Opportunity?",
+      "subtitle": "Join thousands of professionals who have already discovered their dream careers through JobConnect.",
+      "browseJobs": "Browse Available Jobs"
+    },
+    "team": {
+      "sarah": {
+        "name": "Sarah Chen",
+        "role": "Chief Executive Officer",
+        "bio": "Former VP of Talent at leading tech companies. Sarah brings 15+ years of experience in building world-class teams.",
+        "initials": "SC"
+      },
+      "michael": {
+        "name": "Michael Rodriguez",
+        "role": "Chief Technology Officer",
+        "bio": "AI and machine learning expert with a passion for creating intelligent matching algorithms that connect the right people.",
+        "initials": "MR"
+      },
+      "emily": {
+        "name": "Emily Johnson",
+        "role": "Head of Product",
+        "bio": "User experience champion focused on making job searching intuitive and empowering for everyone.",
+        "initials": "EJ"
+      },
+      "david": {
+        "name": "David Kim",
+        "role": "VP of Business Development",
+        "bio": "Strategic partnerships expert helping expand JobConnect's reach to serve more job seekers globally.",
+        "initials": "DK"
+      }
+    }
+  },
+  "contact": {
+    "heroTitle": "Get in Touch",
+    "heroSubtitle": "Have questions? We're here to help you succeed in your career journey.",
+    "quickResponse": "Quick Response Time",
+    "support247": "24/7 Support Available",
+    "expertTeam": "Expert Team Ready to Help",
+    "sendMessage": "Send us a Message",
+    "formSubtitle": "Fill out the form below and we'll get back to you as soon as possible.",
+    "contactForm": "Contact Form",
+    "fullName": "Full Name",
+    "fullNamePlaceholder": "Enter your full name",
+    "emailAddress": "support@jobconnect.com",
+    "emailPlaceholder": "Enter your email address",
+    "subject": "Subject",
+    "subjectPlaceholder": "What's this about?",
+    "message": "Message",
+    "messagePlaceholder": "Tell us more about how we can help you...",
+    "sending": "Sending...",
+    "sendButton": "Send Message",
+    "otherWays": "Other Ways to Reach Us",
+    "otherWaysSubtitle": "Choose the method that works best for you",
+    "findUsHere": "You can find us here",
+    "mapPlaceholder": "Interactive Map",
+    "mapNote": "Click to view in Google Maps",
+    "commonQuestions": "Common Questions",
+    "questionsSubtitle": "Quick answers to frequently asked questions",
+    "emailUs": "Email Us",
+    "emailDescription": "Send us an email and we'll respond within 24 hours",
+    "callUs": "Call Us",
+    "phoneNumber": "+1 (555) 123-4567",
+    "phoneDescription": "Speak directly with our support team",
+    "visitUs": "Visit Our Office",
+    "address": "123 Business Plaza, Suite 456, San Francisco, CA 94105",
+    "addressDescription": "Schedule an appointment to meet in person",
+    "businessHours": "Business Hours",
+    "hours": "Monday - Friday: 9:00 AM - 6:00 PM PST",
+    "hoursDescription": "We're available during these hours for immediate assistance",
+    "success": "Message Sent Successfully!",
+    "successDesc": "Thank you for your message. We'll get back to you soon.",
+    "error": "Failed to Send Message",
+    "errorDesc": "Please try again or contact us directly.",
+    "validation": {
+      "nameMin": "Name must be at least 2 characters",
+      "invalidEmail": "Please enter a valid email address",
+      "subjectMin": "Subject must be at least 5 characters",
+      "messageMin": "Message must be at least 10 characters"
+    },
+    "faq": {
+      "response": {
+        "question": "How quickly do you respond to inquiries?",
+        "answer": "We typically respond to all inquiries within 24 hours during business days. For urgent matters, please call us directly."
+      },
+      "support": {
+        "question": "What kind of support do you provide?",
+        "answer": "We provide comprehensive support for job seekers, employers, and technical assistance. Our team is here to help you make the most of our platform."
+      },
+      "demo": {
+        "question": "Can I schedule a demo or consultation?",
+        "answer": "Absolutely! We offer personalized demos for employers and career consultations for job seekers. Contact us to schedule a session."
+      },
+      "partnerships": {
+        "question": "Do you work with recruitment agencies?",
+        "answer": "Yes, we partner with recruitment agencies and HR consulting firms. Contact our business development team to learn more about partnership opportunities."
+      }
+    }
   },
   "nav": {
     "jobConnect": "JobConnect",
