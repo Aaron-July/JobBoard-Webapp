@@ -8,9 +8,10 @@
   },
   "jobs": {
     "title": "Find Your Next Job",
+    "subtitle": "Discover amazing opportunities",
     "searchPlaceholder": "Search jobs...",
     "locationPlaceholder": "Location",
-    "filters": "Filters",
+    "filtersLabel": "Filters",
     "jobType": "Employment Type", 
     "experienceLevel": "Experience Level",
     "salaryRange": "Salary Range",
@@ -21,6 +22,11 @@
     "any": "Any",
     "level": "Level",
     "more": "more",
+    "noJobsFound": "No jobs found",
+    "adjustFilters": "Try adjusting your filters",
+    "subscriptionRequired": "Subscription Required",
+    "subscriptionRequiredDesc": "You need a premium subscription to view foreign jobs",
+    "premium": "Premium",
     "filters": {
       "fullTime": "Full Time",
       "partTime": "Part Time", 

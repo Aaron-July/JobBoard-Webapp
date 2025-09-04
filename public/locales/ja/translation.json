@@ -8,9 +8,10 @@
   },
   "jobs": {
     "title": "次の仕事を見つけよう",
+    "subtitle": "理想の求人を見つけよう",
     "searchPlaceholder": "求人を検索...",
     "locationPlaceholder": "勤務地",
-    "filters": "フィルター",
+    "filtersLabel": "フィルター",
     "jobType": "雇用形態",
     "experienceLevel": "経験レベル", 
     "salaryRange": "給与範囲",
@@ -21,6 +22,11 @@
     "any": "すべて",
     "level": "レベル",
     "more": "他",
+    "noJobsFound": "求人が見つかりませんでした",
+    "adjustFilters": "フィルターを調整してください",
+    "subscriptionRequired": "プレミアムサブスクリプションが必要です",
+    "subscriptionRequiredDesc": "海外求人を見るにはプレミアムサブスクリプションが必要です",
+    "premium": "プレミアム",
     "filters": {
       "fullTime": "正社員",
       "partTime": "パートタイム",
