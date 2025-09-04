@@ -4,7 +4,12 @@
     "filter": "Filter",
     "apply": "Apply",
     "clear": "Clear",
-    "all": "All"
+    "all": "All",
+    "back": "Back"
+  },
+  "home": {
+    "localJobs": "Local Jobs",
+    "foreignJobs": "Foreign Jobs"
   },
   "jobs": {
     "title": "Find Your Next Job",
@@ -27,6 +32,13 @@
     "subscriptionRequired": "Subscription Required",
     "subscriptionRequiredDesc": "You need a premium subscription to view foreign jobs",
     "premium": "Premium",
+    "loadingJobs": "Loading jobs...",
+    "showingAllPositions": "Showing all positions",
+    "jobsFound": "jobs found",
+    "sortRecent": "Most Recent",
+    "sortRelevant": "Most Relevant", 
+    "sortSalaryHigh": "Salary: High to Low",
+    "sortSalaryLow": "Salary: Low to High",
     "filters": {
       "fullTime": "Full Time",
       "partTime": "Part Time", 
@@ -68,7 +80,20 @@
     "maybeLater": "Maybe Later"
   },
   "nav": {
-    "jobConnect": "JobConnect"
+    "jobConnect": "JobConnect",
+    "home": "Home",
+    "jobs": "Browse Jobs",
+    "resumeBuilder": "Resume Builder",
+    "aboutUs": "About Us", 
+    "pricing": "Pricing",
+    "contact": "Contact",
+    "dashboard": "Dashboard",
+    "postJob": "Post a Job",
+    "profile": "Profile",
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "logout": "Logout",
+    "developer": "Developer"
   },
   "footer": {
     "companyDescription": "The leading platform for connecting talent with opportunity. Find your next career move or discover your next hire.",

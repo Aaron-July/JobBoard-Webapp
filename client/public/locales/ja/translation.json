@@ -4,7 +4,12 @@
     "filter": "フィルター",
     "apply": "適用",
     "clear": "クリア",
-    "all": "すべて"
+    "all": "すべて",
+    "back": "戻る"
+  },
+  "home": {
+    "localJobs": "国内求人",
+    "foreignJobs": "海外求人"
   },
   "jobs": {
     "title": "次の仕事を見つけよう",
@@ -27,6 +32,13 @@
     "subscriptionRequired": "プレミアムサブスクリプションが必要です",
     "subscriptionRequiredDesc": "海外求人を見るにはプレミアムサブスクリプションが必要です",
     "premium": "プレミアム",
+    "loadingJobs": "求人を読み込み中...",
+    "showingAllPositions": "全ての求人を表示中",
+    "jobsFound": "件の求人が見つかりました",
+    "sortRecent": "最新順",
+    "sortRelevant": "関連度順", 
+    "sortSalaryHigh": "給与: 高い順",
+    "sortSalaryLow": "給与: 安い順",
     "filters": {
       "fullTime": "正社員",
       "partTime": "パートタイム",
@@ -68,7 +80,20 @@
     "maybeLater": "後で"
   },
   "nav": {
-    "jobConnect": "JobConnect"
+    "jobConnect": "JobConnect",
+    "home": "ホーム",
+    "jobs": "求人検索",
+    "resumeBuilder": "履歴書作成",
+    "aboutUs": "会社について", 
+    "pricing": "料金プラン",
+    "contact": "お問い合わせ",
+    "dashboard": "ダッシュボード",
+    "postJob": "求人投稿",
+    "profile": "プロフィール",
+    "signIn": "サインイン",
+    "signUp": "サインアップ",
+    "logout": "ログアウト",
+    "developer": "開発者"
   },
   "footer": {
     "companyDescription": "才能と機会をつなぐ主要なプラットフォーム。次のキャリアムーブを見つけるか、次の採用を発見してください。",
