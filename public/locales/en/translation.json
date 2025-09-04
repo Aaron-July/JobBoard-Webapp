@@ -1,0 +1,31 @@
+{
+  "common": {
+    "search": "Search",
+    "filter": "Filter",
+    "apply": "Apply",
+    "clear": "Clear",
+    "all": "All"
+  },
+  "jobs": {
+    "title": "Find Your Next Job",
+    "searchPlaceholder": "Search jobs...",
+    "locationPlaceholder": "Location",
+    "filters": {
+      "employmentType": "Employment Type",
+      "fullTime": "Full Time",
+      "partTime": "Part Time", 
+      "contract": "Contract",
+      "remote": "Remote",
+      "experienceLevel": "Experience Level",
+      "entry": "Entry Level",
+      "mid": "Mid Level",
+      "senior": "Senior Level",
+      "salaryRange": "Salary Range"
+    },
+    "details": {
+      "description": "Description",
+      "requirements": "Requirements",
+      "applyNow": "Apply Now"
+    }
+  }
+}

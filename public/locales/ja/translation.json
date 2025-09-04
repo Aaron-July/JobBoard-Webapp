@@ -1,0 +1,31 @@
+{
+  "common": {
+    "search": "検索",
+    "filter": "フィルター",
+    "apply": "適用",
+    "clear": "クリア",
+    "all": "すべて"
+  },
+  "jobs": {
+    "title": "次の仕事を見つけよう",
+    "searchPlaceholder": "求人を検索...",
+    "locationPlaceholder": "勤務地",
+    "filters": {
+      "employmentType": "雇用形態",
+      "fullTime": "正社員",
+      "partTime": "パートタイム",
+      "contract": "契約社員",
+      "remote": "リモート",
+      "experienceLevel": "経験レベル",
+      "entry": "未経験・初級",
+      "mid": "中級",
+      "senior": "上級",
+      "salaryRange": "給与範囲"
+    },
+    "details": {
+      "description": "詳細",
+      "requirements": "必要条件",
+      "applyNow": "今すぐ応募"
+    }
+  }
+}

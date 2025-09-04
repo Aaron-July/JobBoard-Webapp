@@ -37,7 +37,10 @@ export default function DevLogin() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          username: data.password, // Use password as username for backward compatibility
+          password: data.password,
+        }),
       });
       
       if (!response.ok) {

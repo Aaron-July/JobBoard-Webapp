@@ -85,20 +85,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const validatedData = devLoginSchema.parse(req.body);
       
-      const sessionToken = await devLogin(validatedData.password);
-      if (!sessionToken) {
-        return res.status(401).json({ message: "Invalid developer password" });
+      const result = await devLogin(
+        validatedData.username,
+        validatedData.password,
+        validatedData.twoFactorCode,
+        req.ip,
+        req.get('User-Agent')
+      );
+      
+      if (!result.success) {
+        if (result.requiresTwoFactor) {
+          return res.status(200).json({ requiresTwoFactor: true });
+        }
+        return res.status(401).json({ message: result.error || "Authentication failed" });
       }
 
       // Set session cookie
-      res.cookie('dev_session', sessionToken, {
+      res.cookie('dev_session', result.sessionToken, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         maxAge: 24 * 60 * 60 * 1000, // 24 hours
         sameSite: 'strict'
       });
 
-      res.json({ message: "Developer login successful" });
+      res.json({ 
+        message: "Developer login successful",
+        user: result.user
+      });
     } catch (error) {
       if (error instanceof z.ZodError) {
         return res.status(400).json({ message: "Invalid input data", errors: error.errors });
