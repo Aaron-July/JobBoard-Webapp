@@ -216,6 +216,48 @@
       "subtitle": "Join thousands of professionals who have found their dream jobs",
       "startJobSearching": "Start Job Searching",
       "startHiring": "Start Hiring"
+    },
+    "forever": "Forever",
+    "perMonth": "per month",
+    "seekerPlans": {
+      "free": {
+        "name": "Free",
+        "price": "$0",
+        "description": "Perfect for getting started with job searching",
+        "buttonText": "Get Started"
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "$19",
+        "description": "Enhanced features for serious job seekers",
+        "buttonText": "Upgrade to Pro"
+      }
+    },
+    "employerPlans": {
+      "basic": {
+        "name": "Basic",
+        "price": "$49",
+        "description": "Essential tools for small businesses",
+        "buttonText": "Get Started"
+      },
+      "starter": {
+        "name": "Starter",
+        "price": "$99",
+        "description": "Perfect for small teams and startups",
+        "buttonText": "Get Started"
+      },
+      "pro": {
+        "name": "Professional",
+        "price": "$199", 
+        "description": "Advanced recruiting tools for growing companies",
+        "buttonText": "Start Free Trial"
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "Custom",
+        "description": "Tailored solutions for large organizations",
+        "buttonText": "Contact Sales"
+      }
     }
   },
   "subscription": {

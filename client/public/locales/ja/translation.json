@@ -216,6 +216,48 @@
       "subtitle": "理想の仕事を見つけた何千ものプロフェッショナルに参加しましょう",
       "startJobSearching": "求職を開始",
       "startHiring": "採用を開始"
+    },
+    "forever": "永続",
+    "perMonth": "月額",
+    "seekerPlans": {
+      "free": {
+        "name": "無料",
+        "price": "¥0",
+        "description": "求職を始めるのに最適",
+        "buttonText": "始める"
+      },
+      "pro": {
+        "name": "プロ",
+        "price": "¥1,900",
+        "description": "本格的な求職者向けの拡張機能",
+        "buttonText": "プロにアップグレード"
+      }
+    },
+    "employerPlans": {
+      "basic": {
+        "name": "ベーシック",
+        "price": "¥4,900",
+        "description": "小規模企業向けの基本ツール",
+        "buttonText": "始める"
+      },
+      "starter": {
+        "name": "スターター",
+        "price": "¥9,900",
+        "description": "小規模チームやスタートアップに最適",
+        "buttonText": "始める"
+      },
+      "pro": {
+        "name": "プロフェッショナル",
+        "price": "¥19,900", 
+        "description": "成長企業向けの高度な採用ツール",
+        "buttonText": "無料トライアル開始"
+      },
+      "enterprise": {
+        "name": "エンタープライズ",
+        "price": "カスタム",
+        "description": "大規模組織向けのカスタマイズソリューション",
+        "buttonText": "営業に連絡"
+      }
     }
   },
   "subscription": {
