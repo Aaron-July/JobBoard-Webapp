@@ -12,6 +12,8 @@ import { InlineEditProvider } from "@/components/cms/InlineEditProvider";
 import { MediaManager } from "@/components/cms/MediaManager";
 import { EditableContent } from "@/components/cms/EditableContent";
 import { useCmsContent } from "@/hooks/useCmsContent";
+import GlobalContentEditor from "@/components/cms/GlobalContentEditor";
+import GlobalSearch from "@/components/cms/GlobalSearch";
 import { 
   Settings, 
   LogOut, 
@@ -31,7 +33,8 @@ import {
   History,
   Monitor,
   Palette,
-  Zap
+  Zap,
+  Search
 } from "lucide-react";
 
 interface DevDashboardProps {}
@@ -212,7 +215,7 @@ export default function DevDashboard() {
         {/* Main Content */}
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-            <TabsList className="grid w-full grid-cols-6">
+            <TabsList className="grid w-full grid-cols-8">
               <TabsTrigger value="overview" className="flex items-center gap-2">
                 <BarChart3 className="w-4 h-4" />
                 Overview
@@ -220,6 +223,14 @@ export default function DevDashboard() {
               <TabsTrigger value="content" className="flex items-center gap-2">
                 <Edit3 className="w-4 h-4" />
                 Content
+              </TabsTrigger>
+              <TabsTrigger value="global-editor" className="flex items-center gap-2">
+                <Globe className="w-4 h-4" />
+                Global Editor
+              </TabsTrigger>
+              <TabsTrigger value="global-search" className="flex items-center gap-2">
+                <Search className="w-4 h-4" />
+                Global Search
               </TabsTrigger>
               <TabsTrigger value="blog" className="flex items-center gap-2">
                 <FileText className="w-4 h-4" />
@@ -519,6 +530,34 @@ export default function DevDashboard() {
                   </div>
                 </CardContent>
               </Card>
+            </TabsContent>
+
+            {/* Global Content Editor Tab */}
+            <TabsContent value="global-editor" className="space-y-6">
+              <div className="flex justify-between items-center">
+                <div>
+                  <h2 className="text-2xl font-bold">Global Content Editor</h2>
+                  <p className="text-sm text-slate-500 mt-1">
+                    Edit site-wide content across all pages from one central location
+                  </p>
+                </div>
+              </div>
+              
+              <GlobalContentEditor />
+            </TabsContent>
+
+            {/* Global Search Tab */}
+            <TabsContent value="global-search" className="space-y-6">
+              <div className="flex justify-between items-center">
+                <div>
+                  <h2 className="text-2xl font-bold">Global Search</h2>
+                  <p className="text-sm text-slate-500 mt-1">
+                    Search and edit any content across your entire website
+                  </p>
+                </div>
+              </div>
+              
+              <GlobalSearch />
             </TabsContent>
 
             {/* Blog Posts Tab */}

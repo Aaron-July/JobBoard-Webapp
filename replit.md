@@ -1,6 +1,19 @@
 # Overview
 
-JobConnect is a full-stack job board application built with React, Express, and TypeScript. The platform allows job seekers to search and apply for positions while providing employers with tools to post jobs and manage applications. The application features a modern, responsive interface built with shadcn/ui components and Tailwind CSS.
+JobConnect is a comprehensive full-stack job board application with an advanced CMS (Content Management System) built with React, Express, and TypeScript. The platform allows job seekers to search and apply for positions while providing employers with tools to post jobs and manage applications. The application features a modern, responsive interface built with shadcn/ui components and Tailwind CSS.
+
+## CMS Features (Recently Enhanced)
+
+The platform now includes a comprehensive Developer CMS with the following capabilities:
+
+- **Rich Text Editor**: Professional WYSIWYG editor with formatting, lists, links, and media embedding
+- **SEO Settings Manager**: Complete meta tags, Open Graph, and structured data management with live previews
+- **Global Content Editor**: Edit site-wide content across all pages from one central location
+- **Global Search**: Search and edit any content across the entire website
+- **Media Management**: Upload, organize, and manage images and documents with preview capabilities
+- **Blog Editor Integration**: Enhanced blog editing with rich text, SEO, and media features
+- **Developer Dashboard**: Comprehensive 8-tab interface for managing all CMS features
+- **Password-Protected Access**: Secure developer-only access via /dev-access route
 
 # User Preferences
 

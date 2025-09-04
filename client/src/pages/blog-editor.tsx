@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
@@ -473,31 +474,60 @@ export default function BlogEditor() {
               </CardContent>
             </Card>
 
-            {/* Enhanced SEO Settings */}
-            <SEOSettings
-              data={{
-                title: form.watch('title'),
-                slug: form.watch('slug'),
-                metaTitle: form.watch('metaTitle'),
-                metaDescription: form.watch('metaDescription'),
-                metaKeywords: form.watch('metaKeywords'),
-                ogTitle: form.watch('ogTitle'),
-                ogDescription: form.watch('ogDescription'),
-                ogImage: form.watch('ogImage'),
-                canonicalUrl: form.watch('canonicalUrl'),
-                robots: form.watch('robots'),
-              }}
-              onChange={(seoData) => {
-                Object.entries(seoData).forEach(([key, value]) => {
-                  if (key === 'title' || key === 'slug') {
-                    // Don't auto-update title and slug from SEO component
-                    return;
-                  }
-                  form.setValue(key as any, value);
-                });
-              }}
-              type="post"
-            />
+            {/* SEO Settings */}
+            <Card>
+              <CardHeader>
+                <CardTitle>SEO Settings</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid grid-cols-1 gap-4">
+                  <div>
+                    <Label htmlFor="meta-title">Meta Title</Label>
+                    <Input
+                      id="meta-title"
+                      value={form.watch('metaTitle') || ''}
+                      onChange={(e) => form.setValue('metaTitle', e.target.value)}
+                      placeholder="SEO optimized title (max 60 chars)"
+                      maxLength={60}
+                      data-testid="input-meta-title"
+                    />
+                    <div className="text-xs text-muted-foreground mt-1">
+                      {(form.watch('metaTitle') || '').length}/60 characters
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="meta-description">Meta Description</Label>
+                    <Textarea
+                      id="meta-description"
+                      value={form.watch('metaDescription') || ''}
+                      onChange={(e) => form.setValue('metaDescription', e.target.value)}
+                      placeholder="Brief description for search results (max 160 chars)"
+                      maxLength={160}
+                      rows={3}
+                      data-testid="textarea-meta-description"
+                    />
+                    <div className="text-xs text-muted-foreground mt-1">
+                      {(form.watch('metaDescription') || '').length}/160 characters
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="og-image">OpenGraph Image</Label>
+                    <MediaPicker
+                      onSelect={(fileOrUrl) => {
+                        const url = typeof fileOrUrl === 'string' ? fileOrUrl : fileOrUrl.url;
+                        form.setValue('ogImage', url);
+                      }}
+                      currentValue={form.watch('ogImage') || ''}
+                      placeholder="Select Social Media Image"
+                      allowUrl={true}
+                      fileTypes={['image/*']}
+                    />
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </main>
