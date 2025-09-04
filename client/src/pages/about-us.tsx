@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
+import Footer from "@/components/footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Navigation from "@/components/navigation";
@@ -282,6 +283,8 @@ export default function AboutUs() {
           </Button>
         </div>
       </section>
+      
+      <Footer />
     </div>
   );
 }
