@@ -8,8 +8,65 @@
     "back": "Back"
   },
   "home": {
+    "heroTitle": "Find Your Dream Job Today",
+    "heroSubtitle": "Connect with top employers and discover opportunities that match your skills and ambitions.",
     "localJobs": "Local Jobs",
-    "foreignJobs": "Foreign Jobs"
+    "foreignJobs": "Foreign Jobs",
+    "featuredJobs": "Featured Jobs",
+    "recentJobs": "Recent Job Postings",
+    "viewAllJobs": "View All Jobs",
+    "searchPlaceholder": "Search jobs, companies, or skills...",
+    "searchButton": "Search Jobs",
+    "stats": {
+      "activeJobs": "Active Jobs",
+      "companies": "Companies",
+      "jobSeekers": "Job Seekers",
+      "successfulPlacements": "Successful Placements"
+    },
+    "features": {
+      "title": "Why Choose JobConnect?",
+      "subtitle": "Discover the features that make our platform the preferred choice for job seekers and employers alike.",
+      "search": {
+        "title": "Smart Job Search",
+        "description": "Advanced filters and AI-powered search help you find the perfect job opportunities that match your skills and preferences."
+      },
+      "ai": {
+        "title": "AI-Powered Recommendations",
+        "description": "Get personalized job recommendations based on your profile, experience, and career goals using our intelligent matching system."
+      },
+      "tracking": {
+        "title": "Application Tracking",
+        "description": "Keep track of all your job applications in one place. Monitor status updates and never miss an opportunity."
+      },
+      "security": {
+        "title": "Secure & Trusted",
+        "description": "Your data is protected with industry-standard security measures. We prioritize your privacy and confidentiality."
+      }
+    },
+    "testimonials": {
+      "title": "What Our Users Say",
+      "subtitle": "Join thousands of professionals who have found their dream jobs through JobConnect.",
+      "testimonial1": {
+        "quote": "JobConnect helped me find my perfect role in just 2 weeks. The AI recommendations were spot on!",
+        "name": "Sarah Chen",
+        "role": "Software Engineer"
+      },
+      "testimonial2": {
+        "quote": "As an employer, JobConnect has been invaluable for finding qualified candidates quickly and efficiently.",
+        "name": "Michael Rodriguez",
+        "role": "HR Director"
+      },
+      "testimonial3": {
+        "quote": "The application tracking feature made managing multiple job applications so much easier.",
+        "name": "Emily Johnson",
+        "role": "Marketing Manager"
+      }
+    },
+    "cta": {
+      "title": "Ready to Find Your Next Opportunity?",
+      "subtitle": "Join JobConnect today and take the next step in your career journey.",
+      "button": "Get Started Now"
+    }
   },
   "jobs": {
     "title": "Find Your Next Job",
@@ -118,6 +175,11 @@
     "allRightsReserved": "All rights reserved.",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service",
-    "cookiePolicy": "Cookie Policy"
+    "cookiePolicy": "Cookie Policy",
+    "careerAdvice": "Career Advice",
+    "employerResources": "Employer Resources",
+    "helpCenter": "Help Center",
+    "copyright": "© 2025 JobConnect. All rights reserved.",
+    "accessibilityStatement": "Accessibility Statement"
   }
 }

@@ -8,8 +8,65 @@
     "back": "戻る"
   },
   "home": {
+    "heroTitle": "今日、理想の仕事を見つけよう",
+    "heroSubtitle": "トップ企業とつながり、あなたのスキルと野心にマッチする機会を発見しましょう。",
     "localJobs": "国内求人",
-    "foreignJobs": "海外求人"
+    "foreignJobs": "海外求人",
+    "featuredJobs": "注目の求人",
+    "recentJobs": "最新の求人投稿",
+    "viewAllJobs": "すべての求人を見る",
+    "searchPlaceholder": "求人、企業、スキルを検索...",
+    "searchButton": "求人を検索",
+    "stats": {
+      "activeJobs": "アクティブな求人",
+      "companies": "企業数",
+      "jobSeekers": "求職者数",
+      "successfulPlacements": "成功した就職"
+    },
+    "features": {
+      "title": "なぜJobConnectを選ぶのか？",
+      "subtitle": "求職者と雇用主の両方に愛される、プラットフォームの特徴をご紹介します。",
+      "search": {
+        "title": "スマート求人検索",
+        "description": "高度なフィルターとAIパワード検索で、あなたのスキルと好みに合った完璧な求人機会を見つけましょう。"
+      },
+      "ai": {
+        "title": "AI推薦システム",
+        "description": "プロフィール、経験、キャリア目標に基づいて、インテリジェントなマッチングシステムによるパーソナライズされた求人推薦を受けましょう。"
+      },
+      "tracking": {
+        "title": "応募状況管理",
+        "description": "すべての求人応募を一箇所で管理。ステータス更新を監視し、機会を逃すことはありません。"
+      },
+      "security": {
+        "title": "安全で信頼できる",
+        "description": "あなたのデータは業界標準のセキュリティ対策で保護されています。プライバシーと機密性を最優先します。"
+      }
+    },
+    "testimonials": {
+      "title": "ユーザーの声",
+      "subtitle": "JobConnectを通じて理想の仕事を見つけた何千ものプロフェッショナルに参加しましょう。",
+      "testimonial1": {
+        "quote": "JobConnectのおかげで、わずか2週間で完璧な職を見つけることができました。AI推薦は的確でした！",
+        "name": "佐藤 花子",
+        "role": "ソフトウェアエンジニア"
+      },
+      "testimonial2": {
+        "quote": "雇用主として、JobConnectは適格な候補者を迅速かつ効率的に見つけるのに非常に価値があります。",
+        "name": "田中 太郎",
+        "role": "人事部長"
+      },
+      "testimonial3": {
+        "quote": "応募状況管理機能により、複数の求人応募の管理がとても簡単になりました。",
+        "name": "山田 美咲",
+        "role": "マーケティングマネージャー"
+      }
+    },
+    "cta": {
+      "title": "次の機会を見つける準備はできましたか？",
+      "subtitle": "今日JobConnectに参加して、キャリアの旅の次のステップを踏み出しましょう。",
+      "button": "今すぐ始める"
+    }
   },
   "jobs": {
     "title": "次の仕事を見つけよう",
@@ -118,6 +175,11 @@
     "allRightsReserved": "すべての権利を保有しています。",
     "privacyPolicy": "プライバシーポリシー",
     "termsOfService": "利用規約",
-    "cookiePolicy": "クッキーポリシー"
+    "cookiePolicy": "クッキーポリシー",
+    "careerAdvice": "キャリアアドバイス",
+    "employerResources": "雇用主向けリソース",
+    "helpCenter": "ヘルプセンター",
+    "copyright": "© 2025 JobConnect. すべての権利を保有しています。",
+    "accessibilityStatement": "アクセシビリティステートメント"
   }
 }
