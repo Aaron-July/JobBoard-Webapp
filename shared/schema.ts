@@ -62,7 +62,7 @@ export const users = pgTable("users", {
   subscriptionExpiresAt: timestamp("subscription_expires_at"),
 });
 
-// CMS Tables
+// CMS Tables with Enhanced SEO
 export const blogPosts = pgTable("blog_posts", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   title: text("title").notNull(),
@@ -72,6 +72,15 @@ export const blogPosts = pgTable("blog_posts", {
   featuredImage: text("featured_image"),
   status: text("status").notNull().default("draft"), // draft, published, archived
   tags: text("tags").array().default([]),
+  // Enhanced SEO fields
+  metaTitle: text("meta_title"),
+  metaDescription: text("meta_description"),
+  metaKeywords: text("meta_keywords"),
+  ogTitle: text("og_title"),
+  ogDescription: text("og_description"),
+  ogImage: text("og_image"),
+  canonicalUrl: text("canonical_url"),
+  robots: text("robots").default("index,follow"),
   publishedAt: timestamp("published_at"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
@@ -136,13 +145,22 @@ export const contentVersions = pgTable("content_versions", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
-// Site Pages Management
+// Site Pages Management with Enhanced SEO
 export const sitePages = pgTable("site_pages", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   name: text("name").notNull(),
   path: text("path").notNull().unique(),
   title: text("title").notNull(),
   description: text("description"),
+  // Enhanced SEO fields
+  metaTitle: text("meta_title"),
+  metaDescription: text("meta_description"),
+  metaKeywords: text("meta_keywords"),
+  ogTitle: text("og_title"),
+  ogDescription: text("og_description"),
+  ogImage: text("og_image"),
+  canonicalUrl: text("canonical_url"),
+  robots: text("robots").default("index,follow"),
   isActive: boolean("is_active").default(true),
   sortOrder: integer("sort_order").default(0),
   createdAt: timestamp("created_at").defaultNow(),
@@ -365,6 +383,15 @@ export const pageSchema = z.object({
   path: z.string().min(1, "Page path is required").regex(/^[a-z0-9-\/]+$/, "Path must contain only lowercase letters, numbers, hyphens, and slashes"),
   title: z.string().min(1, "Page title is required"),
   description: z.string().optional(),
+  // SEO fields
+  metaTitle: z.string().max(60, "Meta title should be under 60 characters").optional(),
+  metaDescription: z.string().max(160, "Meta description should be under 160 characters").optional(),
+  metaKeywords: z.string().optional(),
+  ogTitle: z.string().max(60, "OpenGraph title should be under 60 characters").optional(),
+  ogDescription: z.string().max(160, "OpenGraph description should be under 160 characters").optional(),
+  ogImage: z.string().url("Invalid OpenGraph image URL").optional(),
+  canonicalUrl: z.string().url("Invalid canonical URL").optional(),
+  robots: z.string().default("index,follow"),
   isActive: z.boolean().default(true),
 });
 
@@ -392,6 +419,15 @@ export const blogPostSchema = z.object({
   featuredImage: z.string().optional(),
   status: z.enum(["draft", "published", "archived"]).default("draft"),
   tags: z.array(z.string()).default([]),
+  // Enhanced SEO fields
+  metaTitle: z.string().max(60, "Meta title should be under 60 characters").optional(),
+  metaDescription: z.string().max(160, "Meta description should be under 160 characters").optional(),
+  metaKeywords: z.string().optional(),
+  ogTitle: z.string().max(60, "OpenGraph title should be under 60 characters").optional(),
+  ogDescription: z.string().max(160, "OpenGraph description should be under 160 characters").optional(),
+  ogImage: z.string().url("Invalid OpenGraph image URL").optional(),
+  canonicalUrl: z.string().url("Invalid canonical URL").optional(),
+  robots: z.string().default("index,follow"),
 });
 
 export const cmsContentSchema = z.object({

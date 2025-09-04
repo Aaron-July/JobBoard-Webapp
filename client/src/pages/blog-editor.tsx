@@ -12,6 +12,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
+import RichTextEditor from "@/components/cms/RichTextEditor";
+import SEOSettings from "@/components/cms/SEOSettings";
+import { MediaPicker } from "@/components/cms/MediaPicker";
 import { 
   ArrowLeft, 
   Save, 
@@ -32,8 +35,15 @@ const blogPostSchema = z.object({
   status: z.enum(["draft", "published", "archived"]),
   tags: z.array(z.string()).default([]),
   featuredImage: z.string().optional(),
-  seoTitle: z.string().max(60, "SEO title too long").optional(),
-  seoDescription: z.string().max(160, "SEO description too long").optional(),
+  // Enhanced SEO fields
+  metaTitle: z.string().max(60, "Meta title too long").optional(),
+  metaDescription: z.string().max(160, "Meta description too long").optional(),
+  metaKeywords: z.string().optional(),
+  ogTitle: z.string().max(60, "OpenGraph title too long").optional(),
+  ogDescription: z.string().max(160, "OpenGraph description too long").optional(),
+  ogImage: z.string().url("Invalid image URL").optional(),
+  canonicalUrl: z.string().url("Invalid URL").optional(),
+  robots: z.string().default("index,follow"),
 });
 
 type BlogPostForm = z.infer<typeof blogPostSchema>;
@@ -63,8 +73,14 @@ export default function BlogEditor() {
       status: "draft",
       tags: [],
       featuredImage: "",
-      seoTitle: "",
-      seoDescription: "",
+      metaTitle: "",
+      metaDescription: "",
+      metaKeywords: "",
+      ogTitle: "",
+      ogDescription: "",
+      ogImage: "",
+      canonicalUrl: "",
+      robots: "index,follow",
     },
   });
 
@@ -98,8 +114,14 @@ export default function BlogEditor() {
         status: blogPost.status || "draft",
         tags: blogPost.tags || [],
         featuredImage: blogPost.featuredImage || "",
-        seoTitle: blogPost.seoTitle || "",
-        seoDescription: blogPost.seoDescription || "",
+        metaTitle: blogPost.metaTitle || "",
+        metaDescription: blogPost.metaDescription || "",
+        metaKeywords: blogPost.metaKeywords || "",
+        ogTitle: blogPost.ogTitle || "",
+        ogDescription: blogPost.ogDescription || "",
+        ogImage: blogPost.ogImage || "",
+        canonicalUrl: blogPost.canonicalUrl || "",
+        robots: blogPost.robots || "index,follow",
       });
       setTags(blogPost.tags || []);
     }
@@ -335,12 +357,11 @@ export default function BlogEditor() {
                         <FormItem>
                           <FormLabel>Content *</FormLabel>
                           <FormControl>
-                            <Textarea
-                              {...field}
+                            <RichTextEditor
+                              value={field.value}
+                              onChange={field.onChange}
                               placeholder="Write your blog post content here..."
-                              rows={20}
-                              className="font-mono"
-                              data-testid="textarea-blog-content"
+                              minHeight={400}
                             />
                           </FormControl>
                           <FormMessage />
@@ -387,23 +408,19 @@ export default function BlogEditor() {
                   )}
                 />
 
-                <FormField
-                  control={form.control}
-                  name="featuredImage"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Featured Image URL</FormLabel>
-                      <FormControl>
-                        <Input
-                          {...field}
-                          placeholder="https://example.com/image.jpg"
-                          data-testid="input-featured-image"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                <div className="space-y-2">
+                  <FormLabel>Featured Image</FormLabel>
+                  <MediaPicker
+                    onSelect={(fileOrUrl) => {
+                      const url = typeof fileOrUrl === 'string' ? fileOrUrl : fileOrUrl.url;
+                      form.setValue('featuredImage', url);
+                    }}
+                    currentValue={form.watch('featuredImage') || ''}
+                    placeholder="Select Featured Image"
+                    allowUrl={true}
+                    fileTypes={['image/*']}
+                  />
+                </div>
               </CardContent>
             </Card>
 
@@ -456,50 +473,31 @@ export default function BlogEditor() {
               </CardContent>
             </Card>
 
-            {/* SEO Settings */}
-            <Card>
-              <CardHeader>
-                <CardTitle>SEO Settings</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <FormField
-                  control={form.control}
-                  name="seoTitle"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>SEO Title</FormLabel>
-                      <FormControl>
-                        <Input
-                          {...field}
-                          placeholder="SEO optimized title"
-                          data-testid="input-seo-title"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="seoDescription"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>SEO Description</FormLabel>
-                      <FormControl>
-                        <Textarea
-                          {...field}
-                          placeholder="SEO meta description"
-                          rows={3}
-                          data-testid="textarea-seo-description"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </CardContent>
-            </Card>
+            {/* Enhanced SEO Settings */}
+            <SEOSettings
+              data={{
+                title: form.watch('title'),
+                slug: form.watch('slug'),
+                metaTitle: form.watch('metaTitle'),
+                metaDescription: form.watch('metaDescription'),
+                metaKeywords: form.watch('metaKeywords'),
+                ogTitle: form.watch('ogTitle'),
+                ogDescription: form.watch('ogDescription'),
+                ogImage: form.watch('ogImage'),
+                canonicalUrl: form.watch('canonicalUrl'),
+                robots: form.watch('robots'),
+              }}
+              onChange={(seoData) => {
+                Object.entries(seoData).forEach(([key, value]) => {
+                  if (key === 'title' || key === 'slug') {
+                    // Don't auto-update title and slug from SEO component
+                    return;
+                  }
+                  form.setValue(key as any, value);
+                });
+              }}
+              type="post"
+            />
           </div>
         </div>
       </main>
