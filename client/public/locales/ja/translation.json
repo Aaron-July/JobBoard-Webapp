@@ -1,610 +1,98 @@
 {
-  "nav": {
-    "home": "ホーム",
-    "jobs": "求人検索",
-    "resumeBuilder": "履歴書作成",
-    "aboutUs": "会社概要",
-    "pricing": "料金プラン",
-    "contact": "お問い合わせ",
-    "dashboard": "ダッシュボード",
-    "postJob": "求人投稿",
-    "profile": "プロフィール",
-    "signIn": "ログイン",
-    "signUp": "会員登録",
-    "logout": "ログアウト",
-    "jobConnect": "JobConnect",
-    "developer": "開発者"
-  },
-  "home": {
-    "heroTitle": "今日、理想の仕事を見つけよう",
-    "heroSubtitle": "一流の雇用主とつながり、あなたのスキルと野心にマッチする機会を発見しましょう。",
-    "localJobs": "国内求人",
-    "foreignJobs": "海外求人",
-    "featuredJobs": "注目の求人",
-    "recentJobs": "最新の求人",
-    "viewAllJobs": "すべての求人を見る",
-    "searchPlaceholder": "求人、企業、スキルを検索...",
-    "searchButton": "求人を検索",
-    "stats": {
-      "activeJobs": "アクティブ求人数",
-      "companies": "企業数",
-      "jobSeekers": "求職者数",
-      "successfulPlacements": "成功事例数"
-    },
-    "features": {
-      "title": "なぜJobConnectを選ぶのか？",
-      "subtitle": "求職者と雇用主の両方から愛される、私たちのプラットフォームの特徴をご紹介します。",
-      "search": {
-        "title": "スマート求人検索",
-        "description": "高度なフィルターとAI搭載検索で、あなたのスキルと好みに完璧にマッチする求人を見つけましょう。"
-      },
-      "ai": {
-        "title": "AI求人推薦",
-        "description": "あなたのプロフィール、経験、キャリア目標に基づいて、インテリジェントなマッチングシステムによる個別の求人推薦を受け取りましょう。"
-      },
-      "tracking": {
-        "title": "応募追跡",
-        "description": "すべての求人応募を一箇所で管理し、ステータスの更新を監視して機会を逃しません。"
-      },
-      "security": {
-        "title": "安全で信頼できる",
-        "description": "あなたのデータは企業レベルのセキュリティで保護されています。すべての雇用主は検証済みで、正当な機会を保証します。"
-      }
-    },
-    "testimonials": {
-      "title": "利用者の声",
-      "subtitle": "私たちのプラットフォームで成功を見つけた求職者と雇用主の声をお聞きください。",
-      "testimonial1": {
-        "quote": "JobConnectのおかげで求職活動が信じられないほど簡単になりました。AI推薦が的確で、2週間で理想の仕事を見つけることができました！",
-        "name": "田中さら",
-        "role": "ソフトウェア開発者"
-      },
-      "testimonial2": {
-        "quote": "雇用主として、このプラットフォームは変革をもたらしました。5名の素晴らしい候補者を採用し、応募者の質は群を抜いています。",
-        "name": "陳マイク",
-        "role": "人事部長"
-      },
-      "testimonial3": {
-        "quote": "履歴書作成機能で何時間も節約できました。数分でプロフェッショナルな履歴書が完璧なフォーマットで生成されます！",
-        "name": "トンプソン太郎",
-        "role": "マーケティングマネージャー"
-      }
-    },
-    "cta": {
-      "title": "始める準備はできましたか？",
-      "subtitle": "すでに私たちのプラットフォームで成功を見つけた何千人もの専門家に参加しましょう。",
-      "button": "今すぐ始める"
-    }
-  },
-  "auth": {
-    "login": {
-      "title": "おかえりなさい",
-      "subtitle": "アカウントにサインインして続行",
-      "email": "メールアドレス",
-      "password": "パスワード",
-      "signInButton": "サインイン",
-      "noAccount": "アカウントをお持ちでない方",
-      "signUpLink": "こちらから登録",
-      "success": "ログインに成功しました！",
-      "error": "ログインに失敗しました。認証情報を確認してください。"
-    },
-    "signup": {
-      "title": "アカウント作成",
-      "subtitle": "数千人の求職者と雇用主に参加",
-      "name": "氏名",
-      "email": "メールアドレス",
-      "password": "パスワード",
-      "confirmPassword": "パスワード確認",
-      "role": "登録者区分",
-      "jobSeeker": "求職者",
-      "employer": "雇用主",
-      "company": "会社名（雇用主の場合）",
-      "signUpButton": "アカウント作成",
-      "hasAccount": "既にアカウントをお持ちの方",
-      "signInLink": "こちらからサインイン",
-      "success": "アカウントが正常に作成されました！",
-      "error": "登録に失敗しました。もう一度お試しください。"
-    }
+  "common": {
+    "search": "検索",
+    "filter": "フィルター",
+    "apply": "適用",
+    "clear": "クリア",
+    "all": "すべて"
   },
   "jobs": {
-    "title": "求人を検索",
-    "subtitle": "あなたのスキルとキャリア目標にマッチした機会を発見",
-    "searchPlaceholder": "職種、企業名、キーワードで検索...",
+    "title": "次の仕事を見つけよう",
+    "subtitle": "理想の求人を見つけよう",
+    "searchPlaceholder": "求人を検索...",
     "locationPlaceholder": "勤務地",
+    "filtersLabel": "フィルター",
+    "jobType": "雇用形態",
+    "experienceLevel": "経験レベル", 
+    "salaryRange": "給与範囲",
+    "clearFilters": "フィルターをクリア",
+    "requiredSkills": "必要スキル",
+    "posted": "投稿日",
+    "applyNow": "今すぐ応募",
+    "any": "すべて",
+    "level": "レベル",
+    "more": "他",
+    "noJobsFound": "求人が見つかりませんでした",
+    "adjustFilters": "フィルターを調整してください",
+    "subscriptionRequired": "プレミアムサブスクリプションが必要です",
+    "subscriptionRequiredDesc": "海外求人を見るにはプレミアムサブスクリプションが必要です",
+    "premium": "プレミアム",
     "filters": {
-      "type": "雇用形態",
-      "experience": "経験レベル",
-      "all": "すべて",
       "fullTime": "正社員",
-      "partTime": "アルバイト",
+      "partTime": "パートタイム",
       "contract": "契約社員",
       "remote": "リモート",
-      "entry": "新卒・第二新卒",
-      "mid": "中堅",
-      "senior": "シニア",
-      "executive": "エグゼクティブ"
-    },
-    "noResults": "該当する求人がありません",
-    "noResultsDesc": "検索条件を調整するか、すべての求人をご覧ください。",
-    "premium": "プレミアム",
-    "apply": "今すぐ応募",
-    "viewDetails": "詳細を見る",
-    "postedOn": "投稿日",
-    "company": "企業名",
-    "location": "勤務地",
-    "type": "雇用形態",
-    "experience": "経験",
-    "salary": "給与",
-    "skills": "必要スキル",
-    "description": "仕事内容",
-    "subscriptionRequired": "サブスクリプション必須",
-    "subscriptionRequiredDesc": "海外求人をご覧になるにはサブスクリプションが必要です",
-    "sortRecent": "最新順",
-    "sortRelevant": "関連度順",
-    "sortSalaryHigh": "給与: 高い順",
-    "sortSalaryLow": "給与: 安い順",
-    "filters": "フィルター",
-    "jobType": "雇用形態",
-    "experienceLevel": "経験レベル",
-    "salaryRange": "給与範囲",
-    "any": "すべて",
-    "clearFilters": "フィルターをクリア",
-    "jobsFound": "の求人が見つかりました",
-    "loadingJobs": "求人を読み込み中...",
-    "showingResults": "次の結果を表示中",
-    "showingAllPositions": "利用可能なすべてのポジションを表示中",
-    "noJobsFound": "条件に一致する求人が見つかりませんでした。",
-    "adjustFilters": "検索フィルターを調整してみてください。",
-    "backToJobs": "求人一覧に戻る",
-    "share": "シェア",
-    "save": "保存",
-    "posted": "投稿日",
-    "jobOverview": "求人概要",
-    "jobType": "雇用形態",
-    "experienceRequired": "必要経験",
-    "salaryRange": "給与範囲",
-    "jobDescription": "仕事内容",
-    "requiredSkills": "必要スキル",
-    "signInToApply": "この求人に応募するにはサインインが必要です",
-    "signInToApplyButton": "サインインして応募",
-    "otherJobsYouMayLike": "あなたにおすすめの他の求人",
-    "onlyJobSeekersCanApply": "求職者のみがポジションに応募できます"
-  },
-  "resumeBuilder": {
-    "title": "AI履歴書作成",
-    "subtitle": "AI技術を使って数分でプロフェッショナルな履歴書を作成。詳細を入力するだけで、AIが完璧な履歴書を作成します。",
-    "formTitle": "あなたの情報",
-    "formSubtitle": "プロフェッショナルな履歴書を生成するために詳細を入力してください",
-    "sections": {
-      "personalInfo": "個人情報",
-      "careerObjective": "志望動機",
-      "workExperience": "職歴",
-      "education": "学歴",
-      "skills": "スキル"
-    },
-    "form": {
-      "personalInfo": "個人情報",
-      "fullName": "氏名",
-      "fullNamePlaceholder": "田中太郎",
-      "email": "メールアドレス",
-      "emailPlaceholder": "tanaka@example.com",
-      "phone": "電話番号",
-      "phonePlaceholder": "+234 80 1234 5678",
-      "careerObjective": "志望動機",
-      "careerObjectivePlaceholder": "キャリア目標と達成したいことを記述してください...",
-      "workExperience": "職歴",
-      "workExperiencePlaceholder": "これまでの職務、担当業務、実績をリストしてください...",
-      "education": "学歴",
-      "educationPlaceholder": "学歴、学位、認定資格をリストしてください...",
-      "skills": "スキル",
-      "addButton": "追加",
-      "addSkillPlaceholder": "スキルを追加 (例: JavaScript, Python)",
-      "additionalSkills": "その他のスキル（任意）",
-      "additionalSkillsPlaceholder": "追加のスキル、ツール、技術...",
-      "generateButton": "AI履歴書を生成",
-      "generating": "履歴書を生成中..."
-    },
-    "preview": {
-      "title": "履歴書プレビュー",
-      "subtitle": "AI生成されたプロの履歴書がここに表示されます",
-      "noResumeTitle": "履歴書がまだ生成されていません",
-      "noResumeDesc": "情報を入力し、「AI履歴書を生成」をクリックしてプロの履歴書を作成してください。",
-      "downloadPdf": "PDFをダウンロード"
-    },
-    "messages": {
-      "success": "履歴書が正常に生成されました！",
-      "successDesc": "AIによってプロの履歴書が作成されました。",
-      "error": "生成に失敗しました",
-      "errorDesc": "履歴書の生成に失敗しました。もう一度お試しください。",
-      "pdfSuccess": "PDFがダウンロードされました！",
-      "pdfSuccessDesc": "履歴書がPDFファイルとして保存されました。",
-      "pdfError": "ダウンロードに失敗しました",
-      "pdfErrorDesc": "PDFの生成に失敗しました。もう一度お試しください。",
-      "missingFields": "必須項目が不足しています: 氏名、メールアドレス、電話番号は必須です"
-    }
-  },
-  "dashboard": {
-    "welcome": "おかえりなさい",
-    "jobSeeker": {
-      "title": "求職者ダッシュボード",
-      "applications": "応募済み",
-      "savedJobs": "保存済み求人",
-      "profileViews": "プロフィール閲覧数",
-      "recommendations": "おすすめ"
-    },
-    "employer": {
-      "title": "雇用主ダッシュボード",
-      "activeJobs": "募集中の求人",
-      "applications": "応募者",
-      "views": "求人閲覧数"
-    }
-  },
-  "profile": {
-    "title": "マイプロフィール",
-    "personalInfo": "個人情報",
-    "updateButton": "プロフィール更新",
-    "success": "プロフィールが正常に更新されました！",
-    "error": "プロフィールの更新に失敗しました。もう一度お試しください。"
-  },
-  "contact": {
-    "title": "お問い合わせ",
-    "heroTitle": "お問い合わせ",
-    "heroSubtitle": "JobConnectに関するご質問はございませんか？アカウントのサポートが必要ですか？パートナーシップの機会を探していますか？私たちのチームがあなたの成功をサポートいたします。",
-    "quickResponse": "迅速な対応",
-    "support247": "24時間サポート",
-    "expertTeam": "専門チーム",
-    "sendMessage": "メッセージを送信",
-    "formSubtitle": "下記のフォームにご記入いただければ、可能な限り迅速にご返信いたします。",
-    "contactForm": "お問い合わせフォーム",
-    "fullName": "お名前",
-    "fullNamePlaceholder": "お名前を入力してください",
-    "emailAddress": "メールアドレス",
-    "emailPlaceholder": "メールアドレスを入力してください",
-    "subject": "件名",
-    "subjectPlaceholder": "どのようなご用件でしょうか？",
-    "message": "メッセージ",
-    "messagePlaceholder": "お問い合わせの詳細をお聞かせください...",
-    "sendButton": "送信",
-    "sending": "送信中...",
-    "otherWays": "その他のお問い合わせ方法",
-    "otherWaysSubtitle": "直接お問い合わせをご希望ですか？以下の方法でお問い合わせいただけます。",
-    "emailUs": "メールでお問い合わせ",
-    "emailAddress": "support@jobconnect.com",
-    "emailDescription": "メールをお送りいただければ、24時間以内にご返信いたします",
-    "callUs": "お電話でお問い合わせ",
-    "phoneNumber": "+1 (555) 123-4567",
-    "phoneDescription": "月曜日〜金曜日、午前9時〜午後6時（EST）",
-    "visitUs": "直接お越しください",
-    "address": "123 Business District, Suite 100\nSan Francisco, CA 94105",
-    "addressDescription": "本社 - 事前予約をお勧めします",
-    "businessHours": "営業時間",
-    "hours": "月〜金: 午前9時〜午後6時（EST）\n土〜日: 午前10時〜午後4時（EST）",
-    "hoursDescription": "営業時間中はいつでもサポートいたします",
-    "findUsHere": "所在地",
-    "mapPlaceholder": "インタラクティブマップが表示されます",
-    "mapNote": "（Google Mapsとの連携）",
-    "commonQuestions": "よくある質問",
-    "questionsSubtitle": "お問い合わせいただく前に、よくある質問をご確認ください。",
-    "faq": {
-      "response": {
-        "question": "どのくらいで返信いただけますか？",
-        "answer": "営業日内であれば24時間以内にすべてのお問い合わせにご返信いたします。緊急の場合は通常2〜4時間以内に対応いたします。"
-      },
-      "support": {
-        "question": "どのようなサポートを提供していますか？",
-        "answer": "求職者と雇用主の両方に対して、アカウントのサポート、技術的な問題、プラットフォームのガイダンスなど、包括的なサポートを提供しています。"
-      },
-      "demo": {
-        "question": "デモのスケジュールはできますか？",
-        "answer": "もちろんです！雇用主の方には、プラットフォームの機能を探索していただくための個別デモをスケジュールできます。お気軽にお問い合わせください。"
-      },
-      "partnerships": {
-        "question": "パートナーシップは提供していますか？",
-        "answer": "はい、戦略的パートナーシップに常に関心を持っています。双方にメリットのあるコラボレーション機会について話し合いましょう。"
-      }
-    },
-    "success": "メッセージが正常に送信されました！",
-    "successDesc": "お問い合わせありがとうございます。24時間以内にご返信いたします。",
-    "error": "メッセージの送信中にエラーが発生しました",
-    "errorDesc": "後でもう一度お試しいただくか、support@jobconnect.comまで直接お問い合わせください",
-    "validation": {
-      "nameMin": "お名前は2文字以上で入力してください",
-      "invalidEmail": "有効なメールアドレスを入力してください",
-      "subjectMin": "件名は5文字以上で入力してください",
-      "messageMin": "メッセージは10文字以上で入力してください"
+      "entry": "未経験・初級",
+      "mid": "中級",
+      "senior": "上級"
     }
   },
   "pricing": {
-    "title": "プランを選択",
-    "subtitle": "プレミアム機能と高度な求人検索機能をアンロック",
-    "free": {
-      "name": "無料",
-      "price": "無料",
-      "description": "始めるのに最適",
-      "features": [
-        "国内求人へのアクセス",
-        "基本的な求人検索",
-        "標準履歴書作成",
-        "メールサポート"
-      ]
-    },
-    "premium": {
-      "name": "プレミアム",
-      "price": "¥1,980",
-      "period": "/月",
-      "description": "本格的な転職活動に必要なすべて",
-      "features": [
-        "すべての海外求人へのアクセス",
-        "高度な求人フィルタリング",
-        "AI搭載履歴書作成",
-        "優先カスタマーサポート",
-        "応募追跡機能",
-        "給与インサイト"
-      ],
-      "popular": "人気プラン"
-    },
-    "noSetupFees": "初期費用なし",
-    "cancelAnytime": "いつでもキャンセル",
-    "dayGuarantee": "30日間保証",
-    "jobSeekers": "求職者",
-    "employers": "雇用主",
-    "plansForJobSeekers": "求職者向けプラン",
-    "seekersSubtitle": "キャリア成長を加速する設計されたツールであなたの夢の仕事を見つけてください。",
-    "plansForEmployers": "雇用主向けプラン",
-    "employersSubtitle": "包括的な採用プラットフォームで最高の人材を発見し、採用してください。",
-    "mostPopular": "人気プラン",
-    "forever": "永続",
-    "perMonth": "月額",
-    "contactUs": "お問い合わせ",
-    "seekerPlans": {
-      "free": {
-        "name": "無料",
-        "price": "無料",
-        "period": "永続",
-        "description": "始めるのに最適",
-        "features": [
-          "すべての求人リストを閲覧",
-          "月5件まで応募可能",
-          "基本プロフィール作成",
-          "メール通知",
-          "標準カスタマーサポート"
-        ],
-        "limitations": [
-          "応募制限あり",
-          "優先サポートなし",
-          "基本的なレコメンデーション"
-        ],
-        "buttonText": "無料で始める"
-      },
-      "pro": {
-        "name": "プロ",
-        "price": "¥1,980",
-        "period": "月額",
-        "description": "プレミアム機能で転職活動を加速",
-        "features": [
-          "無制限の求人応募",
-          "AI搭載求人レコメンデーション",
-          "プレミアムプロフィール機能",
-          "応募追跡・分析",
-          "リクルーターとの直接メッセージ",
-          "優先カスタマーサポート",
-          "履歴書最適化のコツ",
-          "面接スケジュール調整ツール",
-          "高度な検索フィルター",
-          "キャリアインサイト・トレンド"
-        ],
-        "buttonText": "プロにアップグレード"
-      }
-    },
-    "employerPlans": {
-      "basic": {
-        "name": "ベーシック",
-        "price": "¥9,980",
-        "period": "月額",
-        "description": "中小企業やスタートアップのための必須ツール",
-        "features": [
-          "月5件まで求人投稿",
-          "基本的な候補者検索",
-          "標準求人リスティング",
-          "メールサポート",
-          "基本分析"
-        ],
-        "buttonText": "始める"
-      },
-      "pro": {
-        "name": "プロ",
-        "price": "¥29,980",
-        "period": "月額",
-        "description": "成長企業向けの高度な機能",
-        "features": [
-          "無制限求人投稿",
-          "高度な候補者フィルタリング",
-          "優先求人配置",
-          "ビデオ面接ツール",
-          "チームコラボレーション機能",
-          "高度な分析・インサイト",
-          "カスタムスクリーニング質問",
-          "専任アカウントマネージャー",
-          "候補者一括操作"
-        ],
-        "buttonText": "プロにアップグレード"
-      },
-      "enterprise": {
-        "name": "エンタープライズ",
-        "price": "カスタム",
-        "period": "お問い合わせ",
-        "description": "大規模組織向けの完全ソリューション",
-        "features": [
-          "プロプランのすべて",
-          "カスタム統合",
-          "シングルサインオン（SSO）",
-          "高度なセキュリティ機能",
-          "カスタムレポート",
-          "API アクセス",
-          "ホワイトラベルソリューション",
-          "24時間365日優先サポート",
-          "専任サクセスマネージャー",
-          "カスタムトレーニングセッション",
-          "SLA保証"
-        ],
-        "buttonText": "営業に連絡"
-      }
-    },
-    "faq": {
-      "title": "よくある質問",
-      "subtitle": "料金と機能に関するよくある質問への回答をご覧ください。",
-      "q1": {
-        "question": "プランはいつでも変更できますか？",
-        "answer": "はい！いつでもアップグレード、ダウングレード、またはサブスクリプションをキャンセルできます。変更は次の請求サイクルで有効になります。"
-      },
-      "q2": {
-        "question": "無料トライアルはありますか？",
-        "answer": "求職者は無料プランを無期限で使用できます。雇用主はすべてのプレミアム機能をテストするために14日間の無料トライアルを利用できます。"
-      },
-      "q3": {
-        "question": "どのような支払い方法が利用できますか？",
-        "answer": "主要なクレジットカード、PayPal、エンタープライズプランの銀行振込をご利用いただけます。すべての取引は安全で暗号化されています。"
-      },
-      "q4": {
-        "question": "返金制度はありますか？",
-        "answer": "はい、すべての有料プランに対して30日間の返金保証を提供しています。ご満足いただけない場合は、全額返金いたします。"
-      }
-    },
-    "cta": {
-      "title": "始める準備はできましたか？",
-      "subtitle": "JobConnectでキャリアと採用の成功を既に加速している何千人もの専門家に参加してください。",
-      "startJobSearching": "求職を開始",
-      "startHiring": "採用を開始"
-    }
-  },
-  "aboutUs": {
-    "title": "JobConnectについて",
-    "subtitle": "私たちは人々がキャリアを見つけ、企業が才能を発見する方法を革命的に変革しています。私たちの使命は、すべての人の成功を促進する有意義なつながりを作ることです。",
-    "mission": "私たちの使命",
-    "missionText": "インテリジェントで使いやすいプラットフォームを作ることで、キャリア機会へのアクセスを民主化し、才能ある個人とその技術を価値とする企業をつなげます。すべての人が愛する仕事を持ち、すべての企業が成長のための適切な人材を持つべきだと信じています。",
-    "vision": "私たちのビジョン",
-    "visionText": "AI搭載マッチングが才能と機会の完璧なシナジーを生む、世界で最も信頼されるキャリアプラットフォームになることです。求職がシームレスで、採用が効率的で、キャリア成長がすべての人にアクセス可能な未来を思い描いています。",
-    "story": "私たちのストーリー",
-    "storyText": "JobConnectは単純な不満から生まれました：求職プロセスが壊れていました。私たちの創設者、サラとマイケルは、適切な機会を見つけ、適切な人々とつながることがいかに困難かを身をもって体験しました。2023年、彼らはより良いものを構築することを決めました。サンフランシスコの小さなコーヒーショップから始まり、明確な目標を持ってJobConnectの最初のバージョンを作成しました：求職と採用をより人間的で、よりインテリジェントで、より効果的にすることです。週末のプロジェクトとして始まったものが、すぐにミッションに成長しました。私たちは、テクノロジーとユーザーエクスペリエンスへの真の配慮を通じて雇用状況を変革するというビジョンを共有する情熱的な個人のチームを結成しました。今日、私たちは何千人もの求職者と何百もの企業にサービスを提供し、毎日意味のあるキャリアのつながりを促進していることを誇りに思っています。私たちの旅は始まったばかりで、仕事の未来を築き続けることに興奮しています。",
-    "values": "私たちの価値観",
-    "valuesText": "JobConnectでの全ての活動を導く原則です。",
-    "valuesSection": {
-      "humanCentered": {
-        "title": "人間中心",
-        "description": "私たちはデザインと構築において常に人を最優先し、テクノロジーが人間性に奉仕することを保証します。"
-      },
-      "resultsDriven": {
-        "title": "結果重視",
-        "description": "私たちの成功は利用者の成功によって測定されます - すべての求人マッチとキャリア向上が私たちを前進させます。"
-      },
-      "authentic": {
-        "title": "誠実性",
-        "description": "透明性、正直さ、そして求職者と雇用主の間の真の関係構築を信じています。"
-      }
-    },
-    "cta": {
-      "title": "あなたの旅を始める準備はできましたか？",
-      "subtitle": "JobConnectを通じて次の機会を既に発見した何千人もの専門家に参加しましょう。",
-      "browseJobs": "求人を閲覧"
-    },
-    "teamTitle": "私たちのチーム",
-    "teamSubtitle": "人々がキャリアを見つけ、企業が才能を発見する方法を革命的に変革するために毎日働いている情熱的な個人たち。",
-    "team": {
-      "sarah": {
-        "name": "サラ・ジョンソン",
-        "role": "共同創設者兼CEO",
-        "bio": "Fortune 500企業の元VP of Engineering。サラは12年以上の拡張可能なプラットフォーム構築と高性能チームの指導経験を持っています。",
-        "initials": "SJ"
-      },
-      "michael": {
-        "name": "マイケル・チェン",
-        "role": "共同創設者兼CTO",
-        "bio": "AI/MLと分散システムの専門知識を持つ元Googleエンジニア。マイケルは私たちの技術ビジョンと製品開発をリードしています。",
-        "initials": "MC"
-      },
-      "emily": {
-        "name": "エミリー・ロドリゲス",
-        "role": "デザイン部門長",
-        "bio": "Airbnb出身の受賞歴のあるUXデザイナー。エミリーは私たちのプラットフォームがすべてのユーザーにとって直感的で、アクセス可能で、楽しいものであることを保証しています。",
-        "initials": "ER"
-      },
-      "david": {
-        "name": "デビッド・キム",
-        "role": "成長部門長",
-        "bio": "LinkedIn元マーケティングディレクター。デビッドはユーザー獲得を推進し、より多くの人々を理想のキャリアと結びつけるお手伝いをしています。",
-        "initials": "DK"
-      }
+    "monthly": "/月額",
+    "features": {
+      "unlimitedApplications": "無制限の求人応募",
+      "aiRecommendations": "AIパワード求人推薦",
+      "premiumProfile": "プレミアムプロフィール機能",
+      "applicationTracking": "応募状況管理・分析",
+      "directMessaging": "リクルーターとの直接メッセージ",
+      "prioritySupport": "優先カスタマーサポート",
+      "resumeOptimization": "履歴書最適化ティップス",
+      "interviewScheduling": "面接スケジュールツール",
+      "advancedFilters": "高度な検索フィルター",
+      "careerInsights": "キャリア洞察・トレンド"
     }
   },
   "subscription": {
-    "title": "プレミアムにアップグレード",
-    "subtitle": "独占的な海外求人機会にアクセス",
-    "description": "プレミアムサブスクリプションで国際的なキャリア機会をアンロック。",
-    "upgradeButton": "今すぐアップグレード",
-    "cancelButton": "後で"
+    "title": "海外求人をアンロック",
+    "subtitle": "プレミアムサブスクリプションで数千の国際求人機会にアクセス",
+    "price": "$19",
+    "period": "/月額",
+    "mostPopular": "最人気",
+    "features": {
+      "foreignJobs": "すべての海外求人リストへのアクセス",
+      "priorityProcessing": "優先応募処理",
+      "advancedFilters": "高度な求人フィルターとアラート",
+      "resumeOptimization": "履歴書最適化ツール"
+    },
+    "startSubscription": "プレミアムサブスクリプション開始",
+    "maybeLater": "後で"
+  },
+  "nav": {
+    "jobConnect": "JobConnect"
   },
   "footer": {
     "companyDescription": "才能と機会をつなぐ主要なプラットフォーム。次のキャリアムーブを見つけるか、次の採用を発見してください。",
+    "followUs": "フォローする",
     "forJobSeekers": "求職者向け",
     "browseJobs": "求人を閲覧",
-    "dashboard": "ダッシュボード",
-    "profile": "プロフィール",
-    "careerAdvice": "キャリアアドバイス",
+    "remoteJobs": "リモート求人",
     "resumeBuilder": "履歴書作成",
-    "jobAlerts": "求人アラート",
+    "dashboard": "ダッシュボード", 
+    "profile": "プロフィール",
     "forEmployers": "雇用主向け",
     "postJobs": "求人投稿",
     "findCandidates": "候補者を探す",
-    "pricing": "料金",
-    "employerResources": "雇用主リソース",
-    "hiringGuide": "採用ガイド",
+    "employerPricing": "雇用主向け料金",
+    "employerAnalytics": "分析ダッシュボード",
     "company": "会社",
     "aboutUs": "会社概要",
     "contact": "お問い合わせ",
-    "careers": "採用情報",
-    "blog": "ブログ",
-    "newsroom": "ニュースルーム",
-    "support": "サポート",
-    "helpCenter": "ヘルプセンター",
+    "pricing": "料金",
+    "privacy": "プライバシー",
+    "terms": "利用規約",
+    "allRightsReserved": "すべての権利を保有しています。",
     "privacyPolicy": "プライバシーポリシー",
     "termsOfService": "利用規約",
-    "cookiePolicy": "クッキーポリシー",
-    "accessibilityStatement": "アクセシビリティ声明",
-    "copyright": "© 2024 JobConnect. 全著作権所有。",
-    "followUs": "フォローする",
-    "newsletter": {
-      "title": "最新情報を受け取る",
-      "subtitle": "最新の求人情報とキャリアのヒントをメールでお届けします。",
-      "placeholder": "メールアドレスを入力",
-      "button": "購読する",
-      "success": "購読ありがとうございます！",
-      "error": "有効なメールアドレスを入力してください"
-    }
-  },
-  "common": {
-    "loading": "読み込み中...",
-    "error": "エラーが発生しました",
-    "tryAgain": "再試行",
-    "save": "保存",
-    "cancel": "キャンセル",
-    "delete": "削除",
-    "edit": "編集",
-    "view": "表示",
-    "back": "戻る",
-    "next": "次へ",
-    "previous": "前へ",
-    "search": "検索",
-    "filter": "フィルター",
-    "clear": "クリア",
-    "apply": "適用",
-    "submit": "送信",
-    "close": "閉じる",
-    "yes": "はい",
-    "no": "いいえ",
-    "confirm": "確認",
-    "success": "成功",
-    "failed": "失敗",
-    "required": "必須",
-    "optional": "任意"
+    "cookiePolicy": "クッキーポリシー"
   }
 }

@@ -28,6 +28,17 @@ i18n
     },
     react: {
       useSuspense: false
+    },
+    // Improved fallback handling to prevent raw keys
+    returnNull: false,
+    returnEmptyString: false,
+    saveMissing: false,
+    missingKeyHandler: (lng, ns, key, fallbackValue) => {
+      console.warn(`🔤 Missing translation key: "${key}" for language: ${lng}`);
+      // Return a user-friendly fallback instead of raw key
+      const parts = key.split('.');
+      const lastPart = parts[parts.length - 1];
+      return lastPart.charAt(0).toUpperCase() + lastPart.slice(1).replace(/([A-Z])/g, ' $1');
     }
   });
 
