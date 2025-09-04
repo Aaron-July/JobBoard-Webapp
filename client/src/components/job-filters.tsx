@@ -58,17 +58,17 @@ export default function JobFilters({ onFiltersChange }: JobFiltersProps) {
   return (
     <aside className="lg:w-64 flex-shrink-0">
       <div className="bg-card rounded-lg shadow-sm border border-border p-6 sticky top-24">
-        <h3 className="text-lg font-semibold text-foreground mb-4">{t('jobs.filtersLabel')}</h3>
+        <h3 className="text-lg font-semibold text-foreground mb-4">{t('common.filter')}</h3>
         
         {/* Job Type Filter */}
         <div className="mb-6">
           <h4 className="font-medium text-foreground mb-3">{t('jobs.jobType')}</h4>
           <div className="space-y-2">
             {[
-              { value: "full-time", label: t('jobs.filters.fullTime') },
-              { value: "part-time", label: t('jobs.filters.partTime') },
-              { value: "contract", label: t('jobs.filters.contract') },
-              { value: "remote", label: t('jobs.filters.remote') }
+              { value: "full-time", label: "正社員" },
+              { value: "part-time", label: "パートタイム" },
+              { value: "contract", label: "契約社員" },
+              { value: "remote", label: "リモート" }
             ].map(({ value, label }) => (
               <label key={value} className="flex items-center">
                 <input 
@@ -89,9 +89,9 @@ export default function JobFilters({ onFiltersChange }: JobFiltersProps) {
           <h4 className="font-medium text-foreground mb-3">{t('jobs.experienceLevel')}</h4>
           <div className="space-y-2">
             {[
-              { value: "entry", label: t('jobs.filters.entry') },
-              { value: "mid", label: t('jobs.filters.mid') },
-              { value: "senior", label: t('jobs.filters.senior') }
+              { value: "entry", label: "未経験・初級" },
+              { value: "mid", label: "中級" },
+              { value: "senior", label: "上級" }
             ].map(({ value, label }) => (
               <label key={value} className="flex items-center">
                 <input 
