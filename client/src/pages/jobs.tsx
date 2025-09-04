@@ -105,8 +105,8 @@ export default function Jobs() {
       <Navigation />
       
       {/* Hero Section with Search */}
-      <section className="bg-gradient-to-br from-primary/5 to-accent/5 py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="bg-gradient-to-br from-primary/5 to-accent/5 pt-24 pb-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl font-bold text-foreground mb-4">{t('jobs.title')}</h1>
           <p className="text-xl text-muted-foreground mb-8">{t('jobs.subtitle')}</p>
           <JobSearch onSearch={setSearchFilters} />
@@ -151,7 +151,7 @@ export default function Jobs() {
       </section>
 
       {/* Filters and Results */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="flex flex-col lg:flex-row gap-8">
           <JobFilters onFiltersChange={setSearchFilters} />
           

@@ -97,7 +97,7 @@ export default function AboutUs() {
       <Navigation />
       
       {/* Hero Section */}
-      <section className="relative pt-20 pb-16 overflow-hidden">
+      <section className="relative pt-24 pb-16 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-accent/5 to-primary/5"></div>
         <div className="absolute inset-0 bg-dot-pattern opacity-20"></div>
         
