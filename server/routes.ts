@@ -85,13 +85,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const validatedData = devLoginSchema.parse(req.body);
       
-      const result = await devLogin(
-        validatedData.username,
-        validatedData.password,
-        validatedData.twoFactorCode,
-        req.ip,
-        req.get('User-Agent')
-      );
+      // Handle legacy authentication (password only) vs new authentication (username + password)
+      const result = 'username' in validatedData && validatedData.username
+        ? await devLogin(
+            validatedData.username,
+            validatedData.password,
+            validatedData.twoFactorCode,
+            req.ip,
+            req.get('User-Agent')
+          )
+        : await devLogin(
+            validatedData.password, // For legacy auth, password becomes the first parameter
+            undefined, // No second password parameter triggers legacy mode
+            'twoFactorCode' in validatedData ? validatedData.twoFactorCode : undefined,
+            req.ip,
+            req.get('User-Agent')
+          );
       
       if (!result.success) {
         if (result.requiresTwoFactor) {

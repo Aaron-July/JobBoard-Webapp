@@ -315,11 +315,20 @@ export const loginSchema = z.object({
 });
 
 // Enhanced CMS Validation Schemas  
-export const devLoginSchema = z.object({
-  username: z.string().min(1, "Username is required"),
-  password: z.string().min(1, "Password is required"),
-  twoFactorCode: z.string().optional(),
-});
+// Support both legacy authentication (password only) and modern authentication (username + password)
+export const devLoginSchema = z.union([
+  // Legacy authentication - password only
+  z.object({
+    password: z.string().min(1, "Password is required"),
+    twoFactorCode: z.string().optional(),
+  }),
+  // Modern authentication - username + password
+  z.object({
+    username: z.string().min(1, "Username is required"),
+    password: z.string().min(1, "Password is required"),
+    twoFactorCode: z.string().optional(),
+  })
+]);
 
 export const devUserSchema = z.object({
   username: z.string().min(3, "Username must be at least 3 characters"),
