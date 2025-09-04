@@ -98,10 +98,107 @@ export const mediaFiles = pgTable("media_files", {
   uploadedAt: timestamp("uploaded_at").defaultNow(),
 });
 
+// Enhanced CMS Authentication Tables
+export const devUsers = pgTable("dev_users", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  username: text("username").notNull().unique(),
+  email: text("email").notNull().unique(),
+  password: text("password").notNull(),
+  role: text("role").notNull().default("admin"), // admin, author
+  twoFactorSecret: text("two_factor_secret"),
+  twoFactorEnabled: boolean("two_factor_enabled").default(false),
+  lastLoginAt: timestamp("last_login_at"),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 export const devSessions = pgTable("dev_sessions", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   sessionToken: text("session_token").notNull().unique(),
+  userId: varchar("user_id").references(() => devUsers.id, { onDelete: 'cascade' }),
+  ipAddress: text("ip_address"),
+  userAgent: text("user_agent"),
   expiresAt: timestamp("expires_at").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Content Version Control
+export const contentVersions = pgTable("content_versions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  contentId: varchar("content_id").notNull(),
+  contentType: text("content_type").notNull(), // blog_post, cms_content, page_section
+  version: integer("version").notNull(),
+  data: jsonb("data").notNull(),
+  authorId: varchar("author_id").references(() => devUsers.id),
+  changeDescription: text("change_description"),
+  isPublished: boolean("is_published").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Site Pages Management
+export const sitePages = pgTable("site_pages", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  path: text("path").notNull().unique(),
+  title: text("title").notNull(),
+  description: text("description"),
+  isActive: boolean("is_active").default(true),
+  sortOrder: integer("sort_order").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Page Sections
+export const pageSections = pgTable("page_sections", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  pageId: varchar("page_id").references(() => sitePages.id, { onDelete: 'cascade' }),
+  type: text("type").notNull(), // hero, text, image, video, cta, gallery
+  name: text("name").notNull(),
+  content: jsonb("content").notNull(),
+  sortOrder: integer("sort_order").default(0),
+  isVisible: boolean("is_visible").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Audit Log
+export const auditLogs = pgTable("audit_logs", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => devUsers.id),
+  action: text("action").notNull(), // create, update, delete, login, logout
+  resourceType: text("resource_type").notNull(), // blog_post, cms_content, media, page, section
+  resourceId: varchar("resource_id"),
+  oldData: jsonb("old_data"),
+  newData: jsonb("new_data"),
+  ipAddress: text("ip_address"),
+  userAgent: text("user_agent"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Theme Customization
+export const themeSettings = pgTable("theme_settings", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  key: text("key").notNull().unique(), // primary_color, font_family, dark_mode, etc.
+  value: text("value").notNull(),
+  type: text("type").notNull().default("string"), // string, color, boolean, number
+  category: text("category").notNull().default("general"), // colors, typography, layout
+  description: text("description"),
+  updatedBy: varchar("updated_by").references(() => devUsers.id),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// API Access Tokens
+export const apiTokens = pgTable("api_tokens", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  token: text("token").notNull().unique(),
+  userId: varchar("user_id").references(() => devUsers.id, { onDelete: 'cascade' }),
+  permissions: text("permissions").array().default([]), // read:content, write:content, read:media, etc.
+  lastUsedAt: timestamp("last_used_at"),
+  expiresAt: timestamp("expires_at"),
+  isActive: boolean("is_active").default(true),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -137,7 +234,47 @@ export const insertMediaFileSchema = createInsertSchema(mediaFiles).omit({
   uploadedAt: true,
 });
 
+// Enhanced CMS Schemas
+export const insertDevUserSchema = createInsertSchema(devUsers).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
 export const insertDevSessionSchema = createInsertSchema(devSessions).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertContentVersionSchema = createInsertSchema(contentVersions).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertSitePageSchema = createInsertSchema(sitePages).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertPageSectionSchema = createInsertSchema(pageSections).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertAuditLogSchema = createInsertSchema(auditLogs).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertThemeSettingSchema = createInsertSchema(themeSettings).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertApiTokenSchema = createInsertSchema(apiTokens).omit({
   id: true,
   createdAt: true,
 });
@@ -177,9 +314,42 @@ export const loginSchema = z.object({
   password: z.string().min(1, "Password is required")
 });
 
-// CMS Validation Schemas
+// Enhanced CMS Validation Schemas
 export const devLoginSchema = z.object({
-  password: z.string().min(1, "Password is required")
+  username: z.string().min(1, "Username is required"),
+  password: z.string().min(1, "Password is required"),
+  twoFactorCode: z.string().optional(),
+});
+
+export const devUserSchema = z.object({
+  username: z.string().min(3, "Username must be at least 3 characters"),
+  email: z.string().email("Invalid email address"),
+  password: z.string().min(8, "Password must be at least 8 characters"),
+  role: z.enum(["admin", "author"]).default("author"),
+});
+
+export const pageSchema = z.object({
+  name: z.string().min(1, "Page name is required"),
+  path: z.string().min(1, "Page path is required").regex(/^[a-z0-9-\/]+$/, "Path must contain only lowercase letters, numbers, hyphens, and slashes"),
+  title: z.string().min(1, "Page title is required"),
+  description: z.string().optional(),
+  isActive: z.boolean().default(true),
+});
+
+export const sectionSchema = z.object({
+  type: z.enum(["hero", "text", "image", "video", "cta", "gallery"]),
+  name: z.string().min(1, "Section name is required"),
+  content: z.record(z.any()),
+  sortOrder: z.number().default(0),
+  isVisible: z.boolean().default(true),
+});
+
+export const themeSettingSchema = z.object({
+  key: z.string().min(1, "Setting key is required"),
+  value: z.string().min(1, "Setting value is required"),
+  type: z.enum(["string", "color", "boolean", "number"]).default("string"),
+  category: z.enum(["colors", "typography", "layout", "general"]).default("general"),
+  description: z.string().optional(),
 });
 
 export const blogPostSchema = z.object({
@@ -218,8 +388,30 @@ export type CmsContent = typeof cmsContent.$inferSelect;
 export type InsertMediaFile = z.infer<typeof insertMediaFileSchema>;
 export type MediaFile = typeof mediaFiles.$inferSelect;
 
+// Enhanced CMS Types
+export type InsertDevUser = z.infer<typeof insertDevUserSchema>;
+export type DevUser = typeof devUsers.$inferSelect;
+
 export type InsertDevSession = z.infer<typeof insertDevSessionSchema>;
 export type DevSession = typeof devSessions.$inferSelect;
+
+export type InsertContentVersion = z.infer<typeof insertContentVersionSchema>;
+export type ContentVersion = typeof contentVersions.$inferSelect;
+
+export type InsertSitePage = z.infer<typeof insertSitePageSchema>;
+export type SitePage = typeof sitePages.$inferSelect;
+
+export type InsertPageSection = z.infer<typeof insertPageSectionSchema>;
+export type PageSection = typeof pageSections.$inferSelect;
+
+export type InsertAuditLog = z.infer<typeof insertAuditLogSchema>;
+export type AuditLog = typeof auditLogs.$inferSelect;
+
+export type InsertThemeSetting = z.infer<typeof insertThemeSettingSchema>;
+export type ThemeSetting = typeof themeSettings.$inferSelect;
+
+export type InsertApiToken = z.infer<typeof insertApiTokenSchema>;
+export type ApiToken = typeof apiTokens.$inferSelect;
 
 // Authentication types
 export type SignupRequest = z.infer<typeof signupSchema>;
