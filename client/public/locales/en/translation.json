@@ -260,6 +260,54 @@
       }
     }
   },
+  "contact": {
+    "heroTitle": "Get in Touch",
+    "heroSubtitle": "We're here to help you succeed. Reach out to our team for support, questions, or partnerships.",
+    "quickResponse": "Quick Response",
+    "support247": "24/7 Support",
+    "expertTeam": "Expert Team",
+    "sendMessage": "Send us a Message",
+    "formSubtitle": "Fill out the form below and we'll get back to you within 24 hours.",
+    "contactForm": "Contact Form",
+    "fullName": "Full Name",
+    "fullNamePlaceholder": "John Doe",
+    "email": "Email Address",
+    "emailPlaceholder": "john@example.com",
+    "subject": "Subject",
+    "subjectPlaceholder": "How can we help you?",
+    "message": "Message",
+    "messagePlaceholder": "Tell us more about your inquiry...",
+    "sendButton": "Send Message",
+    "otherWays": "Other Ways to Reach Us",
+    "otherWaysSubtitle": "Prefer a different method? Here are additional ways to get in touch.",
+    "phone": "Phone",
+    "address": "Address",
+    "hours": "Business Hours",
+    "hoursDescription": "Monday - Friday: 9AM - 6PM PST",
+    "findUsHere": "Find Us Here",
+    "mapPlaceholder": "Interactive map showing our location",
+    "mapNote": "Visit us at our headquarters in San Francisco",
+    "commonQuestions": "Common Questions",
+    "questionsSubtitle": "Find quick answers to frequently asked questions",
+    "faq": {
+      "response": {
+        "question": "How quickly do you respond to inquiries?",
+        "answer": "We respond to all inquiries within 24 hours during business days, and often much sooner."
+      },
+      "support": {
+        "question": "What kind of support do you offer?",
+        "answer": "We offer comprehensive support including technical assistance, account help, and general guidance for both job seekers and employers."
+      },
+      "demo": {
+        "question": "Can I schedule a demo?",
+        "answer": "Yes! We'd be happy to schedule a personalized demo. Please mention this in your message or call us directly."
+      },
+      "partnerships": {
+        "question": "Do you work with recruiting agencies?",
+        "answer": "Absolutely. We have partnership programs for recruiting agencies, educational institutions, and corporate clients."
+      }
+    }
+  },
   "subscription": {
     "title": "Unlock Foreign Jobs",
     "subtitle": "Access thousands of international job opportunities with a premium subscription",

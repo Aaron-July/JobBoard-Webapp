@@ -260,6 +260,54 @@
       }
     }
   },
+  "contact": {
+    "heroTitle": "お問い合わせ",
+    "heroSubtitle": "私たちはあなたの成功をサポートします。サポート、質問、パートナーシップについて、お気軽にチームにお問い合わせください。",
+    "quickResponse": "迅速な対応",
+    "support247": "24時間サポート",
+    "expertTeam": "専門チーム",
+    "sendMessage": "メッセージを送信",
+    "formSubtitle": "以下のフォームに記入していただければ、24時間以内にご返信いたします。",
+    "contactForm": "お問い合わせフォーム",
+    "fullName": "氏名",
+    "fullNamePlaceholder": "山田 太郎",
+    "email": "メールアドレス",
+    "emailPlaceholder": "yamada@example.com",
+    "subject": "件名",
+    "subjectPlaceholder": "どのようなお手伝いができますか？",
+    "message": "メッセージ",
+    "messagePlaceholder": "お問い合わせの詳細をお聞かせください...",
+    "sendButton": "メッセージを送信",
+    "otherWays": "その他のお問い合わせ方法",
+    "otherWaysSubtitle": "別の方法をご希望ですか？こちらもご利用いただけます。",
+    "phone": "電話番号",
+    "address": "住所",
+    "hours": "営業時間",
+    "hoursDescription": "月曜日 - 金曜日: 午前9時 - 午後6時 (PST)",
+    "findUsHere": "所在地",
+    "mapPlaceholder": "当社の場所を示すインタラクティブマップ",
+    "mapNote": "サンフランシスコの本社にお越しください",
+    "commonQuestions": "よくある質問",
+    "questionsSubtitle": "よくある質問への回答をすぐに見つけることができます",
+    "faq": {
+      "response": {
+        "question": "お問い合わせへの返信はどのくらい早いですか？",
+        "answer": "営業日は24時間以内に全てのお問い合わせにご返信いたします。多くの場合、それよりも早くご返信いたします。"
+      },
+      "support": {
+        "question": "どのようなサポートを提供していますか？",
+        "answer": "技術的支援、アカウントサポート、求職者と雇用主の両方向けの一般的なガイダンスを含む包括的なサポートを提供しています。"
+      },
+      "demo": {
+        "question": "デモのスケジュールを組むことはできますか？",
+        "answer": "はい！パーソナライズされたデモをスケジュールすることを喜んでお手伝いします。メッセージでお知らせいただくか、直接お電話ください。"
+      },
+      "partnerships": {
+        "question": "人材紹介会社と連携していますか？",
+        "answer": "もちろんです。人材紹介会社、教育機関、企業クライアント向けのパートナーシッププログラムがあります。"
+      }
+    }
+  },
   "subscription": {
     "title": "海外求人をアンロック",
     "subtitle": "プレミアムサブスクリプションで数千の国際求人機会にアクセス",
