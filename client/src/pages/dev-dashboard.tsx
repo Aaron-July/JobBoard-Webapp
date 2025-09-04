@@ -29,7 +29,7 @@ import {
   Edit3,
   Layers,
   History,
-  Preview,
+  Monitor,
   Palette,
   Zap
 } from "lucide-react";
@@ -102,7 +102,7 @@ export default function DevDashboard() {
   });
 
   // Version history data
-  const { data: contentVersions = [] } = useQuery({
+  const { data: contentVersions = [] } = useQuery<any[]>({
     queryKey: ["/api/dev/cms/versions"],
     enabled: !!authStatus,
   });
@@ -173,7 +173,7 @@ export default function DevDashboard() {
               <div className="flex items-center space-x-4">
                 {/* Preview Mode Toggle */}
                 <div className="flex items-center space-x-2">
-                  <Preview className="w-4 h-4 text-slate-500" />
+                  <Monitor className="w-4 h-4 text-slate-500" />
                   <Switch
                     checked={previewMode}
                     onCheckedChange={togglePreviewMode}
@@ -310,7 +310,7 @@ export default function DevDashboard() {
                       Inline Content Editing
                     </div>
                     <div className="flex items-center text-sm">
-                      <Preview className="w-4 h-4 mr-2 text-blue-500" />
+                      <Monitor className="w-4 h-4 mr-2 text-blue-500" />
                       Preview & Staging Mode
                     </div>
                     <div className="flex items-center text-sm">
